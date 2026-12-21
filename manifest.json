@@ -1,1 +1,10 @@
-{"name":"ZynTrack","short_name":"ZynTrack","start_url":"./","scope":"./","display":"standalone","background_color":"#101815","theme_color":"#101815","icons":[{"src":"icon.png","sizes":"512x512","type":"image/png"}]}
+{
+  "name": "ViceTrack",
+  "short_name": "ViceTrack",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0c0a12",
+  "theme_color": "#0c0a12",
+  "icons": [{"src":"icon.png","sizes":"1254x1254","type":"image/png","purpose":"any"}]
+}
