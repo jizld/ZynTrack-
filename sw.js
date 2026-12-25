@@ -1,10 +1,16 @@
 // ViceTrack update and offline cache. Retain the active version until activation.
-const BUILD='7.0 Beta 3', ROOT=self.registration.scope, PREFIX='vicetrack:'+ROOT+':', CACHE=PREFIX+BUILD;
+const BUILD='7.0 Beta 4', ROOT=self.registration.scope, PREFIX='vicetrack:'+ROOT+':', CACHE=PREFIX+BUILD;
 const files=['index.html','manifest.json','icon.png','tesseract.min.js','worker.min.js','tesseract-core-lstm.js','tesseract-core-lstm.wasm','eng.traineddata'];
 const urls=files.map(f=>new URL(f,ROOT).href);
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const c=await caches.open(CACHE);
- await c.addAll(urls.map(url=>new Request(url,{cache:'reload'})));
+ // Beta 3 and 4 ship identical OCR binaries. Avoid fetching another copy on upgrade.
+ const previous=PREFIX+'7.0 Beta 3',old=await caches.has(previous)?await caches.open(previous):null;
+ await Promise.all(urls.map(async (url,i)=>{
+  const reused=i>=3&&old?await old.match(url):null;
+  if(reused?.ok)return c.put(url,reused);
+  await c.add(new Request(url,{cache:'reload'}))
+ }));
  const html=await (await c.match(urls[0])).text();
  if(!html.includes('name="vicetrack-build" content="'+BUILD+'"'))throw Error('Incomplete deployment');
 })()));
