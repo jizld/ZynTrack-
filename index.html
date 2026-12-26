@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name=apple-mobile-web-app-capable content=yes><meta name=theme-color content="#0c0a12"><link rel=manifest href=manifest.json><link rel=apple-touch-icon href=icon.png><title>ViceTrack</title><meta name="vicetrack-build" content="7.0 Beta 4"><meta name="apple-mobile-web-app-title" content="ViceTrack"><link rel="icon" href="icon.png"><style>
+<!doctype html><html lang="en"><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name=apple-mobile-web-app-capable content=yes><meta name=theme-color content="#0c0a12"><link rel=manifest href=manifest.json><link rel=apple-touch-icon href=icon.png><title>ViceTrack</title><meta name="vicetrack-build" content="7.0 Beta 4.1"><meta name="apple-mobile-web-app-title" content="ViceTrack"><link rel="icon" href="icon.png"><style>
 :root{color-scheme:dark;--bg:#0c0a12;--panel:#191623;--fg:#f8f7fd;--sub:#aaa5bb;--accent:#bd9bff;--on:#190931;--second:#5dd5cf;--bad:#ff989c;--good:#65e2b1;--edge:color-mix(in srgb,var(--fg) 9%,transparent);--soft:color-mix(in srgb,var(--fg) 5%,transparent);--wash:color-mix(in srgb,var(--accent) 13%,transparent);--gap:16px;--pad:21px;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums;-webkit-text-size-adjust:100%;background:var(--bg);color:var(--fg);-webkit-tap-highlight-color:transparent;touch-action:manipulation;overscroll-behavior-x:none}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -233,11 +233,212 @@ header{margin-bottom:22px}.brand strong{font-weight:730}
 .compareFields label{display:flex;align-items:center;flex-wrap:wrap;gap:5px 9px}
 .compareFields input{margin:0;flex:1 0 min(100%,202px);padding-inline:9px}
 .compareFields label>span{min-width:94px}
+/* 7.0 Beta 4.1 */
+:root{--gap:16px;--pad:20px;--rule:color-mix(in srgb,var(--fg) 7%,transparent);--surface:color-mix(in srgb,var(--panel) 89%,var(--bg))}
+body:before{background:radial-gradient(ellipse 95% 56% at 29% -6%,var(--wash),transparent 85%)}
+header{margin-bottom:19px;gap:6px}
+.brand{gap:10px}
+.brand img{width:35px;height:35px}
+#pageName{font-size:23px;letter-spacing:-.92px;font-weight:690;line-height:1.25}
+#tools{gap:3px;flex:none}
+#tools .circle{background:none;border:0;width:42px;height:44px;min-height:44px;color:var(--sub)}
+#tools .circle svg{width:21px;height:21px}
+#tools .circle:last-child{margin-right:-6px}
+#tools [data-act=log]{background:var(--accent);color:var(--on);width:38px;min-height:38px;height:38px;margin:0 0 0 4px}
+.compactSelect{display:inline-flex;align-items:center;gap:7px;position:relative;font-size:14px;font-weight:560;line-height:1.2;cursor:pointer;min-height:44px;padding-inline:12px;flex:none;isolation:isolate}
+.compactSelect:before{content:"";position:absolute;inset:5px 0;z-index:-1;border-radius:16px;background:var(--soft);border:1px solid var(--rule)}
+.compactSelect.select,.yearPick,.compactSelect.selected{color:var(--accent)}
+.compactSelect.selected:before{background:var(--wash)}
+.compactSelect select{position:absolute;width:100%;height:100%;appearance:none;inset:0;opacity:0;margin:0;cursor:pointer;min-height:0}
+.compactSelect:focus-within{outline:2px solid var(--accent);border-radius:15px}
+.hiddenFilter{display:flex;justify-content:flex-end}
+section,.card,dialog{backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
+section,.card{border:1px solid var(--rule);background:var(--surface);border-radius:23px}
+h2,.h2{font-size:17px;letter-spacing:-.42px}
+.card{gap:16px}
+.card .nested{background:var(--soft);border:none}
+.hero{background:radial-gradient(ellipse 76% 62% at 98% -8%,color-mix(in srgb,var(--accent) 14%,transparent),transparent 100%),linear-gradient(161deg,color-mix(in srgb,var(--panel) 93%,var(--accent)),var(--surface) 73%);gap:11px;padding-top:14px}
+.heroTop{margin-bottom:-9px}
+.heroTitle{font-weight:550;font-size:15px;color:var(--sub);letter-spacing:-.25px}
+.hero .compactSelect{font-size:13px}
+#v7total{font-size:clamp(40px,10.7vw,54px);font-weight:680;line-height:1.08;letter-spacing:-.061em}
+#v7point{margin-top:-6px;letter-spacing:0;min-height:0}
+#v7point:empty,.daydetail:empty,.caption:empty,.perLine:empty,#logTotal:empty{display:none}
+#v7point .subtle{margin-left:2px}
+#v7line{margin-top:2px}
+.hero .chartaxis{margin-top:-5px;font-size:12px;letter-spacing:.01em}
+.emptyChart{height:92px;display:flex;align-items:center;justify-content:center;gap:9px;color:var(--sub);font-size:14px}
+.seg.period{background:color-mix(in srgb,var(--bg) 48%,transparent);padding:3px;gap:1px;border:0;border-radius:14px}
+.seg.period button{padding:5px 0;min-height:37px;border:none;font-size:13px;border-radius:11px}
+.seg.period button[aria-pressed=true]{background:color-mix(in srgb,var(--accent) 19%,transparent)}
+.splitTotals{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-top:4px}
+.splitTotals span{display:flex;align-items:center;gap:5px;font-size:13px;color:var(--sub)}
+.splitTotals b{font-weight:630;color:var(--fg)}
+.splitTotals .dot,.legend .dot{width:7px;height:7px}
+.tealDot{background:var(--second)}
+.quickActions{gap:10px}
+.quickActions button{min-height:50px;border-radius:17px;gap:7px}
+.quickActions .primary{flex:1.60;background:var(--accent);box-shadow:none}
+.quickActions .circle{flex:0 0 50px}
+.quickActions .scanAction,.quickActions .circle{background:var(--panel);border-color:var(--rule)}
+.quickActions .ico{width:19px;height:19px}
+details.card{display:block;padding:0 var(--pad)}
+details.card[open]{padding-bottom:var(--pad)}
+details.card>summary{padding:16px 0;gap:14px;margin:0}
+details.card[open]>summary{border-bottom:1px solid var(--rule);margin-bottom:13px}
+details.card>summary:after{font-size:20px}
+.summaryStrip .tiles{flex:1;gap:12px}
+.summaryStrip .tile small{font-size:13px;font-weight:450;margin-bottom:3px}
+.summaryStrip .tile strong{font-size:18px;font-weight:630;letter-spacing:-.6px}
+.budgetStrip .smallOrbit{width:58px;height:58px}
+.smallOrbit b{font-size:14px;letter-spacing:-.3px}
+.budgetTitle small{font-weight:440}
+.budgetTitle>div{margin-top:3px;font-size:14px;font-weight:450;color:var(--sub)}
+.budgetTitle strong{font-size:21px;letter-spacing:-.6px;font-weight:630;color:var(--fg)}
+.budgetSignal{font-size:12px;max-width:28%;text-align:end}
+.compactQuick small{display:block}
+.extraHome>summary{justify-content:center;min-height:44px;gap:10px;font-size:14px;color:var(--sub);margin:-6px 0 0}
+.extraHome>summary:after{transform:rotate(90deg);font-size:21px}
+.extraHome[open]>summary:after{transform:rotate(-90deg)}
+.extraHome[open]>summary .whenClosed,.extraHome:not([open])>summary .whenOpen{display:none}
+.extraCards{display:grid;gap:var(--gap);grid-template-columns:1fr;align-items:start}
+#dock{box-shadow:0 4px 22px #0603101f;border-radius:29px;border-color:var(--edge);padding:5px;background:color-mix(in srgb,var(--panel) 93%,transparent);width:min(484px,calc(100% - 26px))}
+.navitem{font-size:11px;gap:5px;border-radius:23px}
+.navitem .ico{width:21px;height:21px}
+.navitem[aria-current=page]{background:var(--wash)}
+@media(min-width:800px){.extraCards{grid-template-columns:repeat(2,minmax(0,1fr))}.homeGrid{grid-template-columns:1.2fr 1fr}.extraHome{margin-top:-14px}.card.hero{--pad:24px}}
+@media(max-width:799px){:root{--pad:18px;--gap:14px}header{margin-bottom:15px}}
+@media(max-width:369px){:root{--gap:11px;--pad:15px}.brand{gap:6px}.brand img{width:30px;height:30px}#pageName{font-size:19px}.compactSelect{padding-inline:9px;font-size:13px;gap:4px}#tools{gap:0}#tools .circle{width:39px}.summaryStrip .tile small{font-size:12px}.summaryStrip .tile strong{font-size:15px}.splitTotals{gap:5px}.splitTotals span{font-size:12px;gap:4px}.summaryStrip .tiles{gap:7px}.quickActions{gap:8px}.quickActions .circle{flex-basis:46px}.quickActions button{font-size:14px;padding:10px 6px;gap:6px}.budgetStrip .smallOrbit{width:50px;height:50px}.budgetTitle strong{font-size:19px}details.card>summary{gap:10px}}
+
+/* Reusable rows and progressive disclosure */
+.sr{position:absolute!important;overflow:hidden;width:1px;height:1px;clip-path:inset(50%);white-space:nowrap;padding:0!important;border:0!important}
+.menuGroup,.statLine,.flatInside{padding-inline:var(--pad);background:var(--surface);border:1px solid var(--rule);border-radius:21px}
+.menuGroup>*{border:0;border-bottom:1px solid var(--rule);background:transparent;border-radius:0;padding:0}
+.menuGroup>*:last-child{border:0}
+.menuRow,.fold>summary{padding:0;min-height:58px;margin:0!important;width:100%;gap:13px;font-weight:550;font-size:15px;letter-spacing:-.2px;text-align:left;justify-content:flex-start}
+.menuRow{border-width:0 0 1px;background:none;box-shadow:none}
+.menuRow .ico:first-child,.fold summary .ico{color:var(--accent)}
+.menuRow .ico:last-child,.fold>summary:after{color:var(--sub)}
+.fold h2{font-size:15px;letter-spacing:-.25px;font-weight:550}
+.foldBody{padding-bottom:18px;padding-top:3px}
+.foldValue,.fold>summary small,.menuRow small{font-size:13px;letter-spacing:0;font-weight:460}
+.menuRow #version{font-size:13px;padding:0;background:none;color:var(--sub);font-weight:450}
+.foldBody>.card{background:transparent;border:none;padding:0}
+.flatInside .card>.spread:first-child{justify-content:flex-end}
+.flatInside .card>.spread:first-child>.row{display:none}
+.card>.fold:not(.flatInside)>summary,.card>details:not(.fold)>summary{font-size:14px;font-weight:550;min-height:34px;color:var(--sub)}
+.card>.fold>.foldBody{padding-bottom:0}
+.card>.fold:not(.flatInside){border-top:1px solid var(--rule);padding-top:5px}
+.card>.fold[open]>.foldBody{margin-top:12px}
+.statsTabs{position:relative;display:flex;overflow:visible;gap:7px;padding:0;margin:0 0 1px;z-index:3}
+.statsTabs button,.statsTabs summary{flex:auto;border:none;border-radius:17px;background:transparent;font-size:14px;min-height:42px;white-space:nowrap;color:var(--sub);font-weight:560}
+.statsTabs button{padding:7px 12px}
+.statsTabs summary{padding:6px 10px;gap:4px;justify-content:center;margin:0!important}
+.statsTabs summary.on,.statsTabs [aria-pressed=true]{background:var(--wash);color:var(--accent)}
+.statsTabs summary:after,#trendPicker summary:after,#histFilters summary:after{display:none}
+.statsTabs>details{flex:auto}
+#statsMenu>div,#trendPicker .seg{position:absolute;border-radius:17px;background:var(--panel);border:1px solid var(--edge);padding:6px;display:flex;flex-direction:column;gap:4px;z-index:4;right:0;top:calc(100% + 5px);box-shadow:0 15px 38px #0004}
+#statsMenu>div button,#trendPicker .seg button{border-radius:12px;justify-content:flex-start;padding:12px 16px;width:164px;min-height:44px}
+#trendPicker{position:relative}
+#trendPicker summary{font-size:14px;gap:5px;color:var(--accent);margin:0;font-weight:540}
+#trendPicker .seg{top:100%}
+#trendbars61{height:157px;gap:11px}
+#trendbars61 .bar{width:82%;max-width:40px;border-radius:7px 7px 3px 3px}
+#trenddetail61{padding:12px 14px}
+.insightPair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.insightPair>div:last-child{border-left:1px solid var(--edge);padding-left:18px}
+.insightPair strong{display:block;margin-top:4px;font-size:22px;font-weight:640;letter-spacing:-.55px;line-height:1.15}
+.estimate{font-size:14px;margin-top:1px}
+.intel{gap:13px}
+.monthChoice{position:relative;display:flex;align-items:center;width:100%;min-height:44px;gap:7px;padding:0;font-size:14px}
+.monthChoice input{cursor:pointer;opacity:0;display:block;position:absolute;width:100%;height:100%;margin:0;inset:0;padding:0}
+.monthChoice input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.monthChoice:focus-within{outline:1px solid var(--accent);border-radius:8px}
+.compareHeads>div{padding:4px 12px 12px}
+.compareHeads strong{margin:0 0 1px}
+.compareHeads .ico{margin-left:auto}
+.compareHeads small{font-size:12px}
+.searchRow{display:grid;grid-template-columns:1fr 46px;align-items:start;gap:10px}
+.searchRow>label{display:flex;position:relative;align-items:center}
+.searchRow>label>svg{position:absolute;left:14px;color:var(--sub)}
+.searchRow>label input{margin:0;padding-left:42px;background:var(--panel)}
+#histFilters{display:contents}
+#histFilters>summary{justify-content:center;height:46px;width:46px;border-radius:15px;background:var(--soft);border:1px solid var(--edge);margin:0}
+#histFilters[open]>summary{background:var(--wash);color:var(--accent)}
+#histFilters>div{grid-column:1/-1;padding-top:4px}
+.historyBox{width:100%;max-width:720px;margin:auto}
+#histResults{display:block;padding-block:10px}
+#histResults>.spread{padding:6px 0 11px;border-bottom:1px solid var(--rule)}
+#histResults>.tx[open] summary{margin-bottom:8px}
+#histResults>.tx:last-child{padding-bottom:6px}
+.tx .icon{width:38px;height:38px}
+.tx .nested{gap:14px}
+.tx small{margin-top:2px}
+#sheet .sheetTop{padding-block:11px}
+#sheet .sheetTop .circle{min-height:38px;height:38px;width:38px;background:var(--soft)}
+#sheet .sheetBody>.primary{min-height:48px}
+#sheet[data-type=log] .logline:only-child{border:0;border-radius:0;background:transparent;padding:0}
+#sheet[data-type=log] .sheetBody{display:grid;grid-template-columns:1fr 1.18fr;align-items:end;gap:16px}
+#sheet[data-type=log] .sheetBody>*:not(.logAmount):not(label){grid-column:1/-1}
+#sheet[data-type=log] .logAmount input{font-size:19px;font-weight:610;line-height:1.25;padding-block:9px;height:48px}
+#sheet[data-type=log] .sheetBody>label input{height:48px}
+#sheet .logline .qty{min-width:56px}
+#sheet :is(.perLine,#logTotal):empty{display:none}
+#sheet [data-act=addLine]{width:fit-content;min-height:40px}
+#sheet .logline .circle{width:32px;min-height:32px;height:32px}
+#sheet[data-type=log] #pouchLog{gap:6px}
+#sheet summary{min-height:42px}
+#sheet .sheetBody label{font-weight:500}
+.editionPicker select{margin:0;background:var(--surface);min-height:54px;border-radius:17px;font-weight:520}
+.poster{min-height:355px}
+.posterText h2{font-size:clamp(47px,13vw,70px);margin:17px 0 0}
+.poster .wave{top:13%}
+.poster .primary{background:#dac3ff;color:#21103b;border:none;min-height:48px}
+.poster .primary svg{fill:currentColor;stroke-linejoin:round}
+#editionGrid details:last-child{padding-bottom:0}
+.archiveMonths{gap:8px}
+@media(min-width:800px){
+ .statsTabs{max-width:515px}
+ .poster{min-height:490px}
+}
+@media(max-width:799px){
+ .statsTabs{display:flex;gap:2px}
+ .statsTabs button,.statsTabs summary{font-size:13px;padding-inline:8px;border-radius:14px}
+ .hero{gap:10px;padding-top:12px;padding-bottom:16px}
+ .hero .chartaxis{margin-top:-6px}
+ .summaryStrip>summary,.budgetStrip>summary{padding-block:14px!important}
+ .extraHome>summary{margin-top:-10px}
+}
+@media(max-width:369px){
+ .statsTabs button,.statsTabs summary{font-size:12px;padding-inline:5px}
+ .statsTabs summary{gap:1px}
+ .menuRow,.fold>summary{gap:10px}
+ .compareHeads>div{padding:3px 8px 10px}
+ .monthChoice{gap:4px;font-size:13px}
+ .monthChoice .dot{width:6px;height:6px}
+ .insightPair strong{font-size:20px}
+ .intel h2{font-size:15px}
+ .intel .link{font-size:13px}
+ .intel>.spread,.intel>.spread>.row{gap:6px}
+ #sheet[data-type=log] .sheetBody{grid-template-columns:.83fr 1.15fr;gap:13px 10px}
+}
+
+
+.compactSelect{overflow:hidden}
+#histResults>.tx>summary{color:var(--fg);font-weight:560;font-size:15px}
+#histResults>.tx>summary strong{font-weight:640}
+#histResults>.tx>summary:after{color:var(--sub)}
+.compareHeads .monthChoice{overflow:hidden}
+#trendPicker[open] summary .ico,#statsMenu[open] summary .ico{transform:rotate(180deg)}
+@media(prefers-reduced-motion:reduce){.enter,.bar,.trace,.fill,.stick,.wave,dialog[open],.storyCopy,.arc{animation:none!important}}
+@media(max-width:369px){.statsTabs>button,.statsTabs summary{flex:1 1 auto;font-size:11.6px;letter-spacing:-.18px;padding-inline:4px}}
+@media(min-width:370px) and (max-width:405px){.statsTabs>button,.statsTabs summary{font-size:12.8px;padding-inline:6px}}
+
 </style></head>
 <body>
 <div id="splash"><img src="icon.png" alt="" width="84" height="84"><b>ViceTrack</b></div>
 <main>
-<header><div class="brand"><img src="icon.png" width="42" height="42" alt=""><strong>ViceTrack</strong><button id="version" data-act="updates">7.0 Beta 4</button></div>
+<header><div class="brand"><img src="icon.png" width="42" height="42" alt=""><h1 id="pageName">ViceTrack</h1></div>
 <div id="tools"></div></header>
 <div id="notice" hidden></div>
 <div id="view"></div>
@@ -327,7 +528,7 @@ const opts=(o,val)=>Object.entries(o).map(([k,v])=>`<option value="${E(k)}" ${St
 function toast(s){clearTimeout(lastToast);$('toast').textContent=s;$('toast').hidden=false;lastToast=setTimeout(()=>$('toast').hidden=true,3200)}
 function fail(s){let e=$('errorBox');if(e&&$('sheet').open){e.hidden=false;e.textContent=s;e.scrollIntoView({block:'nearest'})}else toast(s);return false}
 function canSee(){return !privateMode||fail('Show amounts with the eye button first.')}
-function sheet(type,title,body){const s=$('sheet');if(s.open)closeSheet(true);dirty=false;dialogType=type;s.className=type==='wrapped'?'story':'';s.innerHTML=`<div class="sheetTop"><h2 id="sheetTitle">${title}</h2>${circle('close','close','Close')}</div><div class="sheetBody column">${body}<div class="nested bad" id="errorBox" role="alert" hidden></div></div>`;s.showModal();s.scrollTop=0}
+function sheet(type,title,body){const s=$('sheet');if(s.open)closeSheet(true);dirty=false;dialogType=type;s.dataset.type=type;s.className=type==='wrapped'?'story':'';s.innerHTML=`<div class="sheetTop"><h2 id="sheetTitle">${title}</h2>${circle('close','close','Close')}</div><div class="sheetBody column">${body}<div class="nested bad" id="errorBox" role="alert" hidden></div></div>`;s.showModal();s.scrollTop=0}
 function closeSheet(force=false){if(dirty&&!force&&!confirm('Discard your unsaved changes?'))return false;if(dialogType==='scanner')cleanScan();if(dialogType==='wrapped')cancelAnimationFrame(storyFrameId);dirty=false;dialogType='';$('sheet').close();$('sheet').replaceChildren();return true}
 function download(name,content,type){let a=document.createElement('a');a.download=name;a.href=URL.createObjectURL(content instanceof Blob?content:new Blob([content],{type}));document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
 const themes={purple:['#0c0a12','#191623','#bd9bff'],blue:['#080f1c','#152235','#83c8ff'],green:['#091510','#16261e','#75e3a6'],amoled:['#000000','#101010','#c4a0ff'],light:['#f6f5fa','#ffffff','#7040c0']},accents={'':'Theme default','#a78bfa':'Purple','#60a5fa':'Blue','#34d399':'Emerald','#f87171':'Red','#fbbf24':'Gold','#e5e7eb':'White'};
@@ -338,14 +539,55 @@ function styleApp(){let t=Object.hasOwn(themes,data.theme)?data.theme:'purple',[
 const pages={home:'Home',stats:'Stats',history:'History',wrapped:'Wrapped',settings:'Settings'};
 function render(animate=false){
  syncPeriod();prepareLedger();styleApp();
- $('tools').innerHTML=circle('privacy',privateMode?'hide':'eye',privateMode?'Show amounts':'Hide amounts')+circle('reports','report','Report center');
+ document.body.dataset.page=page;
+ $('pageName').textContent=page==='home'?'ViceTrack':pages[page];
+ $('tools').innerHTML=pageTools();
  $('dock').innerHTML=Object.entries(pages).map(([k,v])=>btn('page',v,k,'navitem',k,k===page?'aria-current="page"':'')).join('');
- const head=`<div class="spread pageHeading">${page==='home'?dashboardTitle():'<h1>'+pages[page]+'</h1>'}${['home','stats','history'].includes(page)?seg('filter',{all:'All',zyn:icon('pouch',16)+' Pouches',alcohol:icon('wine',16)+' Alcohol'},filter,'filter'):''}</div>`;
+ const head=page==='home'&&activeYear()===yr&&hidden61().includes(0)?'<div class="hiddenFilter">'+categoryPicker()+'</div>':'';
  $('view').innerHTML=blocked?card('Local data needs attention','lock',empty('ViceTrack could not safely open your saved records. No data was overwritten. Save a copy before restoring a backup.')+(raw!=null?btn('raw','Download original data','backup'):'')+btn('restore','Restore backup','repeat')+btn('retry','Retry')):`<div class="screen ${animate?'enter':''}">${head}${({home,stats,historyPage,wrapped,settings,history:historyPage})[page]()}</div>`;
- if(!blocked){if(page==='home')wireChart();if(page==='wrapped')wireWrapped();if(page==='history')listHistory();if(page==='settings')showUpdateStatus();if(page==='stats')wireCompare()}
+ if(!blocked){if(page==='home')wireChart();if(page==='wrapped')wireWrapped();if(page==='history')listHistory();if(page==='settings')showUpdateStatus();if(page==='stats')wireCompare();restoreFolds()}
  updateBanner();
 }
-function go(k){page=k;render(true);window.scrollTo(0,0)}
+function go(k){if(page!==k)openFolds.clear();page=k;render(true);window.scrollTo(0,0)}
+
+
+// compact
+// Compact controls and disclosures. Keep UI state separate from the ledger.
+const openFolds=new Set();
+function restoreFolds(){
+ for(const el of $all('details[data-fold]',$('view'))){
+  el.open=openFolds.has(el.dataset.fold);
+  el.addEventListener('toggle',()=>{
+   if(!el.isConnected)return;
+   if(el.open)openFolds.add(el.dataset.fold);else openFolds.delete(el.dataset.fold)
+  })
+ }
+}
+function fold(key,label,body,ic='',value='',extra=''){
+ return `<details class="fold ${extra}" data-fold="${E(key)}"><summary>${ic?icon(ic,20):''}<span class="grow">${label}</span>${value?`<span class="muted foldValue">${value}</span>`:''}</summary><div class="foldBody column">${body}</div></details>`
+}
+function menuRow(act,text,ic,value=''){
+ return btn(act,`<span class="grow">${text}</span>${value?small(value):''}${icon('next',15)}`,ic,'menuRow')
+}
+function categoryPicker(){
+ return `<label class="compactSelect${filter!=='all'?' selected':''}">${filter==='all'?icon('filter41',15):icon(filter==='zyn'?'pouch':'wine',16)}<span>${filters[filter]}</span>${icon('down',12)}<select aria-label="Category" id="categoryPicker">${opts({all:'All categories',zyn:'Pouches',alcohol:'Alcohol'},filter)}</select></label>`
+}
+function pageTools(){
+ let eye=circle('privacy',privateMode?'hide':'eye',privateMode?'Show amounts':'Hide amounts');
+ if(blocked)return eye;
+ if(page==='home')return dashboardTitle()+eye+circle('layout','settings','Customize dashboard');
+ if(page==='stats')return categoryPicker()+eye+circle('reports','report','Reports');
+ if(page==='history')return categoryPicker()+eye+circle('log','plus','Log purchase');
+ return eye
+}
+Object.assign(icons56,{
+ filter41:'M3 6h18M6 12h12m-9 6h6',
+ down:'M6 9l6 6 6-6',up:'M6 15l6-6 6 6',
+ plus:'M5 12h14M12 5v14',
+ search:'M11 18a7 7 0 1 0 0-14 7 7 0 1 0 0 14m5-2 5 5',
+ play41:'M8 4l12 8-12 8z',
+ edit41:'M5 19l1-4L17 4l3 3L9 18l-4 1zm10-13 3 3'
+});
 
 
 // dashboard
@@ -358,7 +600,7 @@ let dashboardYear='',pastMonth='';
 const activeYear=()=>dashboardYear&&dashboardYear<yr?dashboardYear:yr;
 function dashboardTitle(){
  const first=all.reduce((n,x)=>Math.min(n,+yOf(x.date)),Number(yr)-1);
- return `<div class="spread homeHeading"><h1>Overview</h1><div class="row"><div class="yearControl">${icon('calendar',16)}<select aria-label="Dashboard year" id="dashboardYear">${optionList(range(+yr-first+1).map(i=>String(yr-i)),activeYear())}</select>${icon('down',13)}</div>${circle('layout','settings','Customize dashboard')}</div></div>`
+ return `<label class="compactSelect yearPick"><span>${activeYear()}</span>${icon('down',13)}<select aria-label="Dashboard year" id="dashboardYear">${optionList(range(+yr-first+1).map(i=>String(yr-i)),activeYear())}</select></label>`
 }
 function rangeData(){
  let year=activeYear(),archived=year!==yr,entire=archived&&!pastMonth;
@@ -383,20 +625,21 @@ function v7dashboard(){
  let path='M6 '+y(0);for(let i=1;i<days;i++)if(daily[i])path+=' H'+x(i-1)+' L'+x(i)+' '+y(i);path+=' H354';
  let dates=uniq(range(5).map(i=>shift(start,Math.round((days-1)*i/4))));
  let graphic=`<svg id="v7line" class="chart" viewBox="0 0 360 124" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="${days-1}" aria-valuenow="${days-1}" aria-label="Cumulative spending. Slide to inspect a day." aria-valuetext="${end} · ${money(total)}">
- <defs><linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="var(--accent)" stop-opacity=".36"/><stop offset="1" stop-color="var(--accent)" stop-opacity=".01"/></linearGradient></defs>
- <path d="M6 14H354 M6 47H354 M6 80H354 M6 112H354" stroke="currentColor" opacity=".14" stroke-dasharray="3 4"/>
+ <defs><linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="var(--accent)" stop-opacity=".27"/><stop offset="1" stop-color="var(--accent)" stop-opacity=".01"/></linearGradient></defs>
+ <path d="M6 14H354 M6 47H354 M6 80H354 M6 112H354" stroke="currentColor" opacity=".13" stroke-dasharray="2 6"/>
  <path d="${path} L354 116 L6 116 Z" fill="url(#shade)"/>
  <path class="trace" d="${path}" stroke="var(--accent)" fill="none" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" pathLength="1"/>
  <path id="dayGuide" stroke="var(--accent)" stroke-dasharray="3 3" opacity=".72" d=""/>
  <g id="pointer7" transform="translate(354 ${y(days-1)})"><circle r="9" fill="var(--accent)" opacity=".2"/><circle r="4.5" stroke="var(--panel)" stroke-width="2" fill="var(--accent)"/></g></svg>
  <div class="chartaxis">${dates.map(k=>`<span>${long?fmt(k,days>500?{month:'short',year:'2-digit'}:{month:'short'}):fmt(k)}</span>`).join('')}</div>`;
- let comparison=!archived&&range7==='ALL'?count(groups61(items).length,'purchase'):change(total,prior)+(prior&&!privateMode?' vs '+note:'');
- let label=archived?(pastMonth?monthTitle(pastMonth):activeYear()+' full year'):rangeLabels[range7];
- return `<section class="card hero"><div class="spread"><span class="eyebrow">${label} spending</span>${archived?btn('live','Back to '+yr,'history','link'):chip(total?'Slide chart':count(days,'day'))}</div>
+ let comparison=!archived&&range7==='ALL'?count(groups61(items).length,'purchase'):prior&&!privateMode?change(total,prior)+' <span class="subtle">vs '+note.replace('same period in ','').replace('previous ','prior ')+'</span>':'';
+ let label=archived?(pastMonth?monthTitle(pastMonth):activeYear()+' total'):rangeLabels[range7];
+ const breakdown=filter!=='all'?'':`<div class="splitTotals"><span><i class="dot"></i>Pouches <b>${money(z)}</b></span><span><i class="dot tealDot"></i>Alcohol <b>${money(total-z)}</b></span></div>`;
+ return `<section class="card hero"><div class="spread heroTop"><span class="heroTitle">${label}</span>${categoryPicker()}</div>
  <div class="big" id="v7total">${money(total)}</div><div class="caption" id="v7point" aria-live="polite">${comparison}</div>
- ${total?graphic:`<div class="nested"><div class="row"><span class="icon">${icon('stats')}</span><div><h3>No spending recorded</h3>${small(archived?'Choose a different month or year.':'Your chart fills in as you log purchases.')}</div></div></div>`}
- ${archived?'':seg('range',Object.fromEntries(Object.keys(rangeLabels).map(k=>[k,k])),range7)}
- ${filter==='all'?`<div class="spread" style="padding-top:4px"><div class="legend"><i class="dot"></i>Pouches <b>${money(z)}</b></div><div class="legend"><i class="dot" style="background:var(--second)"></i>Alcohol <b>${money(total-z)}</b></div></div>`:''}</section>`
+ ${total?graphic:'<div class="emptyChart">'+icon('stats',24)+'No purchases</div>'}
+ ${archived?btn('live','Back to '+yr,'history','link'):seg('range',Object.fromEntries(Object.keys(rangeLabels).map(k=>[k,k])),range7,'period')}
+ ${breakdown}</section>`
 }
 function wireChart(){
  const el=$('v7line');if(!el)return;const {start,days,total,daily,cumulative}=chartModel;let idx=days-1,drag=null,frame=0,queued;
@@ -411,27 +654,27 @@ function wireChart(){
 }
 function archiveDashboard(){
  let y=activeYear(),a=during(p,y),t=totals(a,x=>mOf(x.date)),top=highest(t),v=sum(a);
- return `<div class="columns"><div class="column">${v7dashboard()}${card(y+' at a glance','calendar',tiles([['Annual total',money(v)],['Purchases',groups61(a).length],['Months logged',t.size],['Avg / month',money(v/12)],['Spending days',totals(a).size],['Top month',top?months[+top[0].slice(5)-1].slice(0,3):'—']]))}</div>
- <div class="column">${card('Explore '+y,'bars',`<div class="monthTiles">${months.map((s,i)=>{let m=y+'-'+pad(i+1);return btn('pastMonth',small(s.slice(0,3))+`<b>${money(t.get(m)||0)}</b>`,'','',m,'aria-pressed="'+(pastMonth===m)+'"')}).join('')}</div>`+btn('compareArchive','Compare months','stats'),btn('pastMonth','Full year','','link'))}</div></div>`
+ return `<div class="columns"><div class="column">${v7dashboard()}${fold('yearStats',y+' stats',tiles([['Annual total',money(v)],['Purchases',groups61(a).length],['Months logged',t.size],['Avg / month',money(v/12)],['Spending days',totals(a).size],['Top month',top?months[+top[0].slice(5)-1].slice(0,3):'—']]))}</div>
+ <div class="column">${card('Months','bars',`<div class="monthTiles">${months.map((s,i)=>{let m=y+'-'+pad(i+1);return btn('pastMonth',small(s.slice(0,3))+`<b>${money(t.get(m)||0)}</b>`,'','',m,'aria-pressed="'+(pastMonth===m)+'"')}).join('')}</div>`+btn('compareArchive','Compare','stats'),btn('pastMonth','Full year','','link'))}</div></div>`
 }
 
 function goalProgress(){let {base,goal,annual}=goalData(),v=Math.max(0,(base||0)-sum(during(all,mo))),target=goal??data.goal;
- return card('Savings goal','target',target||base?`<div class="row">${ring(v,target,target?Math.min(100,Math.round(v/target*100))+'%':'—')}<div class="stack"><b>${money(v)} below baseline</b>${small('Monthly baseline '+money(base||0)+' · Reduction goal '+money(target||0))}</div></div>`+small('Provisional until month end. '+(target?money(target*12)+' annual reduction at this target.':'')):empty('Compare each month’s spending with a baseline and a reduction goal.'),btn('goals','Goals center','','link'))
+ return card('Savings goal','target',target||base?`<div class="row">${ring(v,target,target?Math.min(100,Math.round(v/target*100))+'%':'—')}<div class="stack"><b>${money(v)} below baseline</b>${small('Monthly baseline '+money(base||0)+' · Reduction goal '+money(target||0))}</div></div>`+small(target?money(target*12)+' yearly target':'Month in progress'):'',btn('goals',target||base?'Edit':'Set goal','','link'))
 }
 const periods={weekly:'This week',monthly:'This month',yearly:'This year'},budgetStarts=()=>({weekly:monday(today),monthly:mo+'-01',yearly:yr+'-01-01'});
 function budgets4(show=false){let parts=[];for(let c of categories)for(let k in periods){let b=data.budgets?.[c+'-'+k];if(b||show)parts.push(progressBlock(filters[c]+' · '+periods[k].toLowerCase(),sum(within(by(all,c),budgetStarts()[k],today)),b))}
- return card('Category budgets','pie',parts.join('<div class="sep"></div>')||empty('Set separate weekly, monthly or yearly limits for each category.'),btn('goals','Edit','','link'))
+ return card('Category budgets','pie',parts.join('<div class="sep"></div>')||'',btn('goals',parts.length?'Edit':'Set limits','','link'))
 }
 function goals(){
  if(!canSee())return;let g=goalData();let b=categories.map(c=>details(niceCat[c]+' limits',Object.keys(periods).map(k=>amountInput(c+'-'+k,k[0].toUpperCase()+k.slice(1)+' limit ($)',price(data.budgets?.[c+'-'+k]))).join(''))).join('');
- sheet('goals','Goals center',small('All limits use dollars. Leave a field blank to turn it off.')+pair(amountInput('budget','Monthly limit',price(data.budget)),amountInput('annual','Annual limit',price(g.annual)))+check('roll','Roll over unused budget from last month',g.roll)+small('Rollover applies when last month has recorded spending.')+levelFields()+heading('Savings goal','target')+pair(amountInput('base','Monthly baseline',price(g.base)),amountInput('goal','Monthly reduction',price(g.goal??data.goal)))+(data.goal&&g.goal!=null&&data.goal!==g.goal?small('Earlier target of '+money(data.goal)+' will be aligned with the reduction goal when saved.'):'')+b+btn('saveGoals','Save goals','check','primary'))
+ sheet('goals','Goals center',small('Blank = no limit. Amounts in USD.')+pair(amountInput('budget','Monthly limit',price(data.budget)),amountInput('annual','Annual limit',price(g.annual)))+check('roll','Roll over unused budget',g.roll)+details('Rollover',small('Only months with logged purchases roll over.'))+levelFields()+details('Savings goal',pair(amountInput('base','Monthly baseline',price(g.base)),amountInput('goal','Monthly reduction',price(g.goal??data.goal))))+(data.goal&&g.goal!=null&&data.goal!==g.goal?small('Earlier target of '+money(data.goal)+' will be aligned with the reduction goal when saved.'):'')+b+btn('saveGoals','Save goals','check','primary'))
 }
 function saveGoals(){let budgets={...data.budgets},vals={};for(let k of ['budget','annual','base','goal',...categories.flatMap(c=>Object.keys(periods).map(k=>c+'-'+k))]){let x=cents($(k).value||'0');if(!Number.isSafeInteger(x))return fail('Use nonnegative dollar amounts with up to two decimals.');if(k.includes('-'))budgets[k]=x;else vals[k]=x}
  let {budget,annual,base,goal}=vals;applyGoals(budget,annual,base,goal,budgets)
 }
-function challenge(){let c=data.challenge,body='';if(c){let elapsed=Math.max(0,Math.min(c.days,gap(c.start,today))),spent=within(by(all,c.category),c.start,shift(c.start,c.days-1)).length;body=`<h3>${spent?'Spending recorded':elapsed>=c.days?'Challenge complete':'In progress'}</h3>`+track(elapsed,c.days)+small(filters[c.category]+' · '+elapsed+' of '+c.days+' days since '+c.start)}return card('No-spend challenge','flame',body||empty('Choose a category and a number of days to track.'),btn('challenge',c?'Change':'Start','','link'))}
+function challenge(){let c=data.challenge,body='';if(c){let elapsed=Math.max(0,Math.min(c.days,gap(c.start,today))),spent=within(by(all,c.category),c.start,shift(c.start,c.days-1)).length;body=`<h3>${spent?'Spending recorded':elapsed>=c.days?'Challenge complete':'In progress'}</h3>`+track(elapsed,c.days)+small(filters[c.category]+' · '+elapsed+' of '+c.days+' days since '+c.start)}return card('No-spend challenge','flame',body||'',btn('challenge',c?'Change':'Start','','link'))}
 function milestones(){let last=sortedGroups(p)[0]?.[0].date,n=last?gap(last,today):0,{spent,limit}=monthlyLimit();
- return card('Milestones','trophy',small(last?count(n,'day')+' since the last logged purchase':'No purchases recorded yet.')+`<div class="trio">${[7,30,90].map(v=>`<div class="nested ${n>=v?'good':'muted'}" style="padding:11px;text-align:center;display:block">${n>=v?'✓ ':''}${v} days</div>`).join('')}</div>`+small(limit&&spent<=limit?'✓ Within the combined monthly budget':'Combined monthly budget milestone pending'))}
+ return card('Milestones','trophy',small(last?count(n,'day')+' since the last logged purchase':'No purchases recorded yet.')+`<div class="trio">${[7,30,90].map(v=>`<div class="nested ${n>=v?'good':'muted'}" style="padding:11px;text-align:center;display:block">${n>=v?'✓ ':''}${v} days</div>`).join('')}</div>`+small(limit&&spent<=limit?'✓ Within budget':limit?'Over budget':''))}
 labels61.push('At a glance','Monthly insights');
 const defaultOrder=[0,2,8,1,9,3,4,5,6,7];
 function order61(){
@@ -440,15 +683,26 @@ function order61(){
  return r.concat(defaultOrder.filter(i=>!r.includes(i)))
 }
 function hidden61(){let h=Array.isArray(data.hidden61)?data.hidden61.filter(i=>Number.isInteger(i)&&labels61[i]):[];return data.order61?.length===8&&h.includes(0)?[...h,8]:h}
-function quick(){let g=sortedGroups(p)[0];if(!g)return '';
- return card('Quick log','repeat',`<div class="spread"><div><b>${E(groupTitle(g))}</b><div>${small(fmt(g[0].date)+' · '+money(sum(g)))}</div></div>${btn('quick','Repeat','repeat')}</div>`)}
+function quick(){
+ let g=sortedGroups(p)[0];if(!g)return '';
+ return `<section class="card compactQuick"><div class="spread"><div><b>${E(groupTitle(g))}</b>${small(fmt(g[0].date)+' · '+money(sum(g)))}</div>${btn('quick','Repeat','repeat','link')}</div></section>`
+}
+function snapshot(){
+ const short=tiles([['Today',money(sum(during(p,today)))],['This week',money(sum(within(p,monday(today),today)))],['This month',money(sum(during(p,mo)))]]);
+ const rest=list([['Lifetime',money(sum(p))],['Tins YTD',tins(during(p,yr))],['Prior years',money(sum(p.filter(x=>x.date<yr+'-01-01')))]]);
+ return `<details class="card summaryStrip" data-fold="snapshot"><summary>${short}</summary>${rest}</details>`
+}
 function home(){
  if(activeYear()!==yr)return archiveDashboard();
- let widgets=[()=>v7dashboard(),mainBudget,()=>`<div class="actions">${btn('log','Log purchase','plus','primary')+btn('scan','Scan receipt','scan')}</div>`,quick,goalProgress,()=>budgets4(),challenge,milestones];
- let summary=()=>card('At a glance','calendar',tiles([['Today',money(sum(during(p,today)))],['This week',money(sum(within(p,monday(today),today)))],['This month',money(sum(during(p,mo)))],['Lifetime',money(sum(p))],['Tins YTD',tins(during(p,yr))],['Prior years',money(sum(p.filter(x=>x.date<yr+'-01-01')))]]));
- widgets.push(summary,miniInsight);
- let hidden=hidden61(),items=order61().filter(i=>!hidden.includes(i)).map(i=>[i,widgets[i]()]).filter(([,s])=>s);
- return items.length?`<div class="homeGrid">${items.map(([k,s])=>`<div class="widget w${k}">${s}</div>`).join('')}</div>`:card('Your dashboard','home',btn('layout','Customize dashboard','settings'))
+ const hidden=hidden61(),repeatable=p.length&&!hidden.includes(3),log=()=>`<div class="actions quickActions">${btn('log','Log purchase','plus','primary')+btn('scan','Scan','scan','scanAction')+(repeatable?circle('quick','repeat','Repeat last purchase'):'')}</div>`;
+ const widgets=[v7dashboard,mainBudget,log,quick,goalProgress,budgets4,challenge,milestones,snapshot,miniInsight];
+ const items=order61().filter(i=>!hidden.includes(i)).map(i=>[i,widgets[i]()]).filter(([,s])=>s);
+ if(!items.length)return card('Home','home',btn('layout','Choose cards','settings'));
+ const tile=([k,s])=>`<div class="widget w${k}">${s}</div>`;
+ const primary=items.slice(0,4),extra=items.slice(4);
+ let front=`<div class="homeGrid">${primary.map(tile).join('')}</div>`;
+ if(!extra.length)return front;
+ return front+`<details class="extraHome" data-fold="extraHome"><summary><span class="whenClosed">More</span><span class="whenOpen">Less</span></summary><div class="extraCards">${extra.map(([k,s])=>`<div class="moreCard w${k}">${s}</div>`).join('')}</div></details>`
 }
 
 // budgets
@@ -485,23 +739,26 @@ function progressBlock(name,v,b){
 }
 function budgetRing(v,b,size=''){
  let [state,cl]=warning(v,b),n=b?Math.min(100,v/b*100):0;
- return `<div class="orbit ${size} ${cl}" aria-label="${state}"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="43" fill="none" stroke="var(--edge)" stroke-width="8"/><circle class="arc" cx="50" cy="50" r="43" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="8" pathLength="100" stroke-dasharray="${n} 100" opacity="${n?1:0}" transform="rotate(-90 50 50)"/></svg><div><b>${b?Math.floor(100*v/b)+'%':'—'}</b><small>used</small></div></div>`
+ return `<div class="orbit ${size} ${cl}" aria-label="${state}"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="43" fill="none" stroke="var(--edge)" stroke-width="8"/><circle class="arc" cx="50" cy="50" r="43" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="8" pathLength="100" stroke-dasharray="${n} 100" opacity="${n?1:0}" transform="rotate(-90 50 50)"/></svg><div><b>${b?(v/b>=10?'999+':Math.floor(100*v/b))+'%':'—'}</b></div></div>`
 }
 function mainBudget(){
  let {carry,limit,spent,left,daily,projection}=pace(),g=goalData(),[state,cl]=warning(spent,limit);
- let desc=limit?`<div class="row budgetHero">${budgetRing(spent,limit)}<div class="stack"><div><div class="num">${money(Math.abs(limit-spent))}</div><small>${spent>limit?'over budget':'remaining'} · ${money(limit)} limit</small></div><div class="${cl}">${state}</div></div></div>`:
- `<div class="row budgetHero">${budgetRing(spent,0)}<div><div class="num">${money(spent)}</div>${small('Spent this month across both categories')}</div></div>`;
- let foot=limit?count(left,'day')+' left, including today.'+(carry?' Includes '+money(carry)+' carried over.':''):'Set a monthly limit to see how much is left per day.';
- return card('Monthly budget','wallet',desc+`<div class="paceGrid"><div>${small('Available per day')}<strong id="allowance">${limit?money(daily):'—'}</strong></div><div>${small('Projected total')}<strong id="projection">${money(projection)}</strong></div></div>`+small(foot)+details('How this is calculated',small('Both categories count. The daily amount divides the remaining budget by days left, including today, rounded down to the cent. The projection uses your average daily spending so far this month.'))+(g.annual?progressBlock('Annual limit',sum(during(all,yr)),g.annual):''),btn('goals',limit?'Edit':'Set limit','','link'))
+ let title=months[+mo.slice(5)-1]+' budget';
+ let body=limit?list([['Spent',money(spent)+' / '+money(limit)],['Per day left',money(daily)],['Projected',money(projection)],...(carry?[['Rollover',money(carry)]]:[])]):list([['Spent',money(spent)],['Projected',money(projection)]]);
+ let note=details('How it works',small('Both categories count. '+(limit?'The remaining budget covers '+count(left,'day')+', including today. ':'')+'The projection uses your daily average so far.'));
+ let edit=btn('goals',limit?'Edit budget':'Set limit','edit41','wide');
+ const name=`<div class="grow budgetTitle"><small>${title}</small><div><strong>${money(limit?Math.abs(limit-spent):spent)}</strong> ${limit?spent>limit?'over':'left':'spent'}</div></div>`;
+ const warn=cl==='bad'||cl==='amber'?`<span class="budgetSignal ${cl}">${state.replace(' warning',' alert')}</span>`:'';
+ return `<details class="card budgetStrip" data-fold="${page}-budget"><summary>${budgetRing(spent,limit,'smallOrbit')}${name}${warn}</summary><div class="column">${body}${g.annual?progressBlock('Annual limit',sum(during(all,yr)),g.annual):''}${note}${edit}</div></details>`
 }
 function historyBudget(){
  const y=budgetYear||yr,n=y===yr?+mo.slice(-2):12,monthsList=range(n).map(i=>y+'-'+pad(n-i)),values=monthsList.map(m=>({m,...monthlyLimit(m)})),finished=values.filter(x=>x.limit&&!x.estimate&&x.m<mo),met=finished.filter(x=>x.spent<=x.limit).length;
- let info=finished.length?`<div class="nested">${line('Completed months within budget',met+' of '+finished.length)}${small('Using saved monthly limits, including rollover.')}</div>`:'';
- return card('Budget history','history',yearSelect('budgetYear',y)+info+small('Both categories · Each limit includes eligible rollover. Months before your first saved limit use an estimate.')+`<div class="stack">${values.map(({m,spent,limit,estimate,carry})=>`<div class="budgetMonth"><div class="spread"><strong>${months[+m.slice(-2)-1]}</strong>${!limit?small('No limit'):`<span class="${spent>limit?'bad':'good'}">${money(Math.abs(limit-spent))} ${spent>limit?'over':m===mo?'left':'under'}</span>`}</div>${track(spent,limit,spent>limit&&limit?'var(--bad)':'var(--accent)')}${small(money(spent)+' spent'+(limit?' of '+money(limit):'')+(estimate?' · Estimate':m===mo?' · In progress':' · Saved')+(carry?' · '+money(carry)+' carried':''))}</div>`).join('')}</div>`)
+ let info=finished.length?`<div class="nested">${line('Completed months within budget',met+' of '+finished.length)}${''}</div>`:'';
+ return card('Budget history','history',yearSelect('budgetYear',y)+info+details('About limits',small('Both categories, including rollover. Earlier limits are estimates.'))+`<div class="stack">${values.map(({m,spent,limit,estimate,carry})=>`<div class="budgetMonth"><div class="spread"><strong>${months[+m.slice(-2)-1]}</strong>${!limit?small('No limit'):`<span class="${spent>limit?'bad':'good'}">${money(Math.abs(limit-spent))} ${spent>limit?'over':m===mo?'left':'under'}</span>`}</div>${track(spent,limit,spent>limit&&limit?'var(--bad)':'var(--accent)')}${small(money(spent)+' spent'+(limit?' of '+money(limit):'')+(estimate?' · Estimate':m===mo?' · Current':'')+(carry?' · '+money(carry)+' carried':''))}</div>`).join('')}</div>`)
 }
 let budgetYear='';
-function budgetsPage(){return `<div class="columns"><div class="column">${mainBudget()+goalProgress()+budgets4(true)}</div>${historyBudget()}</div>`}
-function levelFields(){let [a,b]=warningLevels();return heading('Budget warnings','target')+pair(input('warn1','First warning (%)',a,'number','min="1" max="98" inputmode="numeric"'),input('warn2','Second warning (%)',b,'number','min="2" max="99" inputmode="numeric"'))+small('On-screen warnings apply to combined and category budgets. Reaching 100% always triggers a limit warning.')}
+function budgetsPage(){return `<div class="columns"><div class="column">${mainBudget()+btn('goals','Edit limits','settings')+goalProgress()+fold('catLimits','Category budgets',budgets4(true),'pie','', 'flatInside')}</div>${historyBudget()}</div>`}
+function levelFields(){let [a,b]=warningLevels();return details('Budget alerts',pair(input('warn1','First warning (%)',a,'number','min="1" max="98" inputmode="numeric"'),input('warn2','Second warning (%)',b,'number','min="2" max="99" inputmode="numeric"'))+small('Applies to all budgets. The 100% alert is always on.'))}
 function applyGoals(budget,annual,base,goal,budgets){
  let w=[$('warn1'),$('warn2')].map(x=>Number(x.value));
  if(!validBudgetSettings({warnings4:w}))return fail('Use increasing whole percentages between 1 and 99.');
@@ -513,66 +770,74 @@ function applyGoals(budget,annual,base,goal,budgets){
 let trendMode='month',trendIdx=5,calMonth=mo,heatYear=yr,breakPeriod='year',explore={mode:'month',month:mo,year:yr,from:yr+'-01-01',to:today};
 const optionsFrom=arr=>Object.fromEntries(arr.map(v=>[v,v])),yearOptions=()=>uniq([yr,...all.map(x=>yOf(x.date)),String(yr-1),String(yr-2)]).sort().reverse(),yearSelect=(id,y)=>`<label>Year<select id="${id}">${optionList(uniq([y,...yearOptions()]).sort().reverse(),y)}</select></label>`;
 function stats(){
- return `<div class="statsTabs">${Object.entries({overview:'Overview',compare:'Compare',calendar:'Calendar',explorer:'Explorer',breakdown:'Breakdown',budgets:'Budgets'}).map(([k,v])=>btn('sub',v,'','',k,`aria-pressed="${k===sub}"`)).join('')}</div><div id="statArea" class="column">${({overview,compare:comparisonView,breakdown,calendar,explorer,budgets:budgetsPage})[sub]()}</div>`
+ const names={overview:'Overview',compare:'Compare',calendar:'Calendar',explorer:'Explorer',breakdown:'Breakdown',budgets:'Budgets'};
+ const tab=k=>btn('sub',names[k],'','',k,`aria-pressed="${k===sub}"`);
+ let first=['overview','compare','calendar'],more=Object.keys(names).filter(k=>!first.includes(k)),chosen=more.includes(sub);
+ return `<div class="statsTabs">${first.map(tab).join('')}<details id="statsMenu"><summary class="${chosen?'on':''}">${chosen?names[sub]:'More'}${icon('down',13)}</summary><div>${more.map(tab).join('')}</div></details></div><div id="statArea" class="column">${({overview,compare:comparisonView,breakdown,calendar,explorer,budgets:budgetsPage})[sub]()}</div>`
+}
+function statFold(key,name,ic,body){
+ return `<section class="statLine"><details class="fold" data-fold="${key}"><summary>${icon(ic,19)}<h2 class="grow">${name}</h2></summary><div class="foldBody column">${body}</div></details></section>`
 }
 function trends(){
  let step={month:1,quarter:3,year:12}[trendMode],start=yr+'-'+pad(Math.floor((+mo.slice(-2)-1)/step)*step+1),s=i=>mShift(start,(i-5)*step)+'-01';
  let vals=range(6).map(i=>{let a=s(i),b=shift(s(i+1),-1),l=step===1?fmt(a,{month:'short'}):step===3?'Q'+Math.ceil(+a.slice(5,7)/3):yOf(a);return {a,b,l,v:sum(within(p,a,b)),label:step===1?monthTitle(mOf(a)):l+(step===3?' '+yOf(a):'')}});
  let t=vals[trendIdx],prev=sum(within(p,s(4),shift(s(4),Math.min(gap(s(5),today),gap(s(4),vals[4].b))))),best=vals.slice(0,5).sort((a,b)=>b.v-a.v),max=Math.max(1,...vals.map(x=>x.v)),total=vals.reduce((a,b)=>a+b.v,0);
- return card(({month:'Monthly',quarter:'Quarterly',year:'Yearly'})[trendMode]+' spending trends','bars',
- seg('trendMode',{month:'Monthly',quarter:'Quarterly',year:'Yearly'},trendMode)+
- `<div class="spread"><div><div class="eyebrow">Last 6 ${trendMode}s</div><div class="num">${money(total)}</div></div><small class="end">${change(vals[5].v,prev)}${prev?'<br>vs same days last '+trendMode:''}</small></div>
+ const mode={month:'Monthly',quarter:'Quarterly',year:'Yearly'}[trendMode];
+ const options=`<details id="trendPicker"><summary>6 ${trendMode}s ${icon('down',13)}</summary>${seg('trendMode',{month:'Months',quarter:'Quarters',year:'Years'},trendMode)}</details>`;
+ const summary=`<div class="spread"><div class="num">${money(total)}</div>${options}</div>`;
+ let note=prev&&!privateMode?line('Current vs prior '+trendMode,change(vals[5].v,prev)):'';
+ return card(mode+'<span class="sr"> spending</span> trends','bars',summary+`
  <div class="bars" id="trendbars61">${vals.map((x,i)=>btn('bar',`<span class="bar" style="height:${Math.max(2,x.v/max*134)}px"></span><span>${x.l}</span>`,'','',i,`aria-label="${x.label} ${money(x.v)}" aria-pressed="${trendIdx===i}"`)).join('')}</div>
  <div class="nested" id="trenddetail61">${line(t.label,money(t.v))}</div>`+
- details('Completed periods',list([['Highest · '+best[0].label,money(best[0].v)],['Lowest · '+best.at(-1).label,money(best.at(-1).v)],['Average of 5',money((total-vals[5].v)/5)]])))
+ fold('trendDetail','Details',note+list([['Highest · '+best[0].label,money(best[0].v)],['Lowest · '+best.at(-1).label,money(best.at(-1).v)],['Average · last 5 complete',money((total-vals[5].v)/5)]])))
 }
 function insights(){
  let recent=within(p,shift(today,-29),today),prev=within(p,shift(today,-59),shift(today,-30)),dates=[...totals(p).keys()].sort(),wd=highest(totals(p,x=>weekdays[dateOf(x.date).getDay()])),r=sum(recent),prior=sum(prev),ps=sortedGroups(recent);
- let before=mShift(mo,-1),cut=before+'-'+pad(Math.min(+today.slice(-2),+lastDay(before).slice(-2))),then=sum(within(p,before+'-01',cut)),now=sum(within(p,mo+'-01',mo+cut.slice(-3))),weekend=sum(recent.filter(x=>[0,6].includes(dateOf(x.date).getDay())));
- return card('ViceTrack Intelligence','spark',intelligence()+(!p.length?empty('Patterns will appear when you record spending.'):`<div class="stack"><h3>${money(r)} in the last 30 days</h3><p>${change(r,prior)}${prior?' compared with the previous 30 days.':''} ${ps.length?count(ps.length,'purchase')+' across '+count(totals(recent).size,'day')+'.':''}</p></div>`+
- list([['Average purchase · 30 days',ps.length?money(r/ps.length):'—'],['Weekend share · 30 days',pct(weekend,r)],['Highest spending weekday · all time',wd[0]],['Average gap between spending days',dates.length>1?(gap(dates[0],dates.at(-1))/(dates.length-1)).toFixed(1)+' days':'—'],['First '+count(+cut.slice(-2),'day')+' vs last month',change(now,then)],['Days since last spending',gap(dates.at(-1),today)]])+small('Based on recorded purchases in '+filters[filter].toLowerCase()+'.'))+btn('openCompare','Compare months','stats','wide'),chip('2.0'))
+ let weekend=sum(recent.filter(x=>[0,6].includes(dateOf(x.date).getDay())));
+ const extra=p.length?fold('patternDetails','Details',intelligence()+list([['Last 30 days',money(r)],['Prior 30 days',money(prior)],['Purchases',ps.length],['Spending days',totals(recent).size],['Per purchase',ps.length?money(r/ps.length):'—'],['Weekend share',pct(weekend,r)],['Top weekday · lifetime',wd[0]],['Avg. gap · lifetime',dates.length>1?(gap(dates[0],dates.at(-1))/(dates.length-1)).toFixed(1)+' days':'—'],['Days since last purchase',gap(dates.at(-1),today)]])):'';
+ return card('ViceTrack Intelligence','spark',shortInsight()+extra,btn('openCompare','Compare','','link'),'intel')
 }
 function annual(){
  let n=+mo.slice(5),series=[yr-1,+yr].map(y=>range(n).map(i=>sum(within(p,y+'-01-01',i===n-1?y+today.slice(4):lastDay(y+'-'+pad(i+1)))))),max=Math.max(1,...series.flat()),labels=n===1?['Jan']:['Jan',months[n-1].slice(0,3)];
  let svg=`<svg class="chart" style="cursor:auto" viewBox="0 0 330 114" role="img" aria-label="Cumulative annual spending compared through today"><path d="M4 104H326M4 54H326M4 4H326" stroke="currentColor" opacity=".12" stroke-dasharray="3 4"/>${series.map((s,i)=>`<path d="M4 104 ${s.map((v,j)=>'L'+(4+322*(j+1)/n)+' '+(104-98*v/max)).join(' ')}" fill="none" stroke="${i?'var(--accent)':'var(--second)'}" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>`).join('')}</svg>`;
- return card('Year-over-year comparison','stats',small('Cumulative through '+fmt(today))+svg+`<div class="chartaxis">${labels.map(s=>'<span>'+s+'</span>').join('')}</div>`+list([0,1,2].map(i=>[`<span class="legend"><i class="dot" style="background:${['var(--accent)','var(--second)','var(--sub)'][i]}"></i>${yr-i} YTD</span>`,money(sum(within(p,(yr-i)+'-01-01',(yr-i)+today.slice(4))))])))
+ return statFold('annual','Year-over-year comparison','stats',small('Cumulative through '+fmt(today))+svg+`<div class="chartaxis">${labels.map(s=>'<span>'+s+'</span>').join('')}</div>`+list([0,1,2].map(i=>[`<span class="legend"><i class="dot" style="background:${['var(--accent)','var(--second)','var(--sub)'][i]}"></i>${yr-i} YTD</span>`,money(sum(within(p,(yr-i)+'-01-01',(yr-i)+today.slice(4))))])))
 }
 function donut(rows){let sumV=rows.reduce((a,b)=>a+b[1],0),start=0,cols=['var(--accent)','var(--second)','#ffac89','#99aaff','#ee8cc4','#d1b06d','#91b581'];
  let stops=rows.map(([k,v],i)=>{let lo=start;start+=v*100/(sumV||1);return `${cols[i%cols.length]} ${lo}% ${start}%`});
- return !sumV?empty('No spending for this selection.'):`<div class="ring" style="background:conic-gradient(${stops.join(',')})"><div class="ringval">${money(sumV)}</div></div><div class="list">${rows.map(([k,v,info],i)=>btn('donut',`<span class="dot" style="background:${cols[i%cols.length]}"></span><span class="grow" style="text-align:left">${E(k)}<br>${small(info?E(info)+' · '+pct(v,sumV):pct(v,sumV))}</span><strong>${money(v)}</strong>`,'','plain wide',v)).join('')}</div>`
+ return !sumV?empty('No purchases.'):`<div class="ring" style="background:conic-gradient(${stops.join(',')})"><div class="ringval">${money(sumV)}</div></div><div class="list">${rows.map(([k,v,info],i)=>btn('donut',`<span class="dot" style="background:${cols[i%cols.length]}"></span><span class="grow" style="text-align:left">${E(k)}<br>${small(info?E(info)+' · '+pct(v,sumV):pct(v,sumV))}</span><strong>${money(v)}</strong>`,'','plain wide',v)).join('')}</div>`
 }
-function records(){return card('Spending records','trophy',personalRecords(p)+list([['Day',d=>d],['Week of',monday],['Month',mOf],['Year',yOf]].map(([k,fn])=>{let r=highest(totals(p,x=>fn(x.date)));return [k+(r?' · '+r[0]:''),r?money(r[1]):'—']})))}
-function rolling(){return card('Rolling averages','history',list([['This month',money(sum(during(p,mo)))],['Last full month',money(sum(during(p,mShift(mo,-1))))],...[7,30,90].map(n=>[n+' days · daily average',money(sum(within(p,shift(today,1-n),today))/n)])]))}
-function forecast(){let avg=sum(during(p,yr))/(gap(yr+'-01-01',today)+1);return card('Spending forecast','stats',`<div><div class="num">${money(avg*(gap(yr+'-01-01',yr+'-12-31')+1))}</div>${small('Projected for '+yr)}</div>`+list([1,5,10].map(n=>[count(n,'year'),money(avg*365.25*n)]))+small('Straight-line estimates using your recorded year-to-date daily average.'))}
+function records(){return statFold('records','Spending records','trophy',personalRecords(p)+list([['Day',d=>d],['Week of',monday],['Month',mOf],['Year',yOf]].map(([k,fn])=>{let r=highest(totals(p,x=>fn(x.date)));return [k+(r?' · '+r[0]:''),r?money(r[1]):'—']})))}
+function rolling(){return statFold('avg','Rolling averages','history',list([['This month',money(sum(during(p,mo)))],['Last full month',money(sum(during(p,mShift(mo,-1))))],...[7,30,90].map(n=>[n+' days · daily average',money(sum(within(p,shift(today,1-n),today))/n)])]))}
+function forecast(){let avg=sum(during(p,yr))/(gap(yr+'-01-01',today)+1);return statFold('forecast','Spending forecast','stats',`<div><div class="num">${money(avg*(gap(yr+'-01-01',yr+'-12-31')+1))}</div>${small('Projected for '+yr)}</div>`+list([1,5,10].map(n=>[count(n,'year'),money(avg*365.25*n)]))+small('Straight-line estimates using your recorded year-to-date daily average.'))}
 function overview(){
- return `<div class="overviewGrid">${trends()}${insights()}${annual()}${card('Category breakdown','pie',small('Lifetime · '+filters[filter])+donut(categories.map(c=>[niceCat[c],sum(by(p,c))])))}${yearHeat()}${records()}${rolling()}${forecast()}</div>`+btn('reports','Open report center','report','wide')
+ return `<div class="overviewGrid"><div class="column">${trends()}${insights()}</div><div class="column"><div class="menuGroup">${annual()}${statFold('categories','Category breakdown','pie',small('Lifetime · '+filters[filter])+donut(categories.map(c=>[niceCat[c],sum(by(p,c))])))}${yearHeat(true)}${records()}${rolling()}${forecast()}</div>${btn('reports','Reports','report','wide')}</div></div>`
 }
 function calendarCells(m,arr){
  let a=totals(during(arr,m)),peak=Math.max(1,...a.values()),first=m+'-01',off=dateOf(first).getDay();
- return `<div class="cal">${weekdays.map(s=>small(s.slice(0,2))).join('')}${'<span></span>'.repeat(off)}${range(+lastDay(m).slice(-2)).map(i=>heatCell(m+'-'+pad(i+1),a,peak,i+1)).join('')}</div>`+heatLegend()+`<div class="daydetail caption" aria-live="polite">Tap a day for details.</div>`
+ return `<div class="cal">${weekdays.map(s=>small(s.slice(0,2))).join('')}${'<span></span>'.repeat(off)}${range(+lastDay(m).slice(-2)).map(i=>heatCell(m+'-'+pad(i+1),a,peak,i+1)).join('')}</div>`+heatLegend()+`<div class="daydetail caption" aria-live="polite"></div>`
 }
 function heatCell(d,a,peak,l=''){let v=a.get(d)||0;return btn('day',l,'',d===today?'today':'',d,`aria-label="${d} · ${d>today?'Future date':money(v)}" style="${d>today?'opacity:.3':v?'background:color-mix(in srgb,var(--accent) '+(23+Math.round(77*v/peak))+'%,var(--panel));'+(v/peak>.59?'color:var(--on)':''):''}"`)}
-function heatLegend(){return `<div class="legend muted" style="justify-content:center;font-size:11px">No spending ${[0,25,50,75,100].map(n=>`<i style="width:11px;height:11px;border-radius:3px;background:color-mix(in srgb,var(--accent) ${n}%,var(--edge))"></i>`).join('')}Higher spending</div>`}
-function yearHeat(){let a=totals(during(p,heatYear)),peak=Math.max(1,...a.values());return card('Annual spending heatmap','calendar',yearSelect('heatYear',heatYear)+[1,7].map(i=>{let start=heatYear+'-'+pad(i)+'-01',end=lastDay(heatYear+'-'+pad(i+5)),offset=dateOf(start).getDay();return `<div class="chartaxis">${months.slice(i-1,i+5).map(s=>'<span>'+s.slice(0,3)+'</span>').join('')}</div><div class="heat">${'<span></span>'.repeat(offset)}${range(gap(start,end)+1).map(n=>heatCell(shift(start,n),a,peak)).join('')}</div>`}).join('')+heatLegend()+'<div class="daydetail caption" aria-live="polite">Tap a day for details.</div>')}
+function heatLegend(){return `<div class="legend muted" style="justify-content:center;font-size:11px">Less ${[0,25,50,75,100].map(n=>`<i style="width:11px;height:11px;border-radius:3px;background:color-mix(in srgb,var(--accent) ${n}%,var(--edge))"></i>`).join('')}More</div>`}
+function yearHeat(collapsed=false){let a=totals(during(p,heatYear)),peak=Math.max(1,...a.values());return (collapsed?body=>statFold('heat','Annual spending heatmap','calendar',body):body=>card('Year heatmap','calendar',body))(yearSelect('heatYear',heatYear)+[1,7].map(i=>{let start=heatYear+'-'+pad(i)+'-01',end=lastDay(heatYear+'-'+pad(i+5)),offset=dateOf(start).getDay();return `<div class="chartaxis">${months.slice(i-1,i+5).map(s=>'<span>'+s.slice(0,3)+'</span>').join('')}</div><div class="heat">${'<span></span>'.repeat(offset)}${range(gap(start,end)+1).map(n=>heatCell(shift(start,n),a,peak)).join('')}</div>`}).join('')+heatLegend()+'<div class="daydetail caption" aria-live="polite"></div>')}
 function pickDay(b,d){let sec=b.closest('section'),a=during(p,d);$all('[data-act=day]',sec).forEach(e=>e.removeAttribute('aria-pressed'));b.setAttribute('aria-pressed',true);sec.querySelector('.daydetail').innerHTML=`<b>${d}</b> · ${d>today?'Future date':!a.length?'No purchases recorded':money(sum(a))+list(groups61(a).map(g=>[E(groupTitle(g)),money(sum(g))]))}`}
 function barRows(arr,cl=''){let max=arr.reduce((s,x)=>Math.max(s,x[1]),1);return `<div class="stack ${cl}">${arr.map(([name,v])=>`<div class="barrow"><div class="spread caption" style="margin-bottom:6px"><span>${E(name)}</span><b>${money(v)}</b></div>${track(v,max)}</div>`).join('')}</div>`}
-const weekdayCard=arr=>card('Spending by weekday','calendar',barRows(weekdays.map((wd,i)=>[wd,sum(arr.filter(x=>dateOf(x.date).getDay()===i))])));
-function monthControl(id,m){return `<div class="row">${circle('prevMonth','prev','Previous month',id,m==='1900-01'?'disabled':'')}<div class="grow">${input(id,'Month',m,'month',`min="1900-01" max="${mo}"`)}</div>${circle('nextMonth','next','Next month',id,m>=mo?'disabled':'')}</div>`}
-function calendar(){return `<div class="columns"><div class="column">${card('Warmth calendar','calendar',monthControl('calMonth',calMonth)+line(monthTitle(calMonth),money(sum(during(p,calMonth))))+calendarCells(calMonth,p))}${weekdayCard(during(p,calMonth))}</div>${yearHeat()}</div>`}
+const weekdayCard=arr=>statFold('weekdays','By weekday','calendar',barRows(weekdays.map((wd,i)=>[wd,sum(arr.filter(x=>dateOf(x.date).getDay()===i))])));
+function monthControl(id,m){return `<div class="row">${circle('prevMonth','prev','Previous month',id,m==='1900-01'?'disabled':'')}<div class="grow">${input(id,'<span class="sr">Month</span>',m,'month',`min="1900-01" max="${mo}"`)}</div>${circle('nextMonth','next','Next month',id,m>=mo?'disabled':'')}</div>`}
+function calendar(){return `<div class="columns"><div class="column">${card('Warmth calendar','calendar',monthControl('calMonth',calMonth)+line('Total',money(sum(during(p,calMonth))))+calendarCells(calMonth,p))}${weekdayCard(during(p,calMonth))}</div>${yearHeat()}</div>`}
 function explorerRange(){let {mode,month,year,from,to}=explore;
  if(mode==='all')return ['1900-01-01',today];if(mode==='custom')return [from,to];if(mode==='month')return [month+'-01',lastDay(month)];return [year+'-01-01',mode==='ytd'?year+today.slice(4):year+'-12-31']}
 function explorer(){
  let {mode,month,year,from,to}=explore,[a,b]=explorerRange(),arr=within(p,a,b),isM=mode==='month';
- let controls=sel('exMode','View',{month:'Individual month',year:'Full year',ytd:'Year to date',all:'Lifetime by year',custom:'Custom range'},mode)+(isM?monthControl('exMonth',month):mode==='custom'?pair(dateInput('exFrom','From',from),dateInput('exTo','To',to)):mode==='all'?'':yearSelect('exYear',year));
- if(mode==='custom'&&(!validDay(from)||!validDay(to)||from>to))return card('Spending explorer','search',controls+empty('Choose a valid start and end date, up to today.'));
+ let controls=sel('exMode','View',{month:'Month',year:'Full year',ytd:'Year to date',all:'Lifetime',custom:'Custom range'},mode)+(isM?monthControl('exMonth',month):mode==='custom'?pair(dateInput('exFrom','From',from),dateInput('exTo','To',to)):mode==='all'?'':yearSelect('exYear',year));
+ if(mode==='custom'&&(!validDay(from)||!validDay(to)||from>to))return card('Explorer','search',controls+empty('Choose a valid start and end date, up to today.'));
  let rows=(isM||mode==='custom')?[...totals(arr)].sort(([a],[b])=>a.localeCompare(b)).map(([d,v])=>[isM?fmt(d,{weekday:'short',day:'numeric',month:'short'}):d,v]):mode==='all'?[...totals(arr,x=>yOf(x.date))].sort():months.slice(0,mode==='year'?12:+mo.slice(-2)).map((s,i)=>[s,sum(during(arr,year+'-'+pad(i+1)))]);
- return `<div class="columns"><div class="column">${card('Spending explorer','search',controls+'<div class="num">'+money(sum(arr))+'</div>'+small(count(groups61(arr).length,'purchase')+' · '+count(tins(arr),'tin'))+(isM?calendarCells(month,arr):''))}${weekdayCard(arr)}</div>${card(isM||mode==='custom'?'Days with spending':mode==='all'?'By year':'By month','bars',rows.length?barRows(rows,'exRows'):empty('No spending recorded.'))}</div>`
+ return `<div class="columns"><div class="column">${card('Explorer','search',controls+'<div class="num">'+money(sum(arr))+'</div>'+small(count(groups61(arr).length,'purchase')+' · '+count(tins(arr),'tin'))+(isM?calendarCells(month,arr):''))}${weekdayCard(arr)}</div>${card(isM||mode==='custom'?'Days with spending':mode==='all'?'By year':'By month','bars',rows.length?barRows(rows,'exRows'):empty('No spending recorded.'))}</div>`
 }
 function breakdown(){
  let arr=breakPeriod==='explorer'?within(p,...explorerRange()):breakPeriod==='all'?p:during(p,breakPeriod==='year'?yr:mo),z=by(arr,'zyn');
  let selector=sel('breakPeriod','View',{month:'This month',year:'Year to date',all:'Lifetime',explorer:'Explorer selection'},breakPeriod)+(breakPeriod==='explorer'?small(explorerRange().join(' to ')):'');
  let rows=fn=>{let map=new Map();for(let x of z){let key=fn(x),item=map.get(key)||[key,0,0];item[1]+=x.cents;item[2]+=x.qty;map.set(key,item)}return [...map.values()].sort((a,b)=>b[1]-a[1]).map(([k,v,n])=>[k,v,count(n,'tin')+' · '+money(v/n)+'/tin'])};
- return `<div class="columns"><div class="column">${card('Category breakdown','pie',selector+donut(categories.map(c=>[niceCat[c],sum(by(arr,c))])))}</div><div class="column">${filter==='alcohol'?'':card('Spending by brand','pouch',donut(rows(brandName)))+card('Spending by flavor','pie',donut(rows(x=>brandName(x)+' · '+flavorName(x))))}</div></div>`
+ return `<div class="columns"><div class="column">${card('Category breakdown','pie',selector+donut(categories.map(c=>[niceCat[c],sum(by(arr,c))])))}</div><div class="column">${filter==='alcohol'?'':card('Brands','pouch',donut(rows(brandName)))+card('Flavors','pie',donut(rows(x=>brandName(x)+' · '+flavorName(x))))}</div></div>`
 }
 
 // advanced
@@ -618,14 +883,22 @@ function monthlyAnalysis(){
  return privateMode?'Show amounts to read your spending comparison.':sentences.join(' ')
 }
 function intelligence(){return `<div class="insightText"><strong>${filters[filter]} · ${monthTitle(mo)}</strong><p>${monthlyAnalysis()}</p></div>`}
-function miniInsight(){return card('Monthly insights','spark',`<p class="narrative">${monthlyAnalysis()}</p>`,btn('openCompare','Compare','stats','link'))}
+function shortInsight(){
+ if(privateMode)return small('Amounts hidden');
+ if(!p.length)return small('No purchases yet.');
+ let prev=mShift(mo,-1),k=Math.min(+today.slice(-2),+lastDay(prev).slice(-2)),a=monthData(prev,p,k),b=monthData(mo,p,k);
+ let q=pace(),v=Math.round(sum(during(p,mo))*q.days/q.elapsed),limit=filter==='all'?q.limit:data.budgets?.[filter+'-monthly']||0;
+ let comparison=a.total?change(b.total,a.total):b.total?money(b.total)+' more':'No change';
+ return `<div class="insightPair"><div>${small('vs '+months[+prev.slice(5)-1].slice(0,3)+(k===1?' 1':' 1–'+k))}<strong>${comparison}</strong></div><div>${small('Month-end est.')}<strong>${money(v)}</strong></div></div>`+(limit?`<div class="estimate ${v>limit?'bad':'good'}">${v===limit?'On budget':money(Math.abs(limit-v))+(v>limit?' over budget':' under budget')}</div>`:'')
+}
+function miniInsight(){return card('This month','spark',shortInsight(),btn('openCompare','Compare','','link'))}
 function personalRecords(arr){
  if(!arr.length)return '';
  let groups=groups61(arr),largest=groups.reduce((a,g)=>{let cost=sum(g);return cost>a.cost?{cost,date:g[0].date}:a},{cost:0});
  let ds=[...totals(arr).keys()].sort(),streak=0;
  for(let i=0;i<ds.length;i++){let next=ds[i+1]||today;streak=Math.max(streak,gap(ds[i],next)-(ds[i+1]?1:0))}
  let months=totals(groups.map(g=>({date:g[0].date,cents:1})),x=>mOf(x.date)),busy=highest(months);
- return list([['Largest purchase · '+largest.date,money(largest.cost)],['Most purchases · '+monthTitle(busy[0]),busy[1]],['Longest gap without a log',count(streak,'day')]])+small('Based on the dates and purchases in your records.')+'<div class="eyebrow">Highest totals</div>'
+ return list([['Largest purchase · '+largest.date,money(largest.cost)],['Most purchases · '+monthTitle(busy[0]),busy[1]],['Longest gap without a log',count(streak,'day')]])+'<div class="eyebrow">Highest totals</div>'
 }
 function consistency(arr=p,end=mo){
  // Paired months use bounded relative differences. Do not reward pairs of blank months.
@@ -637,14 +910,14 @@ function consistency(arr=p,end=mo){
 }
 function consistencyCard(){
  let {months,score}=consistency(p,compareB),ready=score!==null;
- return card('Spending consistency','target',(ready?`<div class="row budgetHero">${ring(score,100,score+' / 100')}<div><h3>${score>=80?'Similar monthly totals':score>=50?'Some month-to-month variation':'Wide month-to-month variation'}</h3>${small(months[0]+' to '+months.at(-1))}</div></div>`:empty('Log spending in at least three of the last six completed months to see a score.'))+
+ return statFold('consistency','Spending consistency','target',(ready?`<div class="row budgetHero">${ring(score,100,score+' / 100')}<div><h3>${score>=80?'Similar monthly totals':score>=50?'Some month-to-month variation':'Wide month-to-month variation'}</h3>${small(months[0]+' to '+months.at(-1))}</div></div>`:empty('Requires purchases in 3 of the last 6 full months.'))+
  details('How the score works',small('For each pair of consecutive months, we divide the smaller total by the larger. The score is the average ratio times 100. We use up to six finished months through the second selection, skipping pairs with two zeros and dates before tracking began. A higher score means more similar totals, regardless of the amount spent.')))
 }
 const shortMonth=m=>fmt(m+'-01',{month:'short',year:'numeric'});
 function tinChart(){
  let n=+tinMonths,arr=range(n).map(i=>monthData(mShift(compareB,i-n+1),p)),amount=arr.reduce((a,v)=>a+v.tn,0),qty=arr.reduce((a,v)=>a+v.qty,0),max=Math.max(1,...arr.map(d=>d.unit||0));
  let chart=`<div class="tinChart">${arr.map((d,i)=>btn('unitDetail',`<span class="stick" style="height:${d.unit?Math.max(4,d.unit/max*96):3}px"></span><span>${months[+d.m.slice(5)-1].slice(0,n===6?3:1)}</span>`,'','',d.m,`aria-pressed="${i===n-1}" aria-label="${shortMonth(d.m)} ${d.qty?money(d.unit):'No purchases'}"`)).join('')}</div>`;
- return card('Average price per tin','pouch',seg('tinMonths',{6:'6 months',12:'12 months'},tinMonths)+small(shortMonth(arr[0].m)+' – '+shortMonth(compareB)+' · Full months up to today')+(qty?`<div class="num">${money(amount/qty)}</div>`+small('Total pouch spending divided by '+count(qty,'tin'))+chart+`<div id="tinDetail" class="nested" aria-live="polite">${unitInfo(arr.at(-1))}</div>`:empty('No tins recorded for this period.')))
+ return card('Price per tin','pouch',seg('tinMonths',{6:'6 months',12:'12 months'},tinMonths)+small(shortMonth(arr[0].m)+' – '+shortMonth(compareB))+(qty?`<div class="num">${money(amount/qty)}</div>`+small(count(qty,'tin'))+chart+`<div id="tinDetail" class="nested" aria-live="polite">${unitInfo(arr.at(-1))}</div>`:empty('No tins recorded for this period.')))
 }
 function unitInfo(d){return line(shortMonth(d.m),d.qty?money(d.unit)+' / tin · '+count(d.qty,'tin'):'No purchases')}
 let compared=[];
@@ -654,7 +927,7 @@ function compareChart(a,b){
  return `<div class="comparePlot"><svg id="compareGraph" class="chart" viewBox="0 0 330 120" tabindex="0" role="slider" aria-label="Compare cumulative spending by day" aria-valuemin="1" aria-valuemax="${days}" aria-valuenow="${days}">
  <path d="M5 11H325M5 44H325M5 77H325M5 110H325" stroke="currentColor" opacity=".14" stroke-dasharray="3 4"/>
  ${path(a,'var(--second)','5 5')+path(b,'var(--accent)','none')}<path id="compareGuide" stroke="var(--sub)" opacity=".7" stroke-dasharray="4 3"/></svg>
- <div class="chartaxis"><span>Day 1</span>${days>3?'<span>Day '+Math.ceil(days/2)+'</span>':''}<span>Day ${days}</span></div></div><div class="caption" id="compareRead" aria-live="polite">Slide across the chart to compare running totals.</div>`
+ <div class="chartaxis"><span>Day 1</span>${days>3?'<span>Day '+Math.ceil(days/2)+'</span>':''}<span>Day ${days}</span></div></div><div class="caption" id="compareRead" aria-live="polite"></div>`
 }
 function wireCompare(){
  const el=$('compareGraph');if(!el)return;let [a,b]=compared,n=Math.max(a.days,b.days),current=n,drag=null;
@@ -670,16 +943,16 @@ function comparisonView(){
  let a=monthData(compareA),b=monthData(compareB);
  if(matchDays){let cut=Math.min(a.days,b.days);a=monthData(compareA,p,cut);b=monthData(compareB,p,cut)}
  compared=[a,b];
- let monthField=(id,label,m)=>input(id,'<span>'+label+'</span>',m,'month',`min="1900-01" max="${mo}"`);
+ let monthField=(id,label,m)=>`<label class="monthChoice"><span class="sr">${label}</span><i class="dot ${id==='compareA'?'tealDot':''}"></i>${shortMonth(m)} ${icon('down',14)}<input type="month" id="${id}" min="1900-01" max="${mo}" value="${m}"></label>`;
  let diff=b.total-a.total,label=privateMode?'Amounts hidden':!diff?'Equal totals':money(Math.abs(diff))+(diff<0?' less':' more')+' in '+shortMonth(b.m)+(a.total?' ('+pct(Math.abs(diff),a.total)+')':'');
- let comparison=`<div class="compareHeads">${[a,b].map((d,i)=>`<div><div class="legend"><i class="dot" style="background:var(--${i?'accent':'second'})"></i>${shortMonth(d.m)}</div><strong>${money(d.total)}</strong>${small('Through day '+d.days)}</div>`).join('')}</div>`;
+ let comparison=`<div class="compareHeads">${[a,b].map((d,i)=>`<div>${monthField(i?'compareB':'compareA',i?'Second month':'First month',d.m)}<strong>${money(d.total)}</strong>${small(d.days===1?'Day 1':'Days 1–'+d.days)}</div>`).join('')}</div>`;
  let rows=(entries)=>`<div class="sideValues"><div><span></span><b>${shortMonth(a.m)}</b><b>${shortMonth(b.m)}</b></div>${entries.map(([name,fn])=>`<div><span>${name}</span><b>${fn(a)}</b><b>${fn(b)}</b></div>`).join('')}</div>`;
  const table=[['Purchases',d=>d.purchases],['No-spend days',d=>d.free],['Daily average',d=>money(d.total/d.days)],['Per purchase',d=>d.purchases?money(d.total/d.purchases):'—']];
  if(filter!=='alcohol')table.push(['Pouches',d=>money(d.tn)],['Tins',d=>d.qty],['Per tin',d=>d.qty?money(d.unit):'—']);
  if(filter!=='zyn')table.push(['Alcohol',d=>money(d.al)]);
  return `<div class="columns"><div class="column">`+
- card('Compare months','stats','<div class="compareFields">'+monthField('compareA','First month',a.m)+monthField('compareB','Second month',b.m)+'</div>'+seg('compareMode',{same:'Same days',full:'Full months'},matchDays?'same':'full')+comparison+`<strong class="delta ${diff>0?'bad':diff<0?'good':'muted'}">${label}</strong>`+compareChart(a,b)+rows(table),btn('swap','Swap','repeat','link'))+
- card('Weekdays vs weekends','calendar',rows([['Mon–Fri total',d=>money(d.weekday)],['Sat–Sun total',d=>money(d.weekend)],['Per weekday',d=>d.workdays?money(d.weekday/d.workdays):'—'],['Per weekend day',d=>d.weekends?money(d.weekend/d.weekends):'—']])+small('Daily averages count every day in the selected period, including days without spending.'))+
+ card('Months','calendar',comparison+seg('compareMode',{same:'Same days',full:'Full months'},matchDays?'same':'full')+`<strong class="delta ${diff>0?'bad':diff<0?'good':'muted'}">${label}</strong>`+compareChart(a,b)+fold('monthTable','Details',rows(table)),btn('swap','Swap','repeat','link'))+
+ statFold('dayTypes','Weekdays vs weekends','calendar',rows([['Mon–Fri',d=>money(d.weekday)],['Sat–Sun',d=>money(d.weekend)],['Avg. weekday',d=>d.workdays?money(d.weekday/d.workdays):'—'],['Avg. weekend day',d=>d.weekends?money(d.weekend/d.weekends):'—']])+small('Includes days without purchases.'))+
  '</div><div class="column">'+(filter==='alcohol'?'':tinChart())+consistencyCard()+records()+'</div></div>'
 }
 
@@ -689,7 +962,7 @@ let editing=[],hist={q:'',from:'',to:'',brand:'',flavor:''},results=[],histLimit
 const groupTitle=g=>category(g[0])==='alcohol'?'Alcohol':g.length>1?'Mixed purchase':g[0].brand||'Nicotine pouches';
 const catalogBrands=()=>uniq([...Object.keys(catalog53),...by(data.p,'zyn').map(x=>x.brand).filter(Boolean)]);
 const flavors=b=>uniq([...(Object.hasOwn(catalog53,b)?catalog53[b]:[]),...by(data.p,'zyn').filter(x=>x.brand===b&&x.flavor).map(x=>x.flavor)]);
-const inputChoice=(cl,options,value)=>`<select class="${cl}"><option value="">Unspecified</option>${optionList(uniq([...options,...(value?[value]:[])]),value)}<option value="__other">Other…</option></select>`;
+const inputChoice=(cl,options,value)=>`<select class="${cl}"><option value="">Choose</option>${optionList(uniq([...options,...(value?[value]:[])]),value)}<option value="__other">Other…</option></select>`;
 function pouchFields(x={}){
  return `<div class="pouchFields stack">${pair(`<label>Brand${inputChoice('brandChoice',catalogBrands(),x.brand)}<input class="otherBrand" placeholder="Custom brand" aria-label="Custom brand" maxlength="80" hidden></label>`,`<label>Flavor${inputChoice('flavorChoice',flavors(x.brand),x.flavor)}<input class="otherFlavor" placeholder="Custom flavor" aria-label="Custom flavor" maxlength="80" hidden></label>`)}<label>Tins<input type="number" inputmode="numeric" class="qty" value="${E(x.qty??1)}" min="1" step="1"></label></div>`
 }
@@ -700,12 +973,12 @@ function pouchChange(t){
  if(t.matches('.flavorChoice'))r.querySelector('.otherFlavor').hidden=t.value!=='__other'
 }
 function addLine(x={},idx=-1){let box=document.createElement('div');box.className='nested logline';box.dataset.index=idx;
- box.innerHTML=`<div class="spread"><span class="eyebrow lineNum"></span>${btn('removeLine','Remove','','link bad')}</div>`+pouchFields(x)+`<label class="costBox">Line amount ($)<input type="text" class="splitCost" inputmode="decimal" placeholder="0.00" value="${price(x.cents)}"></label><small class="perLine"></small>`;
+ box.innerHTML=`<div class="spread"><span class="eyebrow lineNum"></span>${circle('removeLine','close','Remove flavor')}</div>`+pouchFields(x)+`<label class="costBox">Line amount ($)<input type="text" class="splitCost" inputmode="decimal" placeholder="0.00" value="${price(x.cents)}"></label><small class="perLine"></small>`;
  $('logLines').append(box);syncLog()
 }
 function logPurchase(g=[],repeat=false){
  if(!canSee())return;editing=repeat?[]:g;let x=g[0],cat=x?category(x):filter==='alcohol'?'alcohol':'zyn';
- sheet('log',repeat?'Repeat purchase':x?'Edit purchase':'Log purchase',seg('chooseCat',{zyn:'Nicotine pouches',alcohol:'Alcohol'},cat)+`<input type="hidden" id="category" value="${cat}">`+amountInput('amount','Total paid ($)',price(sum(g)))+dateInput('date','Purchase date',!repeat&&x?x.date:today)+`<div id="pouchLog" class="stack"><div id="logLines" class="stack"></div>${btn('addLine','Add another flavor','plus')+check('split','Enter a custom split',g.length>1)}<small id="logTotal"></small></div>`+btn('saveLog',x&&!repeat?'Save changes':'Save purchase','check','primary')+(!x?btn('scan','Scan a receipt','scan','link'):''));
+ sheet('log',repeat?'Repeat purchase':x?'Edit purchase':'Log purchase',seg('chooseCat',{zyn:'Pouches',alcohol:'Alcohol'},cat)+`<input type="hidden" id="category" value="${cat}">`+'<div class="logAmount">'+amountInput('amount','Total ($)',price(sum(g)))+'</div>'+dateInput('date','Date',!repeat&&x?x.date:today)+`<div id="pouchLog" class="stack"><div id="logLines" class="stack"></div>${btn('addLine','Add flavor','plus','link')+check('split','Custom split',g.length>1)}<small id="logTotal"></small></div>`+btn('saveLog','Save','check','primary')+(!x?btn('scan','Scan receipt','scan','link'):''));
  (g.length&&cat==='zyn'?g:[{}]).forEach(addLine);syncLog()
 }
 function logValues(){
@@ -714,8 +987,8 @@ function logValues(){
  return {z,total,lines,custom,parts,qs}
 }
 function syncLog(){let {z,total,lines,custom,parts}=logValues();$('pouchLog').hidden=!z;$('split').parentElement.hidden=lines.length<2;
- lines.forEach((l,i)=>{l.querySelector('.lineNum').textContent='Item '+(i+1);l.querySelector('button').hidden=lines.length===1;l.querySelector('.costBox').hidden=!custom;l.querySelector('.perLine').textContent=Number.isSafeInteger(parts[i])?money(parts[i])+' allocated':''});
- let remain=total-parts.reduce((a,b)=>a+b,0);$('logTotal').textContent=custom&&Number.isFinite(remain)?remain?money(remain)+' left to allocate':'Split matches total':lines.length>1?'The total is split by tin count.':''
+ lines.forEach((l,i)=>{l.querySelector('.spread').hidden=lines.length===1;l.querySelector('.lineNum').textContent='Flavor '+(i+1);l.querySelector('button').hidden=lines.length===1;l.querySelector('.costBox').hidden=!custom;l.querySelector('.perLine').textContent=lines.length>1&&!custom&&Number.isSafeInteger(parts[i])?money(parts[i])+' share':''});
+ let remain=total-parts.reduce((a,b)=>a+b,0);$('logTotal').textContent=custom&&Number.isFinite(remain)?remain?money(remain)+' left to allocate':'Split matches total':lines.length>1?'Split by tin count.':''
 }
 function saveLog(){
  let {z,total,lines,parts,qs}=logValues(),date=$('date').value;
@@ -730,9 +1003,9 @@ function saveLog(){
 }
 function historyPage(){
  let z=by(p,'zyn'),options=(l,arr)=>({'':l,...optionsFrom(uniq(arr).sort())});
- return card('Transactions','history',input('search','Search',hist.q,'search','placeholder="Brand, flavor, category or date"')+
- details('Filter purchases',pair(dateInput('histFrom','From',hist.from),dateInput('histTo','To',hist.to))+(filter==='alcohol'?'':pair(sel('histBrand','Brand',options('All brands',z.map(brandName)),hist.brand),sel('histFlavor','Flavor',options('All flavors',z.map(flavorName)),hist.flavor)))+btn('clearHist','Clear filters'),!!(hist.from||hist.to||hist.brand||hist.flavor))+
- (deleted61?btn('undo','Undo last deletion','repeat'):'')+small('Swipe right to edit or left to delete. Tap a purchase for details.')+'<div id="histResults"></div>',btn('log','Log','plus','link'))
+ let active=!!(hist.from||hist.to||hist.brand||hist.flavor);
+ let fields=pair(dateInput('histFrom','From',hist.from),dateInput('histTo','To',hist.to))+(filter==='alcohol'?'':pair(sel('histBrand','Brand',options('All brands',z.map(brandName)),hist.brand),sel('histFlavor','Flavor',options('All flavors',z.map(flavorName)),hist.flavor)))+btn('clearHist','Clear filters');
+ return `<div class="historyBox column"><div class="searchRow"><label>${icon('search',19)}<input type="search" aria-label="Search history" id="search" placeholder="Search" value="${E(hist.q)}"></label><details id="histFilters" ${active?'open':''}><summary aria-label="Filter purchases">${icon('settings',19)}</summary><div class="column">${fields}</div></details></div>${deleted61?btn('undo','Undo delete','repeat'):''}<section id="histResults" class="card"></section></div>`
 }
 function listHistory(){
  let {q,from,to,brand,flavor}=hist;let host=$('histResults');
@@ -740,7 +1013,7 @@ function listHistory(){
  results=sortedGroups(p).filter(g=>g.some(x=>(!from||x.date>=from)&&(!to||x.date<=to)&&(!brand||category(x)==='zyn'&&brandName(x)===brand)&&(!flavor||category(x)==='zyn'&&flavorName(x)===flavor)&&(!q||[x.date,brandName(x),flavorName(x),niceCat[category(x)],category(x),x.store,x.notes].join(' ').toLowerCase().includes(q.toLowerCase().trim()))));
  if(!results.length){host.innerHTML=empty('No matching purchases.');return}
  host.innerHTML=`<div class="spread">${small(count(results.length,'purchase'))}<strong>${money(sum(results.flat()))}</strong></div>`+results.slice(0,histLimit).map((g,i)=>{
-  let x=g[0],z=category(x)==='zyn';return `<details class="tx" data-idx="${i}"><summary><span class="icon ${z?'':'teal'}">${icon(z?'pouch':'wine')}</span><div class="grow">${E(groupTitle(g))}${small(x.date+(z?' · '+(g.length===1&&x.flavor?E(x.flavor)+' · ':'')+count(tins(g),'tin'):''))}</div><strong>${money(sum(g))}</strong></summary><div class="nested">${list(g.map(v=>[z?E(brandName(v))+' · '+E(flavorName(v))+' × '+v.qty:'Alcohol',money(v.cents)]))}<div class="actions">${btn('edit','Edit','','',i)+btn('delete','Delete','','bad',i)}</div></div></details>`
+  let x=g[0],z=category(x)==='zyn';return `<details class="tx" data-idx="${i}"><summary><span class="icon ${z?'':'teal'}">${icon(z?'pouch':'wine')}</span><div class="grow">${E(groupTitle(g))}${small(fmt(x.date,yOf(x.date)===yr?{month:'short',day:'numeric'}:{month:'short',day:'numeric',year:'numeric'})+(z&&g.length===1&&x.flavor?' · '+E(x.flavor):'')+(z?' · '+count(tins(g),'tin'):''))}</div><strong>${money(sum(g))}</strong></summary><div class="nested">${list(g.map(v=>[z?E(brandName(v))+' · '+E(flavorName(v))+' × '+v.qty:'Alcohol',money(v.cents)]))}<div class="actions">${btn('edit','Edit','','',i)+btn('delete','Delete','','bad',i)}</div></div></details>`
  }).join('')+(results.length>histLimit?btn('more','Show more','','wide'):'');
 }
 function deleteGroup(i){let g=results[i];if(!g||!confirm('Delete this purchase from '+g[0].date+' for '+money(sum(g))+'?'))return;let old=deleted61;deleted61=g;if(!commit({...data,p:data.p.filter(x=>!g.includes(x))},'Purchase deleted'))deleted61=old}
@@ -801,10 +1074,10 @@ function parseReceipt(text){
 function cleanScan(){scanEpoch++;if(previewUrl)URL.revokeObjectURL(previewUrl);previewUrl='';if(scanWorker)scanWorker.terminate().catch(()=>{});scanWorker=null;scanParsed=null;scanBusy=false;scanSource='';scanRetry=null}
 function openScan(){
  if(!canSee())return;if($('sheet').open&&!closeSheet())return;
- sheet('scanner','Receipt Scanner 2.0',empty('Choose a clear, straight photo. Review each item before saving. The image and text stay on this device and are discarded when you close the scanner.')+
- `<label class="btn primary">${icon('scan')} Choose receipt photo<input hidden type="file" accept="image/*" id="receiptPhoto"></label>
+ sheet('scanner','Scan receipt',small('Photos stay on your device.')+
+ `<label class="btn primary">${icon('scan')} Choose photo<input hidden type="file" accept="image/*" id="receiptPhoto"></label>
  <img id="preview" class="preview" alt="Receipt preview" hidden><small id="scanStatus" role="status"></small>
- <details id="textEntry"><summary>Paste or correct receipt text</summary><div class="stack"><textarea id="receiptText" rows="7" aria-label="Receipt text" placeholder="Paste text copied from your photo"></textarea>${btn('parse','Read text','scan')}</div></details><div class="column" id="review"></div>`+btn('manual','Enter purchase manually','','link'))
+ <details id="textEntry"><summary>Paste or edit text</summary><div class="stack"><textarea id="receiptText" rows="7" aria-label="Receipt text" placeholder="Paste text copied from your photo"></textarea>${btn('parse','Read text','scan')}</div></details><div class="column" id="review"></div>`+btn('manual','Enter manually','','link'))
 }
 function loadOCR(){
  if(window.Tesseract)return Promise.resolve();
@@ -843,11 +1116,11 @@ function reviewText(){
  let text=$('receiptText').value.trim();if(!text){$('scanStatus').textContent='No receipt text found. Add text or try a clearer photo.';$('textEntry').open=true;return}
  if(scanParsed&&scanSource!==text&&!confirm('Rebuild the review from this text? This replaces your line edits.'))return;
  scanSource=text;dirty=true;let a=scanParsed=parseReceipt(text);$('textEntry').open=false;$('errorBox').hidden=true;
- $('scanStatus').textContent='Check the date, amounts and categories. Unknown items start unchecked.';
- let info=`<div class="nested">${dateInput('scanDate','Purchase date',a.date)}${!a.date?small('No valid date found. Choose the purchase date.') :''}
- ${pair(amountInput('scanSub','Receipt subtotal ($)',price(a.subtotal)),amountInput('scanTax','Receipt tax ($)',a.tax==null?'':dollars(a.tax)))}
- ${amountInput('scanTotal','Receipt total ($)',price(a.total))}<small id="scanWarn"></small></div>`;
- $('review').innerHTML=info+heading('Choose items','check')+small('Use full line prices before tax. Leave unrelated items unchecked. Verify any discounts manually.')+`<div id="receiptRows" class="stack"></div>`+btn('addReceipt','Add a missing item','plus')+check('includeTax','Allocate receipt tax proportionally',!!a.tax)+`<div id="scanSummary" class="nested"></div>`+amountInput('selectedTotal','Amount to log, including tax ($)')+btn('recalc','Recalculate from selected items','','link')+btn('saveScan','Confirm purchases','check','primary');
+ $('scanStatus').textContent='Review the date, items and amounts.';
+ let info=`<div class="nested">${dateInput('scanDate','Date',a.date)}${!a.date?small('No valid date found. Choose the purchase date.') :''}
+ ${pair(amountInput('scanSub','Subtotal ($)',price(a.subtotal)),amountInput('scanTax','Tax ($)',a.tax==null?'':dollars(a.tax)))}
+ ${amountInput('scanTotal','Total ($)',price(a.total))}<small id="scanWarn"></small></div>`;
+ $('review').innerHTML=info+heading('Choose items','check')+small('Use pre-tax prices. Check discounts.')+`<div id="receiptRows" class="stack"></div>`+btn('addReceipt','Add item','plus')+check('includeTax','Include proportional tax',!!a.tax)+`<div id="scanSummary" class="nested"></div>`+amountInput('selectedTotal','Amount to log, including tax ($)')+btn('recalc','Recalculate','','link')+btn('saveScan','Save purchases','check','primary');
  (a.items.length?a.items:[{name:'Review receipt amount',cents:a.subtotal||a.total}]).forEach(x=>addReceipt(x));scanTotals(true)
 }
 function addReceipt(x={}){
@@ -892,19 +1165,24 @@ function waveArt(k=0){
 }
 function wrapped(){
  let dec=mo.slice(5)==='12',unlock=(+yr+Number(dec))+'-12-01',next=mShift(mo,1)+'-01';
- return `<div class="columns"><div class="column"><div class="poster">${waveArt(0)}<div class="posterText"><div class="eyebrow">ViceTrack · Wrapped 2.1</div><h2 id="editionName"></h2><span id="editionNote"></span></div>${btn('story','Play Wrapped','wrapped','wide primary')}</div></div><div class="column">`+
- card('Wrapped archive','history',`<label>Edition<select id="b2edition"></select></label>`+'<div id="editionGrid"></div>'+small('Recaps include both categories and reflect later corrections.'))+
- card('Release calendar','calendar',list([['Next monthly recap',next],['Annual Wrapped',unlock],['Annual countdown',count(gap(today,unlock),'day')],['Full '+yr+' recap',(+yr+1)+'-01-01']])+small((dec?yr+' Annual Wrapped is available. ':'')+'Monthly editions arrive on the first of the following month. Annual Wrapped covers January through November and opens December 1. The full year opens January 1.'))+'</div></div>'
+ let calendar=list([['Monthly',next],['Next annual',unlock],['Days to annual',count(gap(today,unlock),'day')],['Full '+yr,(+yr+1)+'-01-01']])+small('Annual Wrapped covers January through November. The full year includes December.');
+ return `<div class="columns"><div class="poster">${waveArt(0)}<div class="posterText"><div class="eyebrow" id="editionNote"></div><h2 id="editionName"></h2></div>${btn('story','Play','play41','wide primary')}</div>
+ <div class="column"><div class="menuGroup">${fold('archive','Archive','<label class="editionPicker"><span class="sr">Edition</span><select id="b2edition"></select></label><div id="editionGrid"></div>','history')}${fold('releases','Release dates',calendar,'calendar',fmt(next))}</div></div></div>`
 }
 function wireWrapped(){b2editions();let sel=$('b2edition');if([...sel.options].some(o=>o.value===edition))sel.value=edition;
  if(!edition&&mo.slice(5)==='12')sel.value='a'+yr;
  if(!edition&&mo.slice(5)!=='12'&&mo.slice(5)!=='01')sel.value='m'+mShift(mo,-1);
  if(!edition&&mo.slice(5)==='01'&&[...sel.options].some(o=>o.value==='f'+(yr-1)))sel.value='f'+(yr-1);
  chooseEdition();archiveGrid()}
-function chooseEdition(){let sel=$('b2edition');edition=sel.value;b2index=0;b2recap();enhanceRecap();$('editionName').textContent=sel.selectedOptions[0].textContent.replace(' · Jan–Nov','').replace(' Wrapped','');$('editionNote').textContent=edition.startsWith('a')&&edition!=='all'?'Annual Wrapped · January – November':edition[0]==='m'?'Monthly Wrapped':edition==='all'?'Every recorded purchase':'January – December'}
+function chooseEdition(){
+ let sel=$('b2edition');edition=sel.value;b2index=0;b2recap();enhanceRecap();
+ let period=edition.slice(1),monthly=edition.startsWith('m'),annual=edition[0]==='a'&&edition!=='all';
+ $('editionName').textContent=edition==='all'?'All time':monthly?monthTitle(period):period;
+ $('editionNote').textContent=edition==='all'?'Lifetime':monthly?'Monthly recap':annual?'Annual · Jan–Nov':'Full year · Jan–Dec'
+}
 function showStory(i=0){
  if(i>=b2slides.length)return closeSheet(true);b2index=Math.max(0,i);
- if(!$('sheet').open)sheet('wrapped','ViceTrack Wrapped','<div id="storyFrame"></div>');
+ if(!$('sheet').open)sheet('wrapped','Wrapped','<div id="storyFrame"></div>');
  cancelAnimationFrame(storyFrameId);let [title,value,desc]=b2slides[b2index],label=$('b2edition').selectedOptions[0].textContent;
  $('storyFrame').innerHTML=`<div class="storySteps">${b2slides.map((_,j)=>`<i style="opacity:${j<=b2index?1:.25}"></i>`).join('')}</div>
  <div class="storyVisual enter" style="--storyHue:${[0,40,288,336,80,250,318,0][b2index]}deg">${waveArt(b2index)}<div class="storyCopy"><div class="eyebrow">${E(label)}</div><h3>${E(title)}</h3><strong id="storyNumber">${E(value)}</strong><p>${E(desc)}</p></div></div>
@@ -923,8 +1201,8 @@ function enhanceRecap(){
  const k=edition,entries=all.filter(x=>k==='all'||x.date.startsWith(k.slice(1))&&(k[0]!=='a'||x.date.slice(5,7)<='11')),z=by(entries,'zyn'),a=by(entries,'alcohol');
  let top=highest(totals(entries,x=>mOf(x.date)));
  if(top)b2slides[4][1]=monthTitle(top[0]);
- b2slides[0][2]=entries.length?count(groups61(entries).length,'purchase')+' across '+count(totals(entries).size,'spending day')+'.':'No purchases recorded for this edition.';
- b2slides[1][2]=entries.length?money(sum(entries)/groups61(entries).length)+' per purchase, on average.':'No recorded purchases.';
+ b2slides[0][2]=entries.length?count(groups61(entries).length,'purchase')+' · '+count(totals(entries).size,'spending day'):'No purchases.';
+ b2slides[1][2]=entries.length?money(sum(entries)/groups61(entries).length)+' per purchase':'No purchases.';
  b2slides[6][2]=count(tins(z),'tin')+' · '+count(totals(entries).size,'spending day');
  b2slides.splice(2,0,['Category split',entries.length?pct(sum(z),sum(entries))+' pouches':'No activity',money(sum(z))+' in pouches · '+money(sum(a))+' in alcohol']);
  if(privateMode)b2slides[2][1]='••••'
@@ -964,7 +1242,7 @@ async function shareStory(share=true){
 let report={mode:'month',month:mo,year:yr,from:yr+'-01-01',to:today},reportData=null;
 function reportCenter(){
  if(!canSee())return;
- sheet('reports','Report center',sel('reportMode','Period',{month:'Monthly',year:'Annual',all:'Lifetime',custom:'Custom dates'},report.mode)+'<div class="stack" id="reportControls"></div><div class="stack" id="reportPreview"></div>');reportControls()
+ sheet('reports','Reports',sel('reportMode','Period',{month:'Monthly',year:'Annual',all:'Lifetime',custom:'Custom dates'},report.mode)+'<div class="stack" id="reportControls"></div><div class="stack" id="reportPreview"></div>');reportControls()
 }
 function reportControls(){
  let {mode,month,year,from,to}=report;$('reportControls').innerHTML=mode==='month'?input('reportMonth','Month',month,'month',`min="1900-01" max="${mo}"`):mode==='year'?yearSelect('reportYear',year):mode==='custom'?pair(dateInput('reportFrom','From',from),dateInput('reportTo','To',to)):'';reportPreview()
@@ -997,7 +1275,7 @@ function reportPreview(){
  if(!d){$('reportPreview').innerHTML=empty('Check the dates. The start must be on or before the end and neither can be in the future.');return}
  $('reportPreview').innerHTML=`<div class="nested"><small>${d.from} to ${d.to} · Both categories</small><div class="num">${money(d.total)}</div>${tiles([['Purchases',d.groups],['No-spend days',d.free],['Daily average',money(d.avg)]])}${list([['Nicotine pouches',money(d.z)],['Alcohol',money(d.a)]])}</div>`+
  `<div class="actions">${btn('pdf','Save PDF','report','primary')+btn('csv','Save CSV','backup')}</div>`+
- (d.mode==='month'?btn('textReport','Save monthly text report','','link'):'')+heading('Budget & savings','target')+list(d.perf)+small(d.note)+heading('Insights','spark')+d.insights.map(empty).join('')+details('Spending by '+d.unit,barRows(d.rows))
+ (d.mode==='month'?btn('textReport','Save text','','link'):'')+details('Budget & savings',list(d.perf)+small(d.note))+details('Insights',d.insights.map(empty).join(''))+details('Spending by '+d.unit,barRows(d.rows))
 }
 function reportSummary(d){return [['Period',d.from+' to '+d.to],['Total',usd(d.total)],['Nicotine pouches',usd(d.z)],['Alcohol',usd(d.a)],['Transactions',d.groups],['Tins',d.tins],['No-spend days',d.free],['Daily average',usd(d.avg)],...d.perf,['Basis',d.note],...d.insights.map(s=>['Insight',s])]}
 function saveReport(type){let d=reportData;if(!d||!canSee())return;let name='ViceTrack-'+d.from+'_'+d.to,summary=reportSummary(d);
@@ -1040,21 +1318,27 @@ function reportPDF(d){
 }
 
 // settings
-function settings(){return `<div class="columns"><div class="column">`+
- card('Appearance','sun',pair(sel('theme','Theme',{purple:'Violet',green:'Forest',blue:'Midnight',amoled:'AMOLED',light:'Light'},data.theme||'purple'),sel('accent','Accent color',accents,data.accent61||''))+btn('layout','Customize dashboard','settings')+btn('privacy',privateMode?'Show amounts':'Hide amounts',privateMode?'hide':'eye')+small('Privacy mode hides amounts on screen. Anyone with this device can turn it off.'))+
- card('Reports & goals','report',btn('reports','Report center','report')+btn('goals','Goals center','target'))+
- card('Data health','check',list([['Saved purchases',groups61(data.p).length],['Possible duplicates',duplicateCount()],['Saved items',data.p.length]])+small('Possible duplicates match by date, category, prices and item details. Review them in History.'))+
- '</div><div class="column">'+card('Backup & restore','lock',btn('encrypt','Encrypted backup','lock','primary')+btn('backup','Export JSON backup','backup')+btn('restore','Restore a backup','repeat')+small('Data is saved in this browser. Save a backup before clearing website data or switching devices. JSON exports include your purchases and settings.'))+
- card('Update center','repeat','<div id="statusNote" class="caption"></div>'+btn('updates','Version & release notes','history')+btn('checkUpdate','Check for updates','repeat')+small('ViceTrack '+build))+'</div></div>'}
-function layout(){sheet('layout','Customize dashboard',small('Choose the cards to show and use the arrows to reorder them.')+'<div class="list" id="widgets"></div>'+btn('resetLayout','Reset layout')+btn('saveLayout','Save layout','check','primary'));widgetList(order61(),hidden61())}
+function settings(){
+ const look=pair(sel('theme','Theme',{purple:'Violet',green:'Forest',blue:'Midnight',amoled:'AMOLED',light:'Light'},data.theme||'purple'),sel('accent','Accent',accents,data.accent61||''));
+ const safety=btn('encrypt','Encrypted backup','lock','primary')+btn('backup','Export JSON backup','backup')+btn('restore','Restore a backup','repeat')+small('Saved on this device. Back up before clearing site data.');
+ const checkup=list([['Purchases',groups61(data.p).length],['Items',data.p.length],['Possible duplicates',duplicateCount()]])+small('Review matching purchases in History.');
+ return `<div class="columns"><div class="column">
+  <div class="menuGroup">${menuRow('layout','Dashboard','settings')}${fold('look','Appearance',look,'sun')}${menuRow('privacy',privateMode?'Show amounts':'Hide amounts',privateMode?'hide':'eye')}</div>
+  <div class="menuGroup">${menuRow('goals','Budgets & goals','target')}${menuRow('reports','Reports','report')}</div>
+ </div><div class="column">
+  <div class="menuGroup">${fold('backups','Backup & restore',safety,'lock')}${fold('data','Data health',checkup,'check',duplicateCount()?String(duplicateCount())+' to review':'')}</div>
+  <div class="menuGroup"><button class="menuRow" type="button" data-act="updates">${icon('repeat')}<span class="grow">Update center</span><small id="version">${build}</small>${icon('next',15)}</button></div>
+ </div></div>`
+}
+function layout(){sheet('layout','Customize dashboard',small('Your first four visible cards appear on Home.')+'<div class="list" id="widgets"></div>'+btn('resetLayout','Reset')+btn('saveLayout','Save','check','primary'));widgetList(order61(),hidden61())}
 function widgetList(order,h){$('widgets').innerHTML=order.map((i,j)=>`<div class="line" data-id="${i}">${check('w'+i,labels61[i],!h.includes(i))}<div class="row">${circle('moveUp','up','Move up',j,!j?'disabled':'')+circle('moveDown','down','Move down',j,j===order.length-1?'disabled':'')}</div></div>`).join('')}
 function readLayout(){let order61=$all('#widgets .line').map(d=>+d.dataset.id);return {order61,hidden61:order61.filter(i=>!$('w'+i).checked)}}
 function passwordBox(confirm){return input('backupPass','Password','','password',`autocomplete="${confirm?'new-password':'current-password'}" minlength="8"`)+(confirm?input('confirmPass','Confirm password','','password','autocomplete="new-password"'):'')}
 function backupDialog(restore=false){
  if(!canSee())return;
  sheet('security',restore?'Restore backup':'Encrypted backup',restore?
- empty('Select a plain or encrypted ViceTrack JSON file. You’ll review the record count before replacing anything.')+
- input('importFile','Backup file','','file','accept=".json,application/json"')+small('Enter your password only for encrypted files.')+passwordBox(false)+btn('restoreNow','Review backup','repeat','primary'):
+ empty('Choose a ViceTrack JSON backup.')+
+ input('importFile','Backup file','','file','accept=".json,application/json"')+small('Only encrypted backups need a password.')+passwordBox(false)+btn('restoreNow','Review backup','repeat','primary'):
  small('Use at least 8 characters. Keep your password somewhere safe. It can’t be recovered.')+passwordBox(true)+btn('encryptNow','Download encrypted file','lock','primary'))
 }
 async function securityAction(restore,button){
@@ -1086,7 +1370,8 @@ async function securityAction(restore,button){
 // updates
 let registration=null,updateStatus='Preparing offline files…',pendingVersion='',applying=false,checking=false,reloadReady=false,lastCheck=0;
 const releases=[
- [build,'Explore any past year, compare two months, review per-tin prices and track your budget pace. Includes Wrapped 2.1, clearer receipt review and automatic year rollover.'],
+ [build,'A simpler Home, shorter labels and expandable details. Choose your first four cards in Dashboard.'],
+ ['7.0 Beta 4','Explore any past year, compare two months, review per-tin prices and track your budget pace. Includes Wrapped 2.1, clearer receipt review and automatic year rollover.'],
  ['7.0 Beta 3','Receipt Scanner 2.0 with item review, optional tax allocation and duplicate checks. New glass styling, full-screen Wrapped, expanded analytics, PDF and CSV reports, backup checks and offline updates.'],
  ['7.0 Beta 2','Wrapped 2.0, monthly and annual release dates, goals and rollover, encrypted backups, and the revised Stats order.'],
  ['7.0 Beta 1','Dashboard date ranges, receipt scanning, ViceTrack Intelligence, yearly comparisons and privacy controls.']
@@ -1100,7 +1385,7 @@ function showUpdateStatus(s){if(s)updateStatus=s;
  if($('installNow'))$('installNow').hidden=!pendingVersion;updateBanner()
 }
 function updates(){
- sheet('updates','Update center',`<div class="nested"><div class="spread"><b>ViceTrack</b>${chip(build)}</div><p id="updateNote"></p>${btn('install','Update now','repeat','primary','','id="installNow" hidden')+btn('checkUpdate','Check for updates','repeat')}</div>`+heading('What’s new','spark')+releases.map(([v,body],i)=>details(v,empty(body),!i)).join('')+small('Checks run when you open or return to the app. Updates come from your GitHub Pages site. You choose when to reload.'));showUpdateStatus()
+ sheet('updates','Update center',`<div class="nested"><div class="spread"><b>ViceTrack</b>${chip(build)}</div><p id="updateNote"></p>${btn('install','Update now','repeat','primary','','id="installNow" hidden')+btn('checkUpdate','Check for updates','repeat')}</div>`+heading('What’s new','spark')+releases.map(([v,body],i)=>details(v,empty(body),!i)).join('')+small('You choose when to install updates.'));showUpdateStatus()
 }
 function getVersion(worker){return new Promise(resolve=>{let ch=new MessageChannel(),timer=setTimeout(()=>resolve(''),1600);ch.port1.onmessage=e=>{clearTimeout(timer);resolve(e.data)};try{worker.postMessage('VERSION',[ch.port2])}catch{resolve('')}})}
 async function waiting(worker){
@@ -1169,7 +1454,7 @@ const actions={
  page:go,filter:v=>{filter=v;hist.brand=hist.flavor='';render()},range:v=>{range7=v;render()},privacy:()=>{privateMode=!privateMode;render();toast(privateMode?'Amounts hidden':'Amounts visible')},
  goals,saveGoals,challenge:()=>sheet('challenge','No-spend challenge',sel('cFilter','Category',niceCat,data.challenge?.category||'all')+input('cDays','Days',data.challenge?.days||7,'number','min="1" max="365" inputmode="numeric"')+small('Starts today and replaces your current challenge.')+btn('begin','Start challenge','check','primary')),
  begin:()=>{let days=Number($('cDays').value);if(!Number.isInteger(days)||days<1||days>365)return fail('Choose 1 to 365 whole days.');commit({...data,challenge:{days,start:today,category:$('cFilter').value}},'Challenge started')},
- sub:v=>{sub=v;statRefresh()},trendMode:v=>{trendMode=v;trendIdx=5;statRefresh()},bar:v=>{trendIdx=+v;statRefresh()},day:(v,b)=>pickDay(b,v),donut:(v,b)=>{let r=b.closest('section').querySelector('.ringval');r.textContent=money(+v)},
+ sub:v=>{openFolds.clear();sub=v;statRefresh();window.scrollTo(0,0)},trendMode:v=>{trendMode=v;trendIdx=5;statRefresh()},bar:v=>{trendIdx=+v;statRefresh()},day:(v,b)=>pickDay(b,v),donut:(v,b)=>{let r=b.closest('section').querySelector('.ringval');r.textContent=money(+v)},
  prevMonth:v=>moveMonth(v,-1),nextMonth:v=>moveMonth(v,1),
  log:()=>logPurchase(),quick:()=>logPurchase(sortedGroups(p)[0],true),manual:()=>{if(closeSheet())logPurchase()},
  chooseCat:(v,b)=>{$('category').value=v;$all('button',b.parentElement).forEach(e=>e.setAttribute('aria-pressed',e===b));dirty=true;syncLog()},
@@ -1184,7 +1469,7 @@ const actions={
 };
 function moveWidget(i,n){let {order61:a,hidden61:h}=readLayout();[a[i],a[i+n]]=[a[i+n],a[i]];widgetList(a,h);dirty=true}
 function moveMonth(id,n){if(id==='calMonth')calMonth=mShift(calMonth,n);else explore.month=mShift(explore.month,n);statRefresh()}
-document.addEventListener('click',e=>{let b=e.target.closest('[data-act]');if(!b||b.disabled)return;let a=b.dataset.act;if($('errorBox'))$('errorBox').hidden=true;actions[a]?.(b.dataset.v,b)});
+document.addEventListener('click',e=>{for(const menu of [$('statsMenu'),$('trendPicker')])if(menu&&!menu.contains(e.target))menu.open=false;let b=e.target.closest('[data-act]');if(!b||b.disabled)return;let a=b.dataset.act;if($('errorBox'))$('errorBox').hidden=true;actions[a]?.(b.dataset.v,b)});
 document.addEventListener('input',e=>{let t=e.target;if(t.closest('dialog')){
  if(['log','goals','challenge','layout','scanner'].includes(dialogType))dirty=true;
  if(dialogType==='log'&&t.tagName==='INPUT')syncLog();
@@ -1201,6 +1486,7 @@ document.addEventListener('change',e=>{
   if(t.matches('.receiptCat')){let r=t.closest('.receiptLine');r.querySelector('.pouchSlot').innerHTML=v==='zyn'?pouchFields():'';r.querySelector('.include').checked=!!v}
   if(t.matches('.receiptCat,.include,#includeTax,#scanDate'))scanTotals(true)
  }
+ if(id==='categoryPicker')return actions.filter(v);
  if(id==='dashboardYear'){dashboardYear=v===yr?'':v;pastMonth='';range7='YTD';return go('home')}
  if(id==='compareA'||id==='compareB'){
   if(!validMonth(v)){t.value=id==='compareA'?compareA:compareB;return toast('Choose a month up to the current month.')}
@@ -1225,7 +1511,7 @@ document.addEventListener('touchend',e=>{if(!gesture)return;let {x,y,t}=gesture;
 },{passive:false});
 document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});
 document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
-document.addEventListener('keydown',e=>{if(dialogType==='wrapped'&&['ArrowLeft','ArrowRight'].includes(e.key))showStory(b2index+(e.key==='ArrowRight'?1:-1))});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')for(let menu of [$('statsMenu'),$('trendPicker')])if(menu?.open){menu.open=false;menu.querySelector('summary').focus()}if(dialogType==='wrapped'&&['ArrowLeft','ArrowRight'].includes(e.key))showStory(b2index+(e.key==='ArrowRight'?1:-1))});
 window.addEventListener('storage',e=>{if(e.key!==key&&e.key!==null)return;if($('sheet').open){stale=true;updateBanner()}else{readStorage();deleted61=null;render()}});
 let midnightTimer;
 function scheduleMidnight(){clearTimeout(midnightTimer);let d=new Date(),n=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1);midnightTimer=setTimeout(refreshTime,Math.max(150,n-d+90))}

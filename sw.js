@@ -1,11 +1,12 @@
 // ViceTrack update and offline cache. Retain the active version until activation.
-const BUILD='7.0 Beta 4', ROOT=self.registration.scope, PREFIX='vicetrack:'+ROOT+':', CACHE=PREFIX+BUILD;
+const BUILD='7.0 Beta 4.1', ROOT=self.registration.scope, PREFIX='vicetrack:'+ROOT+':', CACHE=PREFIX+BUILD;
 const files=['index.html','manifest.json','icon.png','tesseract.min.js','worker.min.js','tesseract-core-lstm.js','tesseract-core-lstm.wasm','eng.traineddata'];
 const urls=files.map(f=>new URL(f,ROOT).href);
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const c=await caches.open(CACHE);
- // Beta 3 and 4 ship identical OCR binaries. Avoid fetching another copy on upgrade.
- const previous=PREFIX+'7.0 Beta 3',old=await caches.has(previous)?await caches.open(previous):null;
+ // The bundled scanner files are unchanged from Beta 3 and Beta 4.
+ const previous=(await caches.keys()).filter(k=>['7.0 Beta 4','7.0 Beta 3'].some(version=>k===PREFIX+version)).sort().pop();
+ const old=previous?await caches.open(previous):null;
  await Promise.all(urls.map(async (url,i)=>{
   const reused=i>=3&&old?await old.match(url):null;
   if(reused?.ok)return c.put(url,reused);
