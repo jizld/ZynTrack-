@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name=apple-mobile-web-app-capable content=yes><meta name=theme-color content="#0c0a12"><link rel=manifest href=manifest.json><link rel=apple-touch-icon href=icon.png><title>ViceTrack</title><meta name="vicetrack-build" content="7.0 Beta 4.1"><meta name="apple-mobile-web-app-title" content="ViceTrack"><link rel="icon" href="icon.png"><style>
+<!doctype html><html lang="en"><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name=apple-mobile-web-app-capable content=yes><meta name=theme-color content="#0c0a12"><link rel=manifest href=manifest.json><link rel=apple-touch-icon href=icon.png><title>ViceTrack</title><meta name="vicetrack-build" content="7.0 Beta 4.2"><meta name="apple-mobile-web-app-title" content="ViceTrack"><link rel="icon" href="icon.png"><style>
 :root{color-scheme:dark;--bg:#0c0a12;--panel:#191623;--fg:#f8f7fd;--sub:#aaa5bb;--accent:#bd9bff;--on:#190931;--second:#5dd5cf;--bad:#ff989c;--good:#65e2b1;--edge:color-mix(in srgb,var(--fg) 9%,transparent);--soft:color-mix(in srgb,var(--fg) 5%,transparent);--wash:color-mix(in srgb,var(--accent) 13%,transparent);--gap:16px;--pad:21px;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums;-webkit-text-size-adjust:100%;background:var(--bg);color:var(--fg);-webkit-tap-highlight-color:transparent;touch-action:manipulation;overscroll-behavior-x:none}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -233,7 +233,7 @@ header{margin-bottom:22px}.brand strong{font-weight:730}
 .compareFields label{display:flex;align-items:center;flex-wrap:wrap;gap:5px 9px}
 .compareFields input{margin:0;flex:1 0 min(100%,202px);padding-inline:9px}
 .compareFields label>span{min-width:94px}
-/* 7.0 Beta 4.1 */
+/* 7.0 Beta 4.2 */
 :root{--gap:16px;--pad:20px;--rule:color-mix(in srgb,var(--fg) 7%,transparent);--surface:color-mix(in srgb,var(--panel) 89%,var(--bg))}
 body:before{background:radial-gradient(ellipse 95% 56% at 29% -6%,var(--wash),transparent 85%)}
 header{margin-bottom:19px;gap:6px}
@@ -247,20 +247,16 @@ header{margin-bottom:19px;gap:6px}
 #tools [data-act=log]{background:var(--accent);color:var(--on);width:38px;min-height:38px;height:38px;margin:0 0 0 4px}
 .compactSelect{display:inline-flex;align-items:center;gap:7px;position:relative;font-size:14px;font-weight:560;line-height:1.2;cursor:pointer;min-height:44px;padding-inline:12px;flex:none;isolation:isolate}
 .compactSelect:before{content:"";position:absolute;inset:5px 0;z-index:-1;border-radius:16px;background:var(--soft);border:1px solid var(--rule)}
-.compactSelect.select,.yearPick,.compactSelect.selected{color:var(--accent)}
-.compactSelect.selected:before{background:var(--wash)}
+.yearPick{color:var(--accent)}
 .compactSelect select{position:absolute;width:100%;height:100%;appearance:none;inset:0;opacity:0;margin:0;cursor:pointer;min-height:0}
 .compactSelect:focus-within{outline:2px solid var(--accent);border-radius:15px}
-.hiddenFilter{display:flex;justify-content:flex-end}
 section,.card,dialog{backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
 section,.card{border:1px solid var(--rule);background:var(--surface);border-radius:23px}
 h2,.h2{font-size:17px;letter-spacing:-.42px}
 .card{gap:16px}
 .card .nested{background:var(--soft);border:none}
 .hero{background:radial-gradient(ellipse 76% 62% at 98% -8%,color-mix(in srgb,var(--accent) 14%,transparent),transparent 100%),linear-gradient(161deg,color-mix(in srgb,var(--panel) 93%,var(--accent)),var(--surface) 73%);gap:11px;padding-top:14px}
-.heroTop{margin-bottom:-9px}
-.heroTitle{font-weight:550;font-size:15px;color:var(--sub);letter-spacing:-.25px}
-.hero .compactSelect{font-size:13px}
+.heroTitle{margin:3px 0 -5px;font-weight:550;font-size:15px;color:var(--sub);letter-spacing:-.25px}
 #v7total{font-size:clamp(40px,10.7vw,54px);font-weight:680;line-height:1.08;letter-spacing:-.061em}
 #v7point{margin-top:-6px;letter-spacing:0;min-height:0}
 #v7point:empty,.daydetail:empty,.caption:empty,.perLine:empty,#logTotal:empty{display:none}
@@ -434,6 +430,22 @@ details.card>summary:after{font-size:20px}
 @media(max-width:369px){.statsTabs>button,.statsTabs summary{flex:1 1 auto;font-size:11.6px;letter-spacing:-.18px;padding-inline:4px}}
 @media(min-width:370px) and (max-width:405px){.statsTabs>button,.statsTabs summary{font-size:12.8px;padding-inline:6px}}
 
+
+/* Keep all three choices in reach, even when the overview card is hidden. */
+#categoryButtons{display:grid;grid-template-columns:minmax(46px,.7fr) minmax(max-content,1.72fr) minmax(max-content,1.12fr);gap:3px;width:100%;max-width:525px;padding:3px;border:1px solid var(--edge);border-radius:19px;background:color-mix(in srgb,var(--bg) 68%,transparent)}
+#categoryButtons button{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:15px;border:1px solid transparent;background:transparent;color:var(--sub);font-size:14px;font-weight:570;white-space:nowrap;gap:6px;padding:5px 9px;letter-spacing:-.2px}
+#categoryButtons .ico{width:17px;height:17px}
+#categoryButtons button[aria-pressed=true]{background:var(--wash);border-color:var(--shine);color:var(--accent)}
+#categoryButtons button:focus-visible{outline-offset:0}
+@media(hover:hover){#categoryButtons button:not([aria-pressed=true]):hover{color:var(--fg);background:var(--soft)}}
+@media(max-width:799px){
+ #categoryButtons{max-width:none}
+ header:has(+ #notice[hidden]){margin-bottom:10px}
+ body[data-page=stats] #categoryButtons{margin-bottom:-6px}
+}
+@media(max-width:409px){#categoryButtons button{font-size:13px;gap:5px;padding-inline:6px}}
+@media(max-width:359px){#categoryButtons button{gap:4px;padding-inline:4px}#categoryButtons .ico{width:15px;height:15px}}
+@media(max-width:319px){#categoryButtons .ico{display:none}}
 </style></head>
 <body>
 <div id="splash"><img src="icon.png" alt="" width="84" height="84"><b>ViceTrack</b></div>
@@ -543,7 +555,7 @@ function render(animate=false){
  $('pageName').textContent=page==='home'?'ViceTrack':pages[page];
  $('tools').innerHTML=pageTools();
  $('dock').innerHTML=Object.entries(pages).map(([k,v])=>btn('page',v,k,'navitem',k,k===page?'aria-current="page"':'')).join('');
- const head=page==='home'&&activeYear()===yr&&hidden61().includes(0)?'<div class="hiddenFilter">'+categoryPicker()+'</div>':'';
+ const head=['home','stats','history'].includes(page)?categoryButtons():'';
  $('view').innerHTML=blocked?card('Local data needs attention','lock',empty('ViceTrack could not safely open your saved records. No data was overwritten. Save a copy before restoring a backup.')+(raw!=null?btn('raw','Download original data','backup'):'')+btn('restore','Restore backup','repeat')+btn('retry','Retry')):`<div class="screen ${animate?'enter':''}">${head}${({home,stats,historyPage,wrapped,settings,history:historyPage})[page]()}</div>`;
  if(!blocked){if(page==='home')wireChart();if(page==='wrapped')wireWrapped();if(page==='history')listHistory();if(page==='settings')showUpdateStatus();if(page==='stats')wireCompare();restoreFolds()}
  updateBanner();
@@ -569,19 +581,19 @@ function fold(key,label,body,ic='',value='',extra=''){
 function menuRow(act,text,ic,value=''){
  return btn(act,`<span class="grow">${text}</span>${value?small(value):''}${icon('next',15)}`,ic,'menuRow')
 }
-function categoryPicker(){
- return `<label class="compactSelect${filter!=='all'?' selected':''}">${filter==='all'?icon('filter41',15):icon(filter==='zyn'?'pouch':'wine',16)}<span>${filters[filter]}</span>${icon('down',12)}<select aria-label="Category" id="categoryPicker">${opts({all:'All categories',zyn:'Pouches',alcohol:'Alcohol'},filter)}</select></label>`
+function categoryButtons(){
+ const choices=[['all','All',''],['zyn','Nicotine pouches','pouch'],['alcohol','Alcohol','wine']];
+ return `<div id="categoryButtons" role="group" aria-label="Spending category">${choices.map(([key,label,ic])=>btn('filter',label,ic,'',key,`aria-pressed="${filter===key}"`)).join('')}</div>`
 }
 function pageTools(){
  let eye=circle('privacy',privateMode?'hide':'eye',privateMode?'Show amounts':'Hide amounts');
  if(blocked)return eye;
  if(page==='home')return dashboardTitle()+eye+circle('layout','settings','Customize dashboard');
- if(page==='stats')return categoryPicker()+eye+circle('reports','report','Reports');
- if(page==='history')return categoryPicker()+eye+circle('log','plus','Log purchase');
+ if(page==='stats')return eye+circle('reports','report','Reports');
+ if(page==='history')return eye+circle('log','plus','Log purchase');
  return eye
 }
 Object.assign(icons56,{
- filter41:'M3 6h18M6 12h12m-9 6h6',
  down:'M6 9l6 6 6-6',up:'M6 15l6-6 6 6',
  plus:'M5 12h14M12 5v14',
  search:'M11 18a7 7 0 1 0 0-14 7 7 0 1 0 0 14m5-2 5 5',
@@ -635,7 +647,7 @@ function v7dashboard(){
  let comparison=!archived&&range7==='ALL'?count(groups61(items).length,'purchase'):prior&&!privateMode?change(total,prior)+' <span class="subtle">vs '+note.replace('same period in ','').replace('previous ','prior ')+'</span>':'';
  let label=archived?(pastMonth?monthTitle(pastMonth):activeYear()+' total'):rangeLabels[range7];
  const breakdown=filter!=='all'?'':`<div class="splitTotals"><span><i class="dot"></i>Pouches <b>${money(z)}</b></span><span><i class="dot tealDot"></i>Alcohol <b>${money(total-z)}</b></span></div>`;
- return `<section class="card hero"><div class="spread heroTop"><span class="heroTitle">${label}</span>${categoryPicker()}</div>
+ return `<section class="card hero"><div class="heroTitle">${label}</div>
  <div class="big" id="v7total">${money(total)}</div><div class="caption" id="v7point" aria-live="polite">${comparison}</div>
  ${total?graphic:'<div class="emptyChart">'+icon('stats',24)+'No purchases</div>'}
  ${archived?btn('live','Back to '+yr,'history','link'):seg('range',Object.fromEntries(Object.keys(rangeLabels).map(k=>[k,k])),range7,'period')}
@@ -1370,7 +1382,8 @@ async function securityAction(restore,button){
 // updates
 let registration=null,updateStatus='Preparing offline files…',pendingVersion='',applying=false,checking=false,reloadReady=false,lastCheck=0;
 const releases=[
- [build,'A simpler Home, shorter labels and expandable details. Choose your first four cards in Dashboard.'],
+ [build,'Switch between All, Nicotine pouches and Alcohol at the top of Home, Stats and History.'],
+ ['7.0 Beta 4.1','A simpler Home, shorter labels and expandable details. Choose your first four cards in Dashboard.'],
  ['7.0 Beta 4','Explore any past year, compare two months, review per-tin prices and track your budget pace. Includes Wrapped 2.1, clearer receipt review and automatic year rollover.'],
  ['7.0 Beta 3','Receipt Scanner 2.0 with item review, optional tax allocation and duplicate checks. New glass styling, full-screen Wrapped, expanded analytics, PDF and CSV reports, backup checks and offline updates.'],
  ['7.0 Beta 2','Wrapped 2.0, monthly and annual release dates, goals and rollover, encrypted backups, and the revised Stats order.'],
@@ -1451,7 +1464,12 @@ const actions={
  unitDetail:(m,b)=>{$('tinDetail').innerHTML=unitInfo(monthData(m));$all('.tinChart button').forEach(i=>i.setAttribute('aria-pressed',i===b))},
  playEdition:k=>{if([...$('b2edition').options].some(o=>o.value===k)){$('b2edition').value=k;chooseEdition();showStory()}},
  saveCard:()=>shareStory(false),
- page:go,filter:v=>{filter=v;hist.brand=hist.flavor='';render()},range:v=>{range7=v;render()},privacy:()=>{privateMode=!privateMode;render();toast(privateMode?'Amounts hidden':'Amounts visible')},
+ page:go,filter:(v,b)=>{
+  if(filter===v||!['all',...categories].includes(v))return;
+  const focused=b&&b===document.activeElement;
+  filter=v;hist.brand=hist.flavor='';histLimit=60;render();
+  if(focused)document.querySelector('#categoryButtons [aria-pressed=true]')?.focus({preventScroll:true})
+ },range:v=>{range7=v;render()},privacy:()=>{privateMode=!privateMode;render();toast(privateMode?'Amounts hidden':'Amounts visible')},
  goals,saveGoals,challenge:()=>sheet('challenge','No-spend challenge',sel('cFilter','Category',niceCat,data.challenge?.category||'all')+input('cDays','Days',data.challenge?.days||7,'number','min="1" max="365" inputmode="numeric"')+small('Starts today and replaces your current challenge.')+btn('begin','Start challenge','check','primary')),
  begin:()=>{let days=Number($('cDays').value);if(!Number.isInteger(days)||days<1||days>365)return fail('Choose 1 to 365 whole days.');commit({...data,challenge:{days,start:today,category:$('cFilter').value}},'Challenge started')},
  sub:v=>{openFolds.clear();sub=v;statRefresh();window.scrollTo(0,0)},trendMode:v=>{trendMode=v;trendIdx=5;statRefresh()},bar:v=>{trendIdx=+v;statRefresh()},day:(v,b)=>pickDay(b,v),donut:(v,b)=>{let r=b.closest('section').querySelector('.ringval');r.textContent=money(+v)},
@@ -1486,7 +1504,6 @@ document.addEventListener('change',e=>{
   if(t.matches('.receiptCat')){let r=t.closest('.receiptLine');r.querySelector('.pouchSlot').innerHTML=v==='zyn'?pouchFields():'';r.querySelector('.include').checked=!!v}
   if(t.matches('.receiptCat,.include,#includeTax,#scanDate'))scanTotals(true)
  }
- if(id==='categoryPicker')return actions.filter(v);
  if(id==='dashboardYear'){dashboardYear=v===yr?'':v;pastMonth='';range7='YTD';return go('home')}
  if(id==='compareA'||id==='compareB'){
   if(!validMonth(v)){t.value=id==='compareA'?compareA:compareB;return toast('Choose a month up to the current month.')}
