@@ -1,15 +1,16 @@
 // ViceTrack update and offline cache. Retain the active version until activation.
-const BUILD='7.0 Beta 4.2', ROOT=self.registration.scope, PREFIX='vicetrack:'+ROOT+':', CACHE=PREFIX+BUILD;
+const BUILD='7.0', ROOT=self.registration.scope, PREFIX='vicetrack:'+ROOT+':', CACHE=PREFIX+BUILD;
 const files=['index.html','manifest.json','icon.png','tesseract.min.js','worker.min.js','tesseract-core-lstm.js','tesseract-core-lstm.wasm','eng.traineddata'];
 const urls=files.map(f=>new URL(f,ROOT).href);
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const c=await caches.open(CACHE);
- // The bundled scanner files are unchanged since Beta 3.
- const previous=(await caches.keys()).filter(k=>['7.0 Beta 4.1','7.0 Beta 4','7.0 Beta 3'].some(version=>k===PREFIX+version)).sort().pop();
+ // Only reuse scanner files of the same size from the prior 7.0 builds.
+ const previous=(await caches.keys()).filter(k=>k.startsWith(PREFIX+'7.0 ')&&k!==CACHE).sort().pop();
+ const expected=[0,0,0,62961,111307,89261,2855361,4113088];
  const old=previous?await caches.open(previous):null;
  await Promise.all(urls.map(async (url,i)=>{
   const reused=i>=3&&old?await old.match(url):null;
-  if(reused?.ok)return c.put(url,reused);
+  if(reused?.ok&&(await reused.clone().blob()).size===expected[i])return c.put(url,reused);
   await c.add(new Request(url,{cache:'reload'}))
  }));
  const html=await (await c.match(urls[0])).text();

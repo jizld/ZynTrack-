@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name=apple-mobile-web-app-capable content=yes><meta name=theme-color content="#0c0a12"><link rel=manifest href=manifest.json><link rel=apple-touch-icon href=icon.png><title>ViceTrack</title><meta name="vicetrack-build" content="7.0 Beta 4.2"><meta name="apple-mobile-web-app-title" content="ViceTrack"><link rel="icon" href="icon.png"><style>
+<!doctype html><html lang="en"><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name=apple-mobile-web-app-capable content=yes><meta name=theme-color content="#0c0a12"><link rel=manifest href=manifest.json><link rel=apple-touch-icon href=icon.png><title>ViceTrack</title><link rel="preload" href="./icon.png" as="image"><meta name="vicetrack-build" content="7.0"><meta name="apple-mobile-web-app-title" content="ViceTrack"><link rel="icon" href="icon.png"><style>
 :root{color-scheme:dark;--bg:#0c0a12;--panel:#191623;--fg:#f8f7fd;--sub:#aaa5bb;--accent:#bd9bff;--on:#190931;--second:#5dd5cf;--bad:#ff989c;--good:#65e2b1;--edge:color-mix(in srgb,var(--fg) 9%,transparent);--soft:color-mix(in srgb,var(--fg) 5%,transparent);--wash:color-mix(in srgb,var(--accent) 13%,transparent);--gap:16px;--pad:21px;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums;-webkit-text-size-adjust:100%;background:var(--bg);color:var(--fg);-webkit-tap-highlight-color:transparent;touch-action:manipulation;overscroll-behavior-x:none}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -233,7 +233,7 @@ header{margin-bottom:22px}.brand strong{font-weight:730}
 .compareFields label{display:flex;align-items:center;flex-wrap:wrap;gap:5px 9px}
 .compareFields input{margin:0;flex:1 0 min(100%,202px);padding-inline:9px}
 .compareFields label>span{min-width:94px}
-/* 7.0 Beta 4.2 */
+/* 7.0 */
 :root{--gap:16px;--pad:20px;--rule:color-mix(in srgb,var(--fg) 7%,transparent);--surface:color-mix(in srgb,var(--panel) 89%,var(--bg))}
 body:before{background:radial-gradient(ellipse 95% 56% at 29% -6%,var(--wash),transparent 85%)}
 header{margin-bottom:19px;gap:6px}
@@ -446,9 +446,82 @@ details.card>summary:after{font-size:20px}
 @media(max-width:409px){#categoryButtons button{font-size:13px;gap:5px;padding-inline:6px}}
 @media(max-width:359px){#categoryButtons button{gap:4px;padding-inline:4px}#categoryButtons .ico{width:15px;height:15px}}
 @media(max-width:319px){#categoryButtons .ico{display:none}}
+/* ViceTrack 7.0 */
+#splash{isolation:isolate;gap:12px;pointer-events:none;animation:vanish .24s .47s ease-in forwards;background:radial-gradient(ellipse at 50% 43%,#211634 0,#0c0a12 58%);color:white}
+.launchSeal{width:104px;height:104px;display:grid;place-items:center;position:relative;animation:seal .55s cubic-bezier(.2,.85,.2,1) both}
+.launchSeal:after,.launchSeal:before{content:"";position:absolute;inset:-12%;border:1px solid #c5a9ff55;border-radius:50%;animation:pulse7 .77s ease-out both;z-index:-1}
+.launchSeal:after{animation-delay:.14s}
+#splash img{width:82px;height:82px;border-radius:24%;box-shadow:0 12px 55px #a56cff33}
+#splash strong{font-size:32px;letter-spacing:-1.5px}
+#splash span{font-size:12px;color:#dbbfff;font-weight:650;letter-spacing:.22em;margin-top:-10px}
+@keyframes seal{from{opacity:.3;transform:scale(.8)}to{opacity:1;transform:none}}
+@keyframes pulse7{from{opacity:0;transform:scale(.65)}30%{opacity:.7}to{opacity:0;transform:scale(2)}}
+.enter{animation:arrive .19s cubic-bezier(.17,.73,.34,1) both}
+@keyframes arrive{from{transform:translate3d(0,5px,0);opacity:.55}to{opacity:1;transform:none}}
+html{scroll-padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+body{overscroll-behavior-y:none}
+#dock{transform:translate3d(-50%,0,0)}
+#sheet{scroll-padding-top:70px}
+#sheet:not(.story)[open]{animation:drawer7 .22s cubic-bezier(.16,.77,.34,1)}
+@keyframes drawer7{from{opacity:.5;transform:translate3d(0,20px,0)}}
+.heroHead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:-5px 0 -11px}
+.heroHead .heroTitle{margin:0}
+.chartLink{font-size:13px;font-weight:550;color:var(--accent);min-height:35px;padding:0 0 0 10px;gap:5px;border:none;background:none}
+.chartLink svg{width:16px;height:16px}
+#v7line{cursor:pointer;touch-action:pan-y}
+.dayPoints{animation:arrive .32s .18s both}
+.daySubtotal{display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--wash);padding:18px;border-radius:19px}
+.purchaseItem{padding:14px 0;border-bottom:1px solid var(--edge)}
+.purchaseItem:last-child{border:none}
+.purchasePart{margin:6px 0 0 46px;display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--sub)}
+.deferredBody{display:flex;gap:14px}
+
+
+.pace7{display:grid;gap:8px;font-size:13px;color:var(--sub);padding-top:4px}
+.pace7 b{color:var(--fg);font-weight:570}
+.pace7 small{font-size:12px}
+.paceRail{height:7px;border-radius:10px;background:var(--edge);position:relative;margin-block:2px}
+.paceRail i{display:block;border-radius:inherit;height:100%;transform-origin:left;animation:grow .5s ease-out}
+.paceRail em{position:absolute;width:3px;border-radius:4px;top:-4px;bottom:-4px;transform:translateX(-50%);background:var(--fg);box-shadow:0 0 0 2px var(--panel)}
+.meanGap{font-size:14px;color:var(--sub)}
+.meanGap b{color:var(--fg);font-weight:620;white-space:nowrap}
+.insightText p{margin:0 0 5px;color:var(--fg)}
+.insightPair .legend{font-size:14px;color:var(--sub)}
+.heroHead .chartLink:active{opacity:.7}
+@media(max-width:370px){.pace7 .spread{gap:6px}.meanGap{font-size:13px}.pace7 small{font-size:11.7px}.insightPair strong{font-size:18px}}
+
+
+.cover7{background:radial-gradient(ellipse at 70% 43%,#3c2568,transparent 68%),linear-gradient(145deg,#211338,#0e0c18 77%);min-height:clamp(385px,51svh,510px)}
+.cover7 .ribbon{position:absolute;z-index:-1;top:21%;left:-13%;width:126%;height:65%;object-fit:contain}
+.cover7 .posterText{max-width:100%;text-shadow:0 3px 30px #14052c}
+.cover7 h2{font-size:clamp(40px,11vw,63px);line-height:1;overflow-wrap:anywhere}
+.coverBar,.storyLabel,.storyFooter{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.coverBar span,.storyFooter span{color:#ded0f5;letter-spacing:.09em;font-size:11px;text-transform:uppercase;font-weight:650}
+.coverBar .primary{padding:9px 24px}
+.v7story{padding:clamp(18px,5vw,36px);background:radial-gradient(ellipse at 90% 20%,color-mix(in srgb,var(--storyBase) 35%,transparent),transparent 73%),linear-gradient(145deg,#221931,#0d0d19 85%);animation:slideCard .3s ease-out;scrollbar-width:none}
+.v7story .ribbon{margin:0 -6%;width:112%;flex:1 1 180px;min-height:93px;object-fit:contain;align-self:center}
+.v7story .storyLabel{color:var(--storyColor);font-size:14px;font-weight:580;font-variant-numeric:tabular-nums}
+.v7story .storyLabel span:last-child{font-size:12px;letter-spacing:.05em}
+.v7story h3{margin:clamp(15px,6svh,55px) 0 12px;letter-spacing:-.02em;font-size:clamp(17px,5vw,26px);color:#fff}
+.v7story .storyCopy strong{font-size:clamp(35px,11.4vw,66px);line-height:1.05;overflow-wrap:anywhere;text-wrap:balance;letter-spacing:-.048em;font-weight:735}
+.v7story .storyCopy strong.longValue{font-size:clamp(27px,8.9vw,49px)}
+.v7story .storyCopy p{margin:12px 0 0;color:#e7e1f6;text-shadow:none}
+.storyFooter{margin-top:auto;font-size:17px;border-top:1px solid #fff2;padding-top:15px;font-weight:660;letter-spacing:-.03em}
+.storyFooter span{color:var(--storyColor)}
+.wrapBars{display:grid;gap:24px;margin:auto 0;padding:26px 0;font-size:15px}
+.wrapBars .spread{flex-wrap:wrap}
+.wrapBars .spread+div{height:11px;border-radius:12px;background:#ffffff17;margin-top:11px;overflow:hidden}
+.wrapBars i{display:block;height:100%;border-radius:12px;transform-origin:left;animation:stretchBar .65s cubic-bezier(.1,.65,.3,1)}
+@keyframes stretchBar{from{transform:scaleX(0)}}
+@keyframes slideCard{from{opacity:0;transform:translateX(var(--slideFrom))}}
+@keyframes floatArt{from{transform:rotate(-3deg) scale(.975)}to{transform:rotate(4deg) scale(1.03)}}
+@media(prefers-reduced-motion:no-preference){.ribbon{animation:floatArt 6s ease-in-out infinite alternate}}
+@media(max-width:373px){#storyFrame>.spread{gap:4px}#storyFrame>.spread button{padding:8px 9px;font-size:13px}.v7story .storyLabel{font-size:12px}.v7story .storyCopy p{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}#splash{display:none!important}}
+
 </style></head>
 <body>
-<div id="splash"><img src="icon.png" alt="" width="84" height="84"><b>ViceTrack</b></div>
+<div id="splash" aria-hidden="true"><div class="launchSeal"><img src="icon.png" fetchpriority="high" alt="" width="82" height="82"></div><strong>ViceTrack</strong><span>7.0</span></div>
 <main>
 <header><div class="brand"><img src="icon.png" width="42" height="42" alt=""><h1 id="pageName">ViceTrack</h1></div>
 <div id="tools"></div></header>
@@ -463,7 +536,7 @@ details.card>summary:after{font-size:20px}
 <script>
 
 'use strict';
-// Retained from the ViceTrack 7.0 Beta 2 source
+// Shared storage and date helpers
 const $=id=>document.getElementById(id), key='zyntrack-v1';
 const day=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`, currency=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}),usd=c=>currency.format(c/100),sum=p=>p.reduce((s,x)=>s+x.cents,0);const category=x=>x.category==='alcohol'?'alcohol':'zyn';
 const months=Array.from({length:12},(_,i)=>new Date(2020,i,1).toLocaleString('en',{month:'long'}));
@@ -477,7 +550,7 @@ const v7shift=(d,n)=>{let x=new Date(d);x.setDate(x.getDate()+n);return x},v7mon
 const b2enc=new TextEncoder(),b2dec=new TextDecoder(),b2hex=a=>Array.from(new Uint8Array(a),x=>x.toString(16).padStart(2,'0')).join(''),b2unhex=s=>{if(typeof s!=='string'||s.length%2||!/^[0-9a-f]+$/i.test(s))throw Error('Invalid encoding');return Uint8Array.from(s.match(/../g),x=>parseInt(x,16))};async function b2key(p,s){let k=await crypto.subtle.importKey('raw',b2enc.encode(p),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt:s,iterations:600000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
 let labels61=['Spending overview','Monthly budget','Log purchase','Quick log','Savings goal','Category budgets','No-spending challenge','Milestones'];
 function b2editions(){let now=dateOf(today4()),y=now.getFullYear(),m=now.getMonth(),today=today4(),sel=$('b2edition'),old=sel.value,first=data.p.reduce((a,x)=>Math.min(a,+x.date.slice(0,4)),y-1);sel.replaceChildren();sel.add(new Option('Lifetime Wrapped','all'));for(let yr=y;yr>=first;yr--){if(yr<y||m===11)sel.add(new Option(yr+' Annual Wrapped · Jan–Nov','a'+yr));if(yr<y)sel.add(new Option(yr+' Full-year recap','f'+yr));for(let mo=11;mo>=0;mo--){if(yr===y&&mo>=m)continue;let k=yr+'-'+String(mo+1).padStart(2,'0');sel.add(new Option(new Date(yr,mo,1).toLocaleDateString('en-US',{month:'long',year:'numeric'})+' Wrapped','m'+k))}}if([...sel.options].some(o=>o.value===old))sel.value=old;else sel.selectedIndex=Math.min(1,sel.options.length-1);}
-function b2recap(){let k=$('b2edition').value,t=today4(),p=data.p.filter(x=>x.date<=t&&(k==='all'||(k[0]==='m'?x.date.startsWith(k.slice(1)):x.date.startsWith(k.slice(1))&&(k[0]!=='a'||x.date.slice(5,7)<='11')))),z=p.filter(x=>category(x)==='zyn'),top=(arr,f)=>{let m=new Map();arr.forEach(x=>{let k=f(x);if(k)m.set(k,(m.get(k)||0)+x.cents)});return [...m].sort((a,b)=>b[1]-a[1])[0]},brand=top(z,x=>x.brand),flavor=top(z,x=>x.flavor),month=top(p,x=>x.date.slice(0,7)),dates=[...new Set(p.map(x=>x.date))].sort(),gap=0;for(let i=1;i<dates.length;i++)gap=Math.max(gap,Math.round((new Date(dates[i])-new Date(dates[i-1]))/86400000)-1);b2slides=[['Your spending',money(sum(p)),p.length?'Your recorded spending for this edition.':'No purchases recorded.'],['Purchase activity',String(groups61(p).length),'Recorded transactions'],['Top brand by spending',brand?brand[0]:'No data',brand?money(brand[1]):''],['Top flavor by spending',flavor?flavor[0]:'No data',flavor?money(flavor[1]):''],['Highest spending month',month?month[0]:'No data',month?money(month[1]):''],['Longest gap between spending days',dates.length>1?gap+' days':'Not enough data','Based on recorded purchases'],['Your recap',money(sum(p)),z.reduce((a,x)=>a+x.qty,0)+' recorded tins · '+dates.length+' spending days']];b2index=Math.min(b2index,b2slides.length-1);return b2slides}
+
 // app
 const build=document.querySelector('meta[name=vicetrack-build]').content, today4=()=>day(new Date()), pad=n=>String(n).padStart(2,'0');
 const $all=(s,el=document)=>Array.from(el.querySelectorAll(s)), dateOf=s=>new Date(s+'T12:00:00'), shift=(s,n)=>day(v7shift(dateOf(s),n)), gap=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/86400000), mOf=d=>d.slice(0,7), yOf=d=>d.slice(0,4), mShift=(m,n)=>mOf(day(v7months(dateOf(m+'-01'),n))), lastDay=m=>shift(mShift(m,1)+'-01',-1), monday=s=>shift(s,-((dateOf(s).getDay()+6)%7));
@@ -550,7 +623,7 @@ function styleApp(){let t=Object.hasOwn(themes,data.theme)?data.theme:'purple',[
 }
 const pages={home:'Home',stats:'Stats',history:'History',wrapped:'Wrapped',settings:'Settings'};
 function render(animate=false){
- syncPeriod();prepareLedger();styleApp();
+ deferred.clear();syncPeriod();prepareLedger();styleApp();
  document.body.dataset.page=page;
  $('pageName').textContent=page==='home'?'ViceTrack':pages[page];
  $('tools').innerHTML=pageTools();
@@ -563,15 +636,23 @@ function render(animate=false){
 function go(k){if(page!==k)openFolds.clear();page=k;render(true);window.scrollTo(0,0)}
 
 
+
 // compact
 // Compact controls and disclosures. Keep UI state separate from the ledger.
-const openFolds=new Set();
+const openFolds=new Set(),deferred=new Map();
+function expandLazy(el){
+ const key=el.dataset.fold,fn=deferred.get(key);
+ if(!fn||!el.open||!el.isConnected)return;
+ const host=el.querySelector('.extraCards, .deferredBody');if(!host)return;
+ deferred.delete(key);host.innerHTML=fn();
+ if(el.querySelector('#v7line'))wireChart()
+}
 function restoreFolds(){
  for(const el of $all('details[data-fold]',$('view'))){
-  el.open=openFolds.has(el.dataset.fold);
+  el.open=openFolds.has(el.dataset.fold);expandLazy(el);
   el.addEventListener('toggle',()=>{
    if(!el.isConnected)return;
-   if(el.open)openFolds.add(el.dataset.fold);else openFolds.delete(el.dataset.fold)
+   if(el.open){openFolds.add(el.dataset.fold);expandLazy(el)}else openFolds.delete(el.dataset.fold)
   })
  }
 }
@@ -600,6 +681,7 @@ Object.assign(icons56,{
  play41:'M8 4l12 8-12 8z',
  edit41:'M5 19l1-4L17 4l3 3L9 18l-4 1zm10-13 3 3'
 });
+
 
 
 // dashboard
@@ -633,37 +715,114 @@ let chartModel;
 function v7dashboard(){
  let d=rangeData(),{start,end,days,items,prior,total,note,archived}=d,long=days>120,z=sum(by(items,'zyn'));
  let {daily,cumulative}=chartValues(start,days,items);chartModel={...d,daily,cumulative};
- const y=i=>+(111-97*cumulative[i]/Math.max(total,1)).toFixed(2),x=i=>+(6+348*i/Math.max(1,days-1)).toFixed(2);
+ const y=i=>+(111-97*cumulative[i]/Math.max(total,1)).toFixed(2),x=i=>days===1?354:+(6+348*i/(days-1)).toFixed(2);
  let path='M6 '+y(0);for(let i=1;i<days;i++)if(daily[i])path+=' H'+x(i-1)+' L'+x(i)+' '+y(i);path+=' H354';
  let dates=uniq(range(5).map(i=>shift(start,Math.round((days-1)*i/4))));
- let graphic=`<svg id="v7line" class="chart" viewBox="0 0 360 124" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="${days-1}" aria-valuenow="${days-1}" aria-label="Cumulative spending. Slide to inspect a day." aria-valuetext="${end} · ${money(total)}">
+ let graphic=`<svg id="v7line" class="chart" viewBox="0 0 360 124" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="${days-1}" aria-valuenow="${days-1}" aria-label="Cumulative spending. Tap for purchases, slide to inspect dates, or use arrows and Enter." aria-valuetext="${end} · ${money(total)}">
  <defs><linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="var(--accent)" stop-opacity=".27"/><stop offset="1" stop-color="var(--accent)" stop-opacity=".01"/></linearGradient></defs>
  <path d="M6 14H354 M6 47H354 M6 80H354 M6 112H354" stroke="currentColor" opacity=".13" stroke-dasharray="2 6"/>
  <path d="${path} L354 116 L6 116 Z" fill="url(#shade)"/>
  <path class="trace" d="${path}" stroke="var(--accent)" fill="none" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" pathLength="1"/>
- <path id="dayGuide" stroke="var(--accent)" stroke-dasharray="3 3" opacity=".72" d=""/>
+ ${purchaseDots(daily,x,y)}<path id="dayGuide" stroke="var(--accent)" stroke-dasharray="3 3" opacity=".72" d=""/>
  <g id="pointer7" transform="translate(354 ${y(days-1)})"><circle r="9" fill="var(--accent)" opacity=".2"/><circle r="4.5" stroke="var(--panel)" stroke-width="2" fill="var(--accent)"/></g></svg>
  <div class="chartaxis">${dates.map(k=>`<span>${long?fmt(k,days>500?{month:'short',year:'2-digit'}:{month:'short'}):fmt(k)}</span>`).join('')}</div>`;
  let comparison=!archived&&range7==='ALL'?count(groups61(items).length,'purchase'):prior&&!privateMode?change(total,prior)+' <span class="subtle">vs '+note.replace('same period in ','').replace('previous ','prior ')+'</span>':'';
  let label=archived?(pastMonth?monthTitle(pastMonth):activeYear()+' total'):rangeLabels[range7];
  const breakdown=filter!=='all'?'':`<div class="splitTotals"><span><i class="dot"></i>Pouches <b>${money(z)}</b></span><span><i class="dot tealDot"></i>Alcohol <b>${money(total-z)}</b></span></div>`;
- return `<section class="card hero"><div class="heroTitle">${label}</div>
+ return `<section class="card hero"><div class="heroHead"><div class="heroTitle">${label}</div>${total?btn("chartList","Purchases","history","chartLink"):""}</div>
  <div class="big" id="v7total">${money(total)}</div><div class="caption" id="v7point" aria-live="polite">${comparison}</div>
  ${total?graphic:'<div class="emptyChart">'+icon('stats',24)+'No purchases</div>'}
  ${archived?btn('live','Back to '+yr,'history','link'):seg('range',Object.fromEntries(Object.keys(rangeLabels).map(k=>[k,k])),range7,'period')}
  ${breakdown}</section>`
 }
-function wireChart(){
- const el=$('v7line');if(!el)return;const {start,days,total,daily,cumulative}=chartModel;let idx=days-1,drag=null,frame=0,queued;
- function set(i){idx=Math.min(days-1,Math.max(0,i));let d=shift(start,idx),v=cumulative[idx],x=days===1?354:6+348*idx/(days-1),y=111-97*v/total;
- $('pointer7').setAttribute('transform',`translate(${x} ${y})`);$('dayGuide').setAttribute('d',`M${x} 5 V116`);
- $('v7point').textContent=fmt(d,{month:'short',day:'numeric',year:'numeric'})+' · '+money(daily[idx])+' spent · '+money(v)+' total';
- el.setAttribute('aria-valuenow',idx);el.setAttribute('aria-valuetext',$('v7point').textContent)}
- function move(e){let r=el.getBoundingClientRect();queued=Math.round(((e.clientX-r.left)/r.width*360-6)/348*(days-1));if(!frame)frame=requestAnimationFrame(()=>{frame=0;if(el.isConnected)set(queued)})}
- el.onpointerdown=e=>{if(!e.isPrimary)return;drag=e.pointerId;try{el.setPointerCapture(drag)}catch{}move(e)};
- el.onpointermove=e=>{if(e.pointerId===drag)move(e)};el.onpointerup=e=>{if(e.pointerId===drag){move(e);drag=null}};el.onpointercancel=()=>drag=null;
- el.onkeydown=e=>{let to={ArrowLeft:idx-1,ArrowRight:idx+1,Home:0,End:days-1}[e.key];if(typeof to==='number'){e.preventDefault();set(to)}}
+const prefKey='vicetrack-range-v7';
+function preferredRange(){
+ try{const value=localStorage.getItem(prefKey);if(Object.hasOwn(rangeLabels,value))return value}catch{}
+ return 'YTD'
 }
+function chooseRange(v){
+ if(!Object.hasOwn(rangeLabels,v))return;
+ range7=v;try{localStorage.setItem(prefKey,v)}catch{toast('Period set for this session.')}
+ render()
+}
+function latestPurchase(arr){
+ if(!arr.length)return;
+ const latest=arr.reduce((a,x)=>a.date>x.date?a:x),g=latest.group||latest.id;
+ return arr.filter(x=>(x.group||x.id)===g)
+}
+function purchaseDots(daily,x,y){
+ let points=[],last=-10;
+ for(let i=0;i<daily.length;i++)if(daily[i]&&x(i)-last>=6){
+  last=x(i);points.push(`<circle cx="${last}" cy="${y(i)}" r="3.25" data-day="${i}"/>`)
+ }
+ return '<g class="dayPoints" fill="var(--panel)" stroke="var(--accent)" stroke-width="1.9">'+points.join('')+'</g>'
+}
+function showChartDay(d){
+ if(page!=='home'||!chartModel?.items.length)return;
+ const m=chartModel,dates=m.activeDates;if(!dates?.length)return;
+ let i=d?dates.indexOf(d):m.selected??dates.length-1;
+ if(i<0||i>=dates.length)return;
+ m.selected=i;d=dates[i];m.highlight(gap(m.start,d));
+ const items=during(m.items,d),groups=sortedGroups(items),listItems=groups.map(g=>{
+  const z=category(g[0])==='zyn';
+  const lines=z?g.map(x=>`<div class="purchasePart"><span>${E(x.brand||'Pouches')}${x.flavor?' · '+E(x.flavor):''} × ${x.qty}</span>${g.length>1?'<b>'+money(x.cents)+'</b>':''}</div>`).join(''):'';
+  return `<div class="purchaseItem"><div class="row"><span class="icon ${z?'':'teal'}">${icon(z?'pouch':'wine')}</span><b class="grow">${z?count(tins(g),'tin'):'Alcohol'}</b><strong>${money(sum(g))}</strong></div>${lines}</div>`
+ }).join('');
+ const step=(n)=>circle('chartDay',n<0?'prev':'next',n<0?'Previous spending day':'Next spending day',dates[i+n]||'',dates[i+n]?'':'disabled');
+ let html=`<div class="spread">${step(-1)}<strong id="chartDate">${fmt(d,{month:'short',day:'numeric',year:'numeric'})}</strong>${step(1)}</div><div class="daySubtotal"><span class="num">${money(sum(items))}</span>${small(count(groups.length,'purchase')+' · '+filters[filter])}</div><div class="list">${listItems}</div>`;
+ if(dialogType==='purchases'&&$('chartItems')){$('chartItems').innerHTML=html;$('sheet').scrollTop=0}
+ else sheet('purchases','Purchases','<div class="column" id="chartItems" aria-live="polite">'+html+'</div>')
+}
+function wireChart(){
+ const el=$('v7line');if(!el)return;
+ const model=chartModel,{start,days,total,daily,cumulative}=model,indices=[];
+ for(let i=0;i<days;i++)if(daily[i])indices.push(i);
+ model.activeDates=indices.map(i=>shift(start,i));
+ let idx=days-1,drag=null,frame=0,queued;
+ function nearest(i){
+  let low=0,high=indices.length;
+  while(low<high){const mid=(low+high)>>1;if(indices[mid]<i)low=mid+1;else high=mid}
+  return low===indices.length||low&&i-indices[low-1]<indices[low]-i?low-1:low
+ }
+ function set(i){
+  if(!el.isConnected||model!==chartModel)return;
+  idx=Math.min(days-1,Math.max(0,i));let d=shift(start,idx),v=cumulative[idx],x=days===1?354:6+348*idx/(days-1),y=111-97*v/total;
+  model.selected=nearest(idx);
+  $('pointer7').setAttribute('transform',`translate(${x} ${y})`);$('dayGuide').setAttribute('d',`M${x} 5 V116`);
+  const status=fmt(d,{month:'short',day:'numeric',year:'numeric'})+' · '+money(daily[idx])+' spent · '+money(v)+' total';
+  $('v7point').textContent=status;el.setAttribute('aria-valuenow',idx);el.setAttribute('aria-valuetext',status)
+ }
+ model.highlight=set;
+ function fromPixel(x,r){return Math.max(0,Math.min(days-1,((x-r.left)/r.width*360-6)/348*(days-1)))}
+ el.onpointerdown=e=>{
+  if(!e.isPrimary||e.button!==0)return;
+  drag={x:e.clientX,y:e.clientY,id:e.pointerId,r:el.getBoundingClientRect(),moved:false,point:e.target.getAttribute('data-day')};
+  try{el.setPointerCapture(e.pointerId)}catch{}
+ };
+ el.onpointermove=e=>{
+  if(!drag||e.pointerId!==drag.id)return;
+  if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>6)drag.moved=true;
+  if(!drag.moved)return;
+  queued=Math.round(fromPixel(e.clientX,drag.r));
+  if(!frame)frame=requestAnimationFrame(()=>{frame=0;set(queued)})
+ };
+ el.onpointerup=e=>{
+  if(!drag||e.pointerId!==drag.id)return;
+  let a=drag;drag=null;cancelAnimationFrame(frame);frame=0;
+  const pos=fromPixel(e.clientX,a.r);
+  if(a.moved||Math.hypot(e.clientX-a.x,e.clientY-a.y)>6){set(Math.round(pos));return}
+  model.selected=nearest(a.point===null?pos:Number(a.point));
+  showChartDay()
+ };
+ el.onpointercancel=()=>{drag=null;cancelAnimationFrame(frame);frame=0};
+ el.onkeydown=e=>{
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();showChartDay();return}
+  const dest={ArrowLeft:idx-1,ArrowRight:idx+1,Home:0,End:days-1}[e.key];
+  if(typeof dest==='number'){e.preventDefault();set(dest)}
+ }
+}
+
+
 function archiveDashboard(){
  let y=activeYear(),a=during(p,y),t=totals(a,x=>mOf(x.date)),top=highest(t),v=sum(a);
  return `<div class="columns"><div class="column">${v7dashboard()}${fold('yearStats',y+' stats',tiles([['Annual total',money(v)],['Purchases',groups61(a).length],['Months logged',t.size],['Avg / month',money(v/12)],['Spending days',totals(a).size],['Top month',top?months[+top[0].slice(5)-1].slice(0,3):'—']]))}</div>
@@ -696,7 +855,7 @@ function order61(){
 }
 function hidden61(){let h=Array.isArray(data.hidden61)?data.hidden61.filter(i=>Number.isInteger(i)&&labels61[i]):[];return data.order61?.length===8&&h.includes(0)?[...h,8]:h}
 function quick(){
- let g=sortedGroups(p)[0];if(!g)return '';
+ let g=latestPurchase(p);if(!g)return '';
  return `<section class="card compactQuick"><div class="spread"><div><b>${E(groupTitle(g))}</b>${small(fmt(g[0].date)+' · '+money(sum(g)))}</div>${btn('quick','Repeat','repeat','link')}</div></section>`
 }
 function snapshot(){
@@ -708,14 +867,16 @@ function home(){
  if(activeYear()!==yr)return archiveDashboard();
  const hidden=hidden61(),repeatable=p.length&&!hidden.includes(3),log=()=>`<div class="actions quickActions">${btn('log','Log purchase','plus','primary')+btn('scan','Scan','scan','scanAction')+(repeatable?circle('quick','repeat','Repeat last purchase'):'')}</div>`;
  const widgets=[v7dashboard,mainBudget,log,quick,goalProgress,budgets4,challenge,milestones,snapshot,miniInsight];
- const items=order61().filter(i=>!hidden.includes(i)).map(i=>[i,widgets[i]()]).filter(([,s])=>s);
+ const ids=order61().filter(i=>!hidden.includes(i)&&(i!==3||p.length)),items=ids.map(i=>[i,widgets[i]]);
  if(!items.length)return card('Home','home',btn('layout','Choose cards','settings'));
- const tile=([k,s])=>`<div class="widget w${k}">${s}</div>`;
+ const tile=([k,s])=>`<div class="widget w${k}">${s()}</div>`;
  const primary=items.slice(0,4),extra=items.slice(4);
  let front=`<div class="homeGrid">${primary.map(tile).join('')}</div>`;
  if(!extra.length)return front;
- return front+`<details class="extraHome" data-fold="extraHome"><summary><span class="whenClosed">More</span><span class="whenOpen">Less</span></summary><div class="extraCards">${extra.map(([k,s])=>`<div class="moreCard w${k}">${s}</div>`).join('')}</div></details>`
+ deferred.set('extraHome',()=>extra.map(([k,s])=>`<div class="moreCard w${k}">${s()}</div>`).join(''));
+ return front+`<details class="extraHome" data-fold="extraHome"><summary><span class="whenClosed">More</span><span class="whenOpen">Less</span></summary><div class="extraCards"></div></details>`
 }
+
 
 // budgets
 const goalData=()=>data.b2goals||{};
@@ -761,7 +922,7 @@ function mainBudget(){
  let edit=btn('goals',limit?'Edit budget':'Set limit','edit41','wide');
  const name=`<div class="grow budgetTitle"><small>${title}</small><div><strong>${money(limit?Math.abs(limit-spent):spent)}</strong> ${limit?spent>limit?'over':'left':'spent'}</div></div>`;
  const warn=cl==='bad'||cl==='amber'?`<span class="budgetSignal ${cl}">${state.replace(' warning',' alert')}</span>`:'';
- return `<details class="card budgetStrip" data-fold="${page}-budget"><summary>${budgetRing(spent,limit,'smallOrbit')}${name}${warn}</summary><div class="column">${body}${g.annual?progressBlock('Annual limit',sum(during(all,yr)),g.annual):''}${note}${edit}</div></details>`
+ return `<details class="card budgetStrip" data-fold="${page}-budget"><summary>${budgetRing(spent,limit,'smallOrbit')}${name}${warn}</summary><div class="column">${paceMeter(monthPace('all'))}${body}${g.annual?progressBlock('Annual limit',sum(during(all,yr)),g.annual):''}${note}${edit}</div></details>`
 }
 function historyBudget(){
  const y=budgetYear||yr,n=y===yr?+mo.slice(-2):12,monthsList=range(n).map(i=>y+'-'+pad(n-i)),values=monthsList.map(m=>({m,...monthlyLimit(m)})),finished=values.filter(x=>x.limit&&!x.estimate&&x.m<mo),met=finished.filter(x=>x.spent<=x.limit).length;
@@ -777,6 +938,7 @@ function applyGoals(budget,annual,base,goal,budgets){
  let roll=$('roll').checked,plans4={...budgetRules(),[mo]:{amount:budget,base,goal,roll}};
  commit({...data,budget,goal,budgets,b2goals:{...goalData(),base,goal,annual,roll},plans4,warnings4:w},'Limits and goals saved')
 }
+
 
 // stats
 let trendMode='month',trendIdx=5,calMonth=mo,heatYear=yr,breakPeriod='year',explore={mode:'month',month:mo,year:yr,from:yr+'-01-01',to:today};
@@ -804,16 +966,45 @@ function trends(){
  fold('trendDetail','Details',note+list([['Highest · '+best[0].label,money(best[0].v)],['Lowest · '+best.at(-1).label,money(best.at(-1).v)],['Average · last 5 complete',money((total-vals[5].v)/5)]])))
 }
 function insights(){
- let recent=within(p,shift(today,-29),today),prev=within(p,shift(today,-59),shift(today,-30)),dates=[...totals(p).keys()].sort(),wd=highest(totals(p,x=>weekdays[dateOf(x.date).getDay()])),r=sum(recent),prior=sum(prev),ps=sortedGroups(recent);
- let weekend=sum(recent.filter(x=>[0,6].includes(dateOf(x.date).getDay())));
- const extra=p.length?fold('patternDetails','Details',intelligence()+list([['Last 30 days',money(r)],['Prior 30 days',money(prior)],['Purchases',ps.length],['Spending days',totals(recent).size],['Per purchase',ps.length?money(r/ps.length):'—'],['Weekend share',pct(weekend,r)],['Top weekday · lifetime',wd[0]],['Avg. gap · lifetime',dates.length>1?(gap(dates[0],dates.at(-1))/(dates.length-1)).toFixed(1)+' days':'—'],['Days since last purchase',gap(dates.at(-1),today)]])):'';
- return card('ViceTrack Intelligence','spark',shortInsight()+extra,btn('openCompare','Compare','','link'),'intel')
+ const q=monthPace(),recent=within(p,shift(today,-29),today),prev=within(p,shift(today,-59),shift(today,-30)),dates=[...totals(p).keys()].sort(),wd=highest(totals(p,x=>weekdays[dateOf(x.date).getDay()])),r=sum(recent),ps=groups61(recent);
+ const weekend=sum(recent.filter(x=>[0,6].includes(dateOf(x.date).getDay()))),mean=purchaseCadence(p);
+ const between=mean===null?'':`<div class="spread meanGap"><span>Avg. between purchases</span><b id="averageGap">${durationText(mean)}</b></div>`;
+ const extra=p.length?fold('patternDetails','Details',intelligence(q)+list([['Last 30 days',money(r)],['Prior 30 days',money(sum(prev))],['Purchases · 30 days',ps.length],['Spending days · 30 days',totals(recent).size],['Per purchase',ps.length?money(r/ps.length):'—'],['Weekend share',pct(weekend,r)],['Top weekday · lifetime',wd[0]],['Avg. between spending days',dates.length>1?durationText(gap(dates[0],dates.at(-1))/(dates.length-1)):'—'],['Days since last purchase',gap(dates.at(-1),today)]])+small('Purchase gaps use all logged dates. Mixed tins count once. Separate purchases on the same day count as zero days apart.')):'';
+ return card('ViceTrack Intelligence','spark',shortInsight(q)+between+extra,btn('openCompare','Compare','','link'),'intel')
+}
+let compareYear='';
+function yearOptions7(){
+ const first=all.reduce((min,x)=>Math.min(min,Number(yOf(x.date))),Number(yr)-1);
+ return range(+yr-first+1).map(j=>String(+yr-j))
+}
+function yearData7(y,cutoff){
+ const end=day(v7months(dateOf(cutoff),12*(+y-Number(yOf(cutoff)))));
+ const arr=within(p,y+'-01-01',end),map=totals(arr,x=>mOf(x.date));
+ let acc=0;const monthly=range(+mOf(end).slice(-2)).map(i=>map.get(y+'-'+pad(i+1))||0);
+ return {y,end,monthly,cum:monthly.map(n=>acc+=n),sum:acc,entries:groups61(arr).length}
 }
 function annual(){
- let n=+mo.slice(5),series=[yr-1,+yr].map(y=>range(n).map(i=>sum(within(p,y+'-01-01',i===n-1?y+today.slice(4):lastDay(y+'-'+pad(i+1)))))),max=Math.max(1,...series.flat()),labels=n===1?['Jan']:['Jan',months[n-1].slice(0,3)];
- let svg=`<svg class="chart" style="cursor:auto" viewBox="0 0 330 114" role="img" aria-label="Cumulative annual spending compared through today"><path d="M4 104H326M4 54H326M4 4H326" stroke="currentColor" opacity=".12" stroke-dasharray="3 4"/>${series.map((s,i)=>`<path d="M4 104 ${s.map((v,j)=>'L'+(4+322*(j+1)/n)+' '+(104-98*v/max)).join(' ')}" fill="none" stroke="${i?'var(--accent)':'var(--second)'}" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>`).join('')}</svg>`;
- return statFold('annual','Year-over-year comparison','stats',small('Cumulative through '+fmt(today))+svg+`<div class="chartaxis">${labels.map(s=>'<span>'+s+'</span>').join('')}</div>`+list([0,1,2].map(i=>[`<span class="legend"><i class="dot" style="background:${['var(--accent)','var(--second)','var(--sub)'][i]}"></i>${yr-i} YTD</span>`,money(sum(within(p,(yr-i)+'-01-01',(yr-i)+today.slice(4))))])))
+ return deferredStat('annual','Year-over-year comparison','stats',()=>{
+  const options=yearOptions7(),y=options.includes(compareYear)?compareYear:yr,current=y===yr;
+  const cutoff=current?today:y+'-12-31',now=yearData7(y,cutoff),then=yearData7(String(y-1),cutoff),older=yearData7(String(y-2),cutoff);
+  const max=Math.max(1,now.sum,then.sum),n=now.monthly.length,diff=now.sum-then.sum;
+  const lines=[then,now].map((s,i)=>{
+   const points=s.cum.map((v,j)=>[(6+318*(j+1)/n).toFixed(1),(107-97*v/max).toFixed(1)]);
+   const color=i?'var(--accent)':'var(--second)';
+   return `<path d="M6 107 ${points.map(pt=>'L'+pt.join(' ')).join(' ')}" fill="none" stroke="${color}" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="${i?'none':'5 5'}"/>${points.map(pt=>`<circle cx="${pt[0]}" cy="${pt[1]}" r="2.6" fill="${color}"/>`).join('')}`
+  });
+  const legend=(v,color)=>`<span class="legend"><i class="dot" style="background:${color}"></i>${v.y}</span>`;
+  const delta=privateMode?'Amounts hidden':!then.entries?'No '+then.y+' purchases logged':!diff?'Unchanged':money(Math.abs(diff))+(diff<0?' less':' more')+' ('+pct(Math.abs(diff),then.sum)+')';
+  return sel('yearPair','Compare',Object.fromEntries(options.map(o=>[o,o+' vs '+(o-1)])),y)+
+   small(current?'Cumulative through '+fmt(now.end)+(now.end.slice(5)!==then.end.slice(5)?' · '+then.y+' through '+fmt(then.end):''):'Full calendar years')+
+   `<div class="insightPair"><div>${legend(now,'var(--accent)')}<strong id="yearNow">${money(now.sum)}</strong></div><div>${legend(then,'var(--second)')}<strong id="yearThen">${money(then.sum)}</strong></div></div>
+   <span class="delta">${delta}</span><svg class="chart" style="cursor:auto" viewBox="0 0 330 116" role="img" aria-label="Cumulative totals, ${y} and ${then.y}"><path d="M6 10H324M6 59H324M6 107H324" opacity=".14" stroke="currentColor"/>${lines.join('')}</svg>
+   <div class="chartaxis"><span>Jan</span>${n>1?'<span>'+months[n-1].slice(0,3)+'</span>':''}</div>`+
+   details('By month',`<div class="sideValues"><div><span>Month</span><b>${now.y}</b><b>${then.y}</b></div>${now.monthly.map((v,i)=>`<div><span>${months[i].slice(0,3)}</span><b>${money(v)}</b><b>${money(then.monthly[i])}</b></div>`).join('')}</div>`+line(older.y+(current?' YTD':' total'),money(older.sum)))
+ })
 }
+
+
 function donut(rows){let sumV=rows.reduce((a,b)=>a+b[1],0),start=0,cols=['var(--accent)','var(--second)','#ffac89','#99aaff','#ee8cc4','#d1b06d','#91b581'];
  let stops=rows.map(([k,v],i)=>{let lo=start;start+=v*100/(sumV||1);return `${cols[i%cols.length]} ${lo}% ${start}%`});
  return !sumV?empty('No purchases.'):`<div class="ring" style="background:conic-gradient(${stops.join(',')})"><div class="ringval">${money(sumV)}</div></div><div class="list">${rows.map(([k,v,info],i)=>btn('donut',`<span class="dot" style="background:${cols[i%cols.length]}"></span><span class="grow" style="text-align:left">${E(k)}<br>${small(info?E(info)+' · '+pct(v,sumV):pct(v,sumV))}</span><strong>${money(v)}</strong>`,'','plain wide',v)).join('')}</div>`
@@ -821,8 +1012,11 @@ function donut(rows){let sumV=rows.reduce((a,b)=>a+b[1],0),start=0,cols=['var(--
 function records(){return statFold('records','Spending records','trophy',personalRecords(p)+list([['Day',d=>d],['Week of',monday],['Month',mOf],['Year',yOf]].map(([k,fn])=>{let r=highest(totals(p,x=>fn(x.date)));return [k+(r?' · '+r[0]:''),r?money(r[1]):'—']})))}
 function rolling(){return statFold('avg','Rolling averages','history',list([['This month',money(sum(during(p,mo)))],['Last full month',money(sum(during(p,mShift(mo,-1))))],...[7,30,90].map(n=>[n+' days · daily average',money(sum(within(p,shift(today,1-n),today))/n)])]))}
 function forecast(){let avg=sum(during(p,yr))/(gap(yr+'-01-01',today)+1);return statFold('forecast','Spending forecast','stats',`<div><div class="num">${money(avg*(gap(yr+'-01-01',yr+'-12-31')+1))}</div>${small('Projected for '+yr)}</div>`+list([1,5,10].map(n=>[count(n,'year'),money(avg*365.25*n)]))+small('Straight-line estimates using your recorded year-to-date daily average.'))}
+function deferredStat(k,name,ic,body){
+ deferred.set(k,body);return statFold(k,name,ic,'<div class="deferredBody column"></div>')
+}
 function overview(){
- return `<div class="overviewGrid"><div class="column">${trends()}${insights()}</div><div class="column"><div class="menuGroup">${annual()}${statFold('categories','Category breakdown','pie',small('Lifetime · '+filters[filter])+donut(categories.map(c=>[niceCat[c],sum(by(p,c))])))}${yearHeat(true)}${records()}${rolling()}${forecast()}</div>${btn('reports','Reports','report','wide')}</div></div>`
+ return `<div class="overviewGrid"><div class="column">${trends()}${insights()}</div><div class="column"><div class="menuGroup">${annual()}${statFold('categories','Category breakdown','pie',small('Lifetime · '+filters[filter])+donut(categories.map(c=>[niceCat[c],sum(by(p,c))])))}${deferredStat('heat','Annual spending heatmap','calendar',()=>heatContent())}${records()}${rolling()}${forecast()}</div>${btn('reports','Reports','report','wide')}</div></div>`
 }
 function calendarCells(m,arr){
  let a=totals(during(arr,m)),peak=Math.max(1,...a.values()),first=m+'-01',off=dateOf(first).getDay();
@@ -830,7 +1024,8 @@ function calendarCells(m,arr){
 }
 function heatCell(d,a,peak,l=''){let v=a.get(d)||0;return btn('day',l,'',d===today?'today':'',d,`aria-label="${d} · ${d>today?'Future date':money(v)}" style="${d>today?'opacity:.3':v?'background:color-mix(in srgb,var(--accent) '+(23+Math.round(77*v/peak))+'%,var(--panel));'+(v/peak>.59?'color:var(--on)':''):''}"`)}
 function heatLegend(){return `<div class="legend muted" style="justify-content:center;font-size:11px">Less ${[0,25,50,75,100].map(n=>`<i style="width:11px;height:11px;border-radius:3px;background:color-mix(in srgb,var(--accent) ${n}%,var(--edge))"></i>`).join('')}More</div>`}
-function yearHeat(collapsed=false){let a=totals(during(p,heatYear)),peak=Math.max(1,...a.values());return (collapsed?body=>statFold('heat','Annual spending heatmap','calendar',body):body=>card('Year heatmap','calendar',body))(yearSelect('heatYear',heatYear)+[1,7].map(i=>{let start=heatYear+'-'+pad(i)+'-01',end=lastDay(heatYear+'-'+pad(i+5)),offset=dateOf(start).getDay();return `<div class="chartaxis">${months.slice(i-1,i+5).map(s=>'<span>'+s.slice(0,3)+'</span>').join('')}</div><div class="heat">${'<span></span>'.repeat(offset)}${range(gap(start,end)+1).map(n=>heatCell(shift(start,n),a,peak)).join('')}</div>`}).join('')+heatLegend()+'<div class="daydetail caption" aria-live="polite"></div>')}
+function yearHeat(){return card('Year heatmap','calendar',heatContent())}
+function heatContent(){let a=totals(during(p,heatYear)),peak=Math.max(1,...a.values());return (yearSelect('heatYear',heatYear)+[1,7].map(i=>{let start=heatYear+'-'+pad(i)+'-01',end=lastDay(heatYear+'-'+pad(i+5)),offset=dateOf(start).getDay();return `<div class="chartaxis">${months.slice(i-1,i+5).map(s=>'<span>'+s.slice(0,3)+'</span>').join('')}</div><div class="heat">${'<span></span>'.repeat(offset)}${range(gap(start,end)+1).map(n=>heatCell(shift(start,n),a,peak)).join('')}</div>`}).join('')+heatLegend()+'<div class="daydetail caption" aria-live="polite"></div>')}
 function pickDay(b,d){let sec=b.closest('section'),a=during(p,d);$all('[data-act=day]',sec).forEach(e=>e.removeAttribute('aria-pressed'));b.setAttribute('aria-pressed',true);sec.querySelector('.daydetail').innerHTML=`<b>${d}</b> · ${d>today?'Future date':!a.length?'No purchases recorded':money(sum(a))+list(groups61(a).map(g=>[E(groupTitle(g)),money(sum(g))]))}`}
 function barRows(arr,cl=''){let max=arr.reduce((s,x)=>Math.max(s,x[1]),1);return `<div class="stack ${cl}">${arr.map(([name,v])=>`<div class="barrow"><div class="spread caption" style="margin-bottom:6px"><span>${E(name)}</span><b>${money(v)}</b></div>${track(v,max)}</div>`).join('')}</div>`}
 const weekdayCard=arr=>statFold('weekdays','By weekday','calendar',barRows(weekdays.map((wd,i)=>[wd,sum(arr.filter(x=>dateOf(x.date).getDay()===i))])));
@@ -852,6 +1047,7 @@ function breakdown(){
  return `<div class="columns"><div class="column">${card('Category breakdown','pie',selector+donut(categories.map(c=>[niceCat[c],sum(by(arr,c))])))}</div><div class="column">${filter==='alcohol'?'':card('Brands','pouch',donut(rows(brandName)))+card('Flavors','pie',donut(rows(x=>brandName(x)+' · '+flavorName(x))))}</div></div>`
 }
 
+
 // advanced
 // Date-aware views. Changing the viewing period never edits purchases.
 let ledgerSource=null,ledgerDay='',ledgerFilter='',compareA=mShift(mo,-1),compareB=mo,matchDays=true,tinMonths='6';
@@ -867,7 +1063,7 @@ function syncPeriod(){
  if(previous.slice(0,7)!==mo){
   edition='';calMonth=mo;heatYear=yr;dashboardYear='';pastMonth='';budgetYear='';trendIdx=5;
   compareA=mShift(mo,-1);compareB=mo;explore={mode:'month',month:mo,year:yr,from:yr+'-01-01',to:today};
-  report={...explore};if(yOf(previous)!==yr)range7='YTD'
+  report={...explore};if(yOf(previous)!==yr){range7=preferredRange();compareYear=''}
  }else{if(report.to===previous)report.to=today;if(explore.to===previous)explore.to=today}
 }
 function monthData(m,source=p,numDays=31){
@@ -881,28 +1077,56 @@ function monthData(m,source=p,numDays=31){
  }
  return {m,days,end,a,total,purchases,series,weekend,weekends,weekday:total-weekend,workdays:days-weekends,free:days-byDay.size,qty,tn,al:total-tn,unit:qty?tn/qty:null}
 }
-function monthlyAnalysis(){
- let pm=mShift(mo,-1),same=Math.min(+today.slice(-2),+lastDay(pm).slice(-2)),a=monthData(pm,p,same),b=monthData(mo,p,same);
- let plan=pace(),spent=sum(during(p,mo)),projection=Math.round(spent*plan.days/plan.elapsed),limit=filter==='all'?plan.limit:data.budgets?.[filter+'-monthly']||0;
- let sentences=[];
- if(a.total>0){
-  let diff=b.total-a.total;sentences.push((!diff?'Spending is unchanged':`Spending is ${pct(Math.abs(diff),a.total)} ${diff<0?'lower':'higher'}`)+' than last month over the first '+count(same,'day')+'.')
- }else if(spent)sentences.push('You logged '+money(spent)+' this month. No spending was logged for the same dates last month.');
- else sentences.push('No spending logged yet this month.');
- if(spent&&limit){let delta=limit-projection;sentences.push(`At this pace you’ll finish ${delta===0?'right on budget':money(Math.abs(delta))+(delta>0?' under':' over')+' budget'}.`)}
- else if(spent)sentences.push(`At this pace, the month would end at ${money(projection)}.`);
- else if(limit)sentences.push(`Your full ${money(limit)} limit is available.`);
- return privateMode?'Show amounts to read your spending comparison.':sentences.join(' ')
+function monthPace(which=filter){
+ const source=which===filter?p:by(all,which);
+ const prev=mShift(mo,-1),pm=monthTitle(prev).split(' ')[0];
+ const q=pace(),last=sum(during(source,prev)),spent=sum(during(source,mo));
+ const limit=which==='all'?q.limit:data.budgets?.[which+'-monthly']||0;
+ const target=limit||last,days=q.days,elapsed=q.elapsed;
+ const n=Math.min(elapsed,+lastDay(prev).slice(-2));
+ const a=sum(within(source,prev+'-01',prev+'-'+pad(n))),b=sum(within(source,mo+'-01',mo+'-'+pad(n)));
+ const projected=Math.round(spent*days/elapsed);
+ return {last,prev,pm,which,limit,target,spent,days,elapsed,projected,a,b,n,expected:Math.round(target*elapsed/days)}
 }
-function intelligence(){return `<div class="insightText"><strong>${filters[filter]} · ${monthTitle(mo)}</strong><p>${monthlyAnalysis()}</p></div>`}
-function shortInsight(){
+function paceMeter(q){
+ if(privateMode)return '';
+ const {limit,spent,target,days,elapsed,pm,expected,projected}=q;
+ const label=limit?'of budget':'of '+pm;
+ const summary=target?Math.round(spent*100/target)+'% '+label:money(spent/elapsed)+'/day';
+ const percent=target?Math.min(100,spent*100/target):0;
+ const note=target?projected===target?'On pace':money(Math.abs(target-projected))+(projected>target?' over ':' under ')+(limit?'budget':pm):'Daily average';
+ return `<div class="pace7" data-pace="${projected}">
+ <div class="spread"><span>Month pace</span><b>${summary}</b></div>
+ ${target?`<div class="paceRail" role="img" aria-label="${summary}, ${Math.round(elapsed*100/days)}% of month elapsed"><i style="width:${percent}%;background:var(--${projected>target?'bad':'accent'})"></i><em style="left:${Math.min(99.7,elapsed*100/days)}%"></em></div>
+ <div class="spread"><small>Day ${elapsed} of ${days}</small><small class="${projected>target?'bad':'good'}">Est. ${note}</small></div>`:''}</div>`
+}
+function intelligence(q){
+ if(privateMode)return small('Amounts hidden');
+ let diff=q.b-q.a;
+ let note=!q.a&&!q.b?'No purchases in either period.':!diff?'Spending is unchanged.':money(Math.abs(diff))+(diff<0?' less':' more')+' than '+q.pm+' over the first '+count(q.n,'day')+'.';
+ return `<div class="insightText"><p>${note}</p>${small('Projection uses your daily average. The marker shows how much of the month has passed.')}</div>`
+}
+function shortInsight(q=monthPace()){
  if(privateMode)return small('Amounts hidden');
  if(!p.length)return small('No purchases yet.');
- let prev=mShift(mo,-1),k=Math.min(+today.slice(-2),+lastDay(prev).slice(-2)),a=monthData(prev,p,k),b=monthData(mo,p,k);
- let q=pace(),v=Math.round(sum(during(p,mo))*q.days/q.elapsed),limit=filter==='all'?q.limit:data.budgets?.[filter+'-monthly']||0;
- let comparison=a.total?change(b.total,a.total):b.total?money(b.total)+' more':'No change';
- return `<div class="insightPair"><div>${small('vs '+months[+prev.slice(5)-1].slice(0,3)+(k===1?' 1':' 1–'+k))}<strong>${comparison}</strong></div><div>${small('Month-end est.')}<strong>${money(v)}</strong></div></div>`+(limit?`<div class="estimate ${v>limit?'bad':'good'}">${v===limit?'On budget':money(Math.abs(limit-v))+(v>limit?' over budget':' under budget')}</div>`:'')
+ let delta=q.a?change(q.b,q.a):q.b?money(q.b)+' more':'No change';
+ return `<div class="insightPair"><div>${small('vs '+q.pm.slice(0,3)+(q.n===1?' 1':' 1–'+q.n))}<strong>${delta}</strong></div><div>${small('Month-end est.')}<strong>${money(q.projected)}</strong></div></div>${paceMeter(q)}`
 }
+function purchaseCadence(entries){
+ const purchases=groups61(entries);
+ if(purchases.length<2)return null;
+ let lo=purchases[0][0].date,hi=lo;
+ for(const [x] of purchases){if(x.date<lo)lo=x.date;if(x.date>hi)hi=x.date}
+ return gap(lo,hi)/(purchases.length-1)
+}
+function durationText(v){
+ if(v==null)return '—';
+ if(v===0)return 'Same day';
+ if(v<.1)return '<0.1 days';
+ return count(Number(v.toFixed(1)),'day')
+}
+
+
 function miniInsight(){return card('This month','spark',shortInsight(),btn('openCompare','Compare','','link'))}
 function personalRecords(arr){
  if(!arr.length)return '';
@@ -967,6 +1191,7 @@ function comparisonView(){
  statFold('dayTypes','Weekdays vs weekends','calendar',rows([['Mon–Fri',d=>money(d.weekday)],['Sat–Sun',d=>money(d.weekend)],['Avg. weekday',d=>d.workdays?money(d.weekday/d.workdays):'—'],['Avg. weekend day',d=>d.weekends?money(d.weekend/d.weekends):'—']])+small('Includes days without purchases.'))+
  '</div><div class="column">'+(filter==='alcohol'?'':tinChart())+consistencyCard()+records()+'</div></div>'
 }
+
 
 
 // log
@@ -1034,35 +1259,49 @@ function duplicateKey(g){return JSON.stringify([g[0].date,category(g[0]),g.map(x
 function duplicateCount(){let groups=groups61(data.p);return groups.length-uniq(groups.map(duplicateKey)).length}
 
 
+
 // scanner
 // The scanner uses only local application assets. OCR text and photos never enter the ledger.
 let previewUrl='',scanWorker=null,scanEpoch=0,scanSource='',scanParsed=null,scanBusy=false,scanRetry=null;
 const norm=s=>s.toUpperCase().replace(/[^A-Z0-9]+/g,' ').trim();
 function printedItem(name){
- const normalized=' '+norm(name.replace(/\bVEL[0O]\s*\+/gi,'VELO PLUS ').replace(/\bZYNULTRA\b/gi,'ZYN ULTRA').replace(/\bVEL[O0]PLUS\b/gi,'VELO PLUS').replace(/\bCOOLMINT\b/gi,'COOL MINT').replace(/\bWILDBERRY\b/gi,'WILD BERRY'))+' ',has=s=>normalized.includes(' '+norm(s)+' ');
+ // Constrain OCR substitutions to product names. Leave amounts and dates alone.
+ name=name.replace(/\b(?:[Z2]\s*[YV]\s*N)(?=\b|ULTRA)/ig,'ZYN ')
+  .replace(/\bV\s*[E3]\s*L\s*[0O]\s*(?:\+|PLU[S5])/gi,'VELO PLUS ')
+  .replace(/\bVEL0\b/ig,'VELO').replace(/\bC[O0]{2}L/ig,'COOL')
+  .replace(/M[1I]NT\b/ig,'MINT').replace(/\bW[1I]LD/ig,'WILD');
+ const normalized=' '+norm(name)+' ',has=s=>normalized.includes(' '+norm(s)+' ');
  let brand=Object.keys(catalog53).sort((a,b)=>b.length-a.length).find(b=>b==='on!'?/\bon!/i.test(name):has(b))||'',flavor='';
- if(brand)flavor=[...catalog53[brand]].sort((a,b)=>b.length-a.length).find(has)||'';
+ if(brand){
+  const parts=normalized.trim().split(' '),keys=new Set(parts);
+  for(let i=1;i<parts.length;i++)keys.add(parts[i-1]+parts[i]);
+  flavor=[...catalog53[brand]].sort((a,b)=>b.length-a.length).find(f=>keys.has(norm(f).replaceAll(' ','')))||''
+ }
  let category=brand||/\b(ZYN|VELO|NICOTINE|POUCH(?:ES)?)\b/i.test(name)?'zyn':/\b(BEER|WINE|ALCOHOL|LIQUOR|VODKA|WHISK[E]?Y|GIN|RUM|TEQUILA|IPA|LAGER|HARD SELTZER|CHAMPAGNE|BOURBON|STOUT|HARD CIDER|CHARDONNAY|MERLOT|CABERNET|PROSECCO|PINOT NOIR|PILSNER)\b/i.test(name)?'alcohol':'';
- if(/\b(?:NON[- ]?ALCOHOLIC|ALCOHOL[- ]?FREE|ROOT BEER|GINGER BEER|WINE VINEGAR|WINE GLASS|IPA FREE)\b/i.test(name))category='';
+ if(/\b(?:NON[- ]?ALCOHOL(?:IC)?|N[./]A\s+(?:BEER|WINE|IPA)|ALCOHOL[- ]?FREE|ROOT\s*BEER|GINGER\s*BEER|WINE (?:VINEGAR|GLASS|OPENER)|IPA FREE|COOKING WINE|BEER BATTER(?:ED)?|BEER NUTS)\b/i.test(name))category='';
  let qty=+(name.match(/(?:^|\s)(\d{1,3})\s*(?:[xX@×]|\bTINS?\b)/i)?.[1]||name.match(/(?:^|\s)(?:[xX×]|QTY\s*[:=]?)\s*(\d{1,3})\b/i)?.[1]||name.match(/^(\d{1,2})\s+(?=[A-Za-z])/i)?.[1]||1);
  return {brand,flavor,category,qty}
 }
 function printedDate(text){
- text=text.replace(/(\d)\s*([-\/])\s*(?=\d)/g,'$1$2').replace(/\b(\d\d?)[- ]([a-z]{3,9})[- ](\d{4})\b/ig,'$2 $1 $3');
+ text=text.replace(/(\d)[ \t]*([.\/-])[ \t]*(?=\d)/g,'$1$2').replace(/\b(\d\d?)[- ]([a-z]{3,9})[- ](\d{4})\b/ig,'$2 $1 $3');
  for(let d of text.matchAll(/\b(?:(\d{4})[.\/-](\d{1,2})[.\/-](\d{1,2})|(\d{1,2})[.\/-](\d{1,2})[.\/-](\d{4}|\d\d))\b/g)){
  let y=+(d[1]||d[6]),k=(y<100?y+2000:y)+'-'+pad(d[2]||d[4])+'-'+pad(d[3]||d[5]);if(validDay(k))return k}
  let m=text.match(/\b([A-Za-z]{3,9})\s+(\d{1,2})[,\s]+(20\d\d)\b/);if(m){let k=m[3]+'-'+pad(1+months.findIndex(s=>s.toLowerCase().startsWith(m[1].toLowerCase())))+'-'+pad(m[2]);if(validDay(k))return k}
  return ''
 }
 function parseReceipt(text){
- text=text.normalize('NFKC').replace(/[‐‑‒–—]/g,'-').replace(/(?<![A-Za-z])[\dOIl]{1,5}\s*[.,]\s*[\dOIl]{2}(?![a-z\d])/gi,s=>s.replace(/O/gi,'0').replace(/[Il]/g,'1').replace(/\s/g,'')).replace(/\bT[O0]TA[LI1]\b/gi,'TOTAL');
+ text=text.normalize('NFKC').replace(/[‐‑‒–—]/g,'-').replace(/(?<![A-Za-z])[\dOIl]{1,5}[ \t]*[.,][ \t]*[\dOIl]{2}(?![a-z\d])/gi,s=>s.replace(/O/gi,'0').replace(/[Il]/g,'1').replace(/\s/g,'')).replace(/\bT[O0]TA[LI1]\b/gi,'TOTAL').replace(/\bSUB[\t -]*T[O0]TA[LI1]\b/gi,'SUBTOTAL');
  let date=printedDate(text),subtotal=null,tax=null,total=null,items=[],rank=0,pending='',hasSummary=false;
  for(let rawLine of text.split(/\r?\n/)){
   let l=rawLine.replace(/\s+/g,' ').trim().replace(/([0-9])\s*([.,])\s*(?=[0-9O]{2}\b)/g,'$1$2').replace(/([.,][0-9O])O\b/g,'$10');
   if(!l)continue;
+  if(/^\d{1,4}[.\/-]\d{1,2}[.\/-]\d{2,4}(?:\s|$)/.test(l)){pending='';continue}
   let matches=[...l.matchAll(/(?:\$\s*)?(\d{1,3}(?:,\d{3})+|\d+)[.,](\d{2})(?!\d)/g)],m=matches.at(-1);
-  if(!m){pending=printedItem(l).category||/^(?:sub\s*total|(?:grand )?total|sales tax|tax|amount due)\s*[:=]?$/i.test(l)?l:'';continue}
-  let amount=cents(m[1].replaceAll(',','')+'.'+m[2]),name=l.slice(0,m.index).trim()||pending;
+  if(!m){
+   if(pending&&printedItem(pending).brand&&!printedItem(l).category&&printedItem(pending+' '+l).flavor&&!printedItem(pending).flavor){pending+=' '+l;continue}
+   pending=printedItem(l).category||/^(?:sub\s*total|(?:grand )?total(?: due)?|sales tax|tax|amount due|balance due|s[b]tl|ttl)\s*[:=]?$/i.test(l)?l:'';continue}
+  let amount=cents(m[1].replaceAll(',','')+'.'+m[2]),name=l.slice(0,matches[0].index).trim()||pending;
+  if(pending&&name!==pending&&printedItem(pending).brand&&!printedItem(name).category&&printedItem(pending+' '+name).flavor&&!printedItem(pending).flavor)name=pending+' '+name;
   if(pending&&name!==pending&&/^(?:\d{1,2}\s*[@x×]|(?:QTY\s*)?\d{1,2}$|@\s*)/i.test(name))name=pending+' '+name;
   pending='';
   if(!Number.isSafeInteger(amount)||!name)continue;
@@ -1073,9 +1312,9 @@ function parseReceipt(text){
   if(/\b(?:SAVINGS?|DISCOUNT|COUPON|PAYMENT|PAID|CASH|VISA|MASTERCARD|DEBIT|CREDIT|TENDER(?:ED)?|CHANGE|REFUND|AMEX|CARD|REWARDS?|TIP|TAXABLE)\b/i.test(name))continue;
   let r=/\b(?:GRAND T[O0]TAL|AMOUNT DUE|BALANCE DUE|TOTAL DUE|FINAL TOTAL|AMOUNT PAYABLE)\b/i.test(name)?3:/\b(?:T[O0]TAL|TTL)\b/i.test(name)?2:/\bBALANCE\b/i.test(name)?1:0;
   if(r){if(r>=rank){rank=r;total=amount}hasSummary=true;continue}
-  if(!amount||/^[-(]|-\s*$/.test(name)||/-\s*$/.test(l)||!/[A-Za-z]/.test(name)||hasSummary)continue;
+  if(!amount||/^[-(]|[-(]\s*\$?\s*$/.test(name)||/[-)]\s*$/.test(l)||!/[A-Za-z]/.test(name)||hasSummary)continue;
   if(matches.length===1&&/(?:\d+\s*[@x×]|@)\s*$/i.test(name)){let q=printedItem(name).qty;amount*=q}
-  if(matches.length>1)name=l.slice(0,matches[0].index).trim()||name;
+
   items.push({name:name.slice(0,150),...printedItem(name),cents:amount})
  }
  if(tax==null&&subtotal!=null&&total!=null&&total>=subtotal)tax=total-subtotal;
@@ -1095,6 +1334,38 @@ function loadOCR(){
  if(window.Tesseract)return Promise.resolve();
  return new Promise((resolve,reject)=>{let s=document.createElement('script');s.src='./tesseract.min.js';s.onload=resolve;s.onerror=reject;document.head.append(s)})
 }
+function scanQuality(a){
+ const selected=a.items.filter(x=>x.category);
+ const itemTotal=sum(a.items),balanced=a.subtotal>0&&itemTotal===a.subtotal;
+ return (a.date?3:0)+(a.total?4:0)+(a.subtotal?1:0)+(a.tax!=null?1:0)+(balanced?5:0)
+  +(a.total&&a.subtotal&&a.tax!=null&&a.total===a.tax+a.subtotal?2:0)
+  +Math.min(14,selected.reduce((n,x)=>n+3+(x.brand?1:0)+(x.flavor?1:0),0))
+  -(a.total&&itemTotal>a.total?3:0)
+}
+// Estimate paper brightness in small tiles, then interpolate to lift uneven shadows.
+function evenPaper(ctx,w,h){
+ const image=ctx.getImageData(0,0,w,h),px=image.data,tile=64,cols=Math.ceil(w/tile),rows=Math.ceil(h/tile);
+ const paper=new Uint8Array(rows*cols),hist=new Uint16Array(256);
+ for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
+  hist.fill(0);
+  let n=0;
+  for(let y=j*tile;y<Math.min(h,(j+1)*tile);y+=2)for(let x=i*tile;x<Math.min(w,(i+1)*tile);x+=2){
+   const z=(y*w+x)*4;hist[(px[z]+2*px[z+1]+px[z+2])>>2]++;n++
+  }
+  let v=255,target=.13*n;while(v>0&&(target-=hist[v])>0)v--;
+  paper[j*cols+i]=Math.max(60,v)
+ }
+ for(let y=0;y<h;y++){
+  const fy=Math.max(0,y/tile-.5),a=Math.floor(fy)*cols,b=Math.min(a+cols,(rows-1)*cols),ty=fy%1;
+  for(let x=0;x<w;x++){
+   const fx=Math.max(0,x/tile-.5),i=Math.floor(fx),j=Math.min(i+1,cols-1),tx=fx%1;
+   const bg=(paper[a+i]*(1-tx)+paper[a+j]*tx)*(1-ty)+(paper[b+i]*(1-tx)+paper[b+j]*tx)*ty;
+   const z=(y*w+x)*4,lum=(px[z]+2*px[z+1]+px[z+2])/4;
+   px[z]=px[z+1]=px[z+2]=272-2.9*(bg-lum)
+  }
+ }
+ ctx.putImageData(image,0,0)
+}
 async function readPhoto(f){
  if(!f)return;cleanScan();let token=scanEpoch,active=()=>dialogType==='scanner'&&token===scanEpoch,worker=null;scanBusy=true;dirty=true;
  $('review').replaceChildren();$('receiptText').value='';$('textEntry').open=false;$('errorBox').hidden=true;
@@ -1110,12 +1381,17 @@ async function readPhoto(f){
   if(!active())return;scanWorker=worker;
   await worker.setParameters({tessedit_pageseg_mode:'6',preserve_interword_spaces:'1'});
   let result=await worker.recognize(canvas);if(!active())return;
-  // Retry a weak first pass with sparse layout recognition; retain only the stronger result.
-  let score=s=>{let a=parseReceipt(s);return (a.date?2:0)+(a.total?3:0)+(a.subtotal?1:0)+(a.tax?1:0)+Math.min(8,a.items.filter(i=>i.category).length*2)+Math.min(2,a.items.length)};
   let parsed=parseReceipt(result.data.text);
-  if(!parsed.total||!parsed.items.length||result.data.confidence<58){
-   $('scanStatus').textContent='Trying a second layout…';
-   try{await worker.setParameters({tessedit_pageseg_mode:'11'});let alt=await worker.recognize(canvas);if(score(alt.data.text)>score(result.data.text))result=alt}catch{}
+  if(!parsed.date||!parsed.total||!parsed.items.some(i=>i.category)||result.data.confidence<65||parsed.subtotal>0&&sum(parsed.items)!==parsed.subtotal){
+   $('scanStatus').textContent='Checking contrast and totals…';
+   try{
+    ctx.filter='none';ctx.drawImage(preview,0,0,canvas.width,canvas.height);
+    evenPaper(ctx,canvas.width,canvas.height);
+    await worker.setParameters({tessedit_pageseg_mode:parsed.items.length?'6':'11'});
+    if(!active())return;
+    const alt=await worker.recognize(canvas),a=scanQuality(parseReceipt(alt.data.text)),b=scanQuality(parsed);
+    if(a>b||a===b&&alt.data.confidence>result.data.confidence)result=alt
+   }catch{}
    if(!active())return
   }
   canvas.width=1;canvas.height=1;
@@ -1170,37 +1446,144 @@ function saveReceipt(){
  commit({...data,p:data.p.concat(rows)},'Receipt saved')
 }
 
+
 // wrapped
-let b2slides=[],b2index=0,edition='',storyFrameId=0;
-function waveArt(k=0){
- return `<svg aria-hidden="true" class="wave" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 430" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke-width="1.35">${range(38).map(i=>`<ellipse cx="${265+Math.sin(k)*48+i*1.4}" cy="${334-i*1.4}" rx="${211-i*2.8}" ry="${112-i*1.4}" transform="rotate(${-33+i*1.9+k*36},280,305)" stroke="${i%3===1?'#dcc9ff':'#9e6aff'}" opacity="${.78-i*.012}"/>`).join('')}</g></svg>`
+let b2slides=[],b2index=0,edition='',storyFrameId=0,recapData=null;
+const palettes=[
+ ['#ccadff','#9353ff','#5bece1'],['#8ef2df','#0aa8b7','#a6abff'],['#ffbc94','#f05a88','#c5a7ff'],
+ ['#95d4ff','#6970ff','#6bffca'],['#ffcbec','#d943a4','#fca566'],['#a7edcc','#129d85','#c9ff69'],
+ ['#ffda90','#e87d4e','#f09aff'],['#a1dbff','#6078ff','#e492ff'],['#d9bcff','#864fff','#5ef5d2']
+];
+function art7(c,k=0){
+ if(!c)return;
+ const ctx=c.getContext('2d');ctx.clearRect(0,0,c.width,c.height);
+ ctx.save();ctx.scale(c.width/900,c.height/580);drawRibbon(ctx,k);ctx.restore()
+}
+function drawRibbon(ctx,k){
+ const [light,main,tip]=palettes[k%palettes.length];
+ ctx.save();ctx.translate(450,290);ctx.scale(1.54,1);
+ const haze=ctx.createRadialGradient(0,0,10,0,0,286);
+ haze.addColorStop(0,main+'8d');haze.addColorStop(.58,main+'44');haze.addColorStop(1,main+'00');
+ ctx.fillStyle=haze;ctx.fillRect(-290,-290,580,580);ctx.restore();
+ const grad=ctx.createLinearGradient(90,485,780,90);
+ grad.addColorStop(0,tip);grad.addColorStop(.25,main);grad.addColorStop(.56,light);grad.addColorStop(.8,main);grad.addColorStop(1,tip);
+ ctx.save();ctx.translate(450-[38,-40,-51,-48,-20,24,88,100,65][k%9],290-[37,50,49,8,10,-2,-14,18,12][k%9]);ctx.rotate(-.28+Math.sin(k*1.7)*.1);
+ ctx.globalCompositeOperation='screen';
+ for(let i=0;i<62;i++){
+  const a=i/61,b=k*.71+2.1*a,scale=.75+.29*Math.sin(Math.PI*a);
+  ctx.beginPath();
+  for(let j=0;j<=184;j++){
+   const t=Math.PI*2*j/184,r=1+.18*Math.sin(3*t+b)+.08*Math.sin(2*t-b);
+   const x=(305*Math.cos(t)*r+68*Math.sin(2*t-b))*scale+30*Math.cos(b);
+   const y=(115*Math.sin(t)*r+96*Math.cos(2*t+b)+26*Math.sin(3*t+b))*scale;
+   j?ctx.lineTo(x,y):ctx.moveTo(x,y)
+  }
+  ctx.closePath();ctx.strokeStyle=i%12===0?'#fff':grad;ctx.lineWidth=i%12===0?1.55:2.15;
+  ctx.globalAlpha=.3+.49*Math.pow(Math.cos(3*a),2);ctx.stroke()
+ }
+ ctx.restore()
 }
 function wrapped(){
- let dec=mo.slice(5)==='12',unlock=(+yr+Number(dec))+'-12-01',next=mShift(mo,1)+'-01';
- let calendar=list([['Monthly',next],['Next annual',unlock],['Days to annual',count(gap(today,unlock),'day')],['Full '+yr,(+yr+1)+'-01-01']])+small('Annual Wrapped covers January through November. The full year includes December.');
- return `<div class="columns"><div class="poster">${waveArt(0)}<div class="posterText"><div class="eyebrow" id="editionNote"></div><h2 id="editionName"></h2></div>${btn('story','Play','play41','wide primary')}</div>
- <div class="column"><div class="menuGroup">${fold('archive','Archive','<label class="editionPicker"><span class="sr">Edition</span><select id="b2edition"></select></label><div id="editionGrid"></div>','history')}${fold('releases','Release dates',calendar,'calendar',fmt(next))}</div></div></div>`
+ const dec=mo.slice(5)==='12',unlock=(+yr+Number(dec))+'-12-01',next=mShift(mo,1)+'-01';
+ let calendar=list([['Monthly',next],['Annual',unlock],['Days to annual',count(gap(today,unlock),'day')],['Full '+yr,(+yr+1)+'-01-01']])+small('Annual covers January through November. The full year includes December.');
+ return `<div class="columns"><div class="poster cover7">
+  <canvas class="ribbon" id="coverArt" width="900" height="580" aria-hidden="true"></canvas>
+  <div class="posterText"><div class="eyebrow" id="editionNote"></div><h2 id="editionName"></h2></div>
+  <div class="coverBar">${btn('story','Play','play41','primary')}<span>Wrapped <b>2.2</b></span></div></div>
+  <div class="column"><div class="menuGroup">${fold('archive','Archive','<label class="editionPicker"><span class="sr">Edition</span><select id="b2edition"></select></label><div id="editionGrid"></div>','history')}${fold('releases','Release dates',calendar,'calendar',fmt(next))}</div></div></div>`
 }
-function wireWrapped(){b2editions();let sel=$('b2edition');if([...sel.options].some(o=>o.value===edition))sel.value=edition;
- if(!edition&&mo.slice(5)==='12')sel.value='a'+yr;
- if(!edition&&mo.slice(5)!=='12'&&mo.slice(5)!=='01')sel.value='m'+mShift(mo,-1);
- if(!edition&&mo.slice(5)==='01'&&[...sel.options].some(o=>o.value==='f'+(yr-1)))sel.value='f'+(yr-1);
- chooseEdition();archiveGrid()}
+function wireWrapped(){
+ b2editions();const sel=$('b2edition'),choices=[...sel.options].map(o=>o.value);
+ if(!choices.includes(edition))edition=mo.endsWith('-12')?'a'+yr:mo.endsWith('-01')?'f'+(yr-1):'m'+mShift(mo,-1);
+ if(choices.includes(edition))sel.value=edition;
+ chooseEdition();archiveGrid()
+}
+function editionBounds(key){
+ const kind=key[0],period=key.slice(1);
+ if(key==='all')return {from:'1900-01-01',to:today,title:'All time',note:'Lifetime',label:'Lifetime'};
+ if(kind==='m'){
+  const title=monthTitle(period);
+  return {from:period+'-01',to:lastDay(period),title,note:'Monthly recap',label:title}
+ }
+ const annual=kind==='a',note=annual?'Annual · Jan–Nov':'Full year · Jan–Dec';
+ return {from:period+'-01-01',to:period+(annual?'-11-30':'-12-31'),title:period,note,label:period+(annual?' · Jan–Nov':' · Full year')}
+}
+function editionData(k){
+ const bounds=editionBounds(k),entries=within(all,bounds.from,bounds.to),groups=groups61(entries);
+ const z=by(entries,'zyn'),a=by(entries,'alcohol'),total=sum(entries),dates=[...totals(entries).keys()].sort();
+ const peak=highest(totals(entries,x=>mOf(x.date))),daily=highest(totals(entries));
+ const brand=highest(totals(z.filter(x=>x.brand),x=>x.brand)),flavor=highest(totals(z.filter(x=>x.flavor),x=>x.flavor));
+ let longest=0;
+ for(let i=1;i<dates.length;i++)longest=Math.max(longest,gap(dates[i-1],dates[i])-1);
+ let prior=null;
+ if(k!=='all'){
+  const start=day(v7months(dateOf(bounds.from),-12));
+  // Compare complete months, including February 29 when present.
+  const end=lastDay(mShift(mOf(bounds.to),-12));
+  const old=within(all,start,end);
+  prior={label:k[0]==='m'?monthTitle(mOf(start)):yOf(start)+(k[0]==='a'?' · Jan–Nov':''),total:sum(old),present:old.length>0};
+ }
+ return {bounds,entries,groups,z,a,total,dates,peak,daily,brand,flavor,longest,prior}
+}
+function recapSlides(r){
+ const {entries,groups,z,a,total,dates,peak,daily,brand,flavor,longest,prior}=r;
+ const slides=[
+  ['Your spending',money(total),entries.length?count(groups.length,'purchase')+' · '+count(dates.length,'spending day'):'No purchases logged.'],
+  ['Purchases',String(groups.length),groups.length?money(total/groups.length)+' per purchase':'No purchases logged.'],
+  ['Pouches',privateMode?'••••':total?pct(sum(z),total):'—',money(sum(z))+' pouches · '+money(sum(a))+' alcohol',privateMode||!total?null:[['Pouches',sum(z)],['Alcohol',sum(a)]]]
+ ];
+ if(prior){
+  const d=total-prior.total,ready=prior.present&&!!entries.length;
+  const val=privateMode?'••••':ready?d===0?'No change':pct(Math.abs(d),prior.total)+(d>0?' higher':' lower'):'—';
+  const desc=ready?money(Math.abs(d))+(d===0?' difference':d>0?' more':' less'):prior.present?'No purchases this period.':'No purchases logged in '+prior.label+'.';
+  slides.push(['vs '+prior.label,val,desc,privateMode||!ready?null:[['This period',total],['Prior year',prior.total]]])
+ }
+ if(z.length){
+  slides.push(['Top brand by spending',brand?.[0]||'—',brand?money(brand[1]):'No brand recorded.']);
+  slides.push(['Top flavor by spending',flavor?.[0]||'—',flavor?money(flavor[1]):'No flavor recorded.'])
+ }
+ if(edition[0]==='m')slides.push(['Highest spending day',daily?fmt(daily[0]):'—',daily?money(daily[1]):'No purchases logged.']);
+ else slides.push(['Highest spending month',peak?monthTitle(peak[0]):'—',peak?money(peak[1]):'No purchases logged.']);
+ slides.push(['Longest gap',dates.length>1?count(longest,'day'):'—',dates.length>1?'Without a purchase between spending days.':'Needs two spending days.']);
+ slides.push(['Your recap',money(total),count(tins(z),'tin')+' · '+count(dates.length,'spending day')]);
+ return slides
+}
 function chooseEdition(){
- let sel=$('b2edition');edition=sel.value;b2index=0;b2recap();enhanceRecap();
- let period=edition.slice(1),monthly=edition.startsWith('m'),annual=edition[0]==='a'&&edition!=='all';
- $('editionName').textContent=edition==='all'?'All time':monthly?monthTitle(period):period;
- $('editionNote').textContent=edition==='all'?'Lifetime':monthly?'Monthly recap':annual?'Annual · Jan–Nov':'Full year · Jan–Dec'
+ const sel=$('b2edition');if(!sel.selectedOptions.length)return;
+ edition=sel.value;b2index=0;recapData=editionData(edition);b2slides=recapSlides(recapData);
+ $('editionName').textContent=recapData.bounds.title;
+ $('editionNote').textContent=recapData.bounds.note;
+ art7($('coverArt'),edition.startsWith('m')?+edition.slice(-2)%palettes.length:0);
 }
 function showStory(i=0){
- if(i>=b2slides.length)return closeSheet(true);b2index=Math.max(0,i);
+ if(i>=b2slides.length)return closeSheet(true);
+ const backward=i<b2index;b2index=Math.max(0,i);
  if(!$('sheet').open)sheet('wrapped','Wrapped','<div id="storyFrame"></div>');
- cancelAnimationFrame(storyFrameId);let [title,value,desc]=b2slides[b2index],label=$('b2edition').selectedOptions[0].textContent;
- $('storyFrame').innerHTML=`<div class="storySteps">${b2slides.map((_,j)=>`<i style="opacity:${j<=b2index?1:.25}"></i>`).join('')}</div>
- <div class="storyVisual enter" style="--storyHue:${[0,40,288,336,80,250,318,0][b2index]}deg">${waveArt(b2index)}<div class="storyCopy"><div class="eyebrow">${E(label)}</div><h3>${E(title)}</h3><strong id="storyNumber">${E(value)}</strong><p>${E(desc)}</p></div></div>
- <div class="spread">${circle('prevStory','prev','Previous slide','',b2index===0?'disabled':'')}${btn('shareStory','Share','share','plain')}${circle('saveCard','backup','Download card')}${btn('nextStory',b2index+1===b2slides.length?'Done':'Next','next','primary')}</div>`
- animateStoryNumber(value)
+ cancelAnimationFrame(storyFrameId);
+ const [title,value,desc,chart]=b2slides[b2index],colors=palettes[b2index%palettes.length];
+ const meter=chart?`<div class="wrapBars">${chart.map(([s,val],j)=>`<div><div class="spread"><span>${s}</span><b>${money(val)}</b></div><div><i style="background:${j?colors[2]:colors[0]};width:${100*val/Math.max(1,chart[0][1],chart[1][1])}%"></i></div></div>`).join('')}</div>`:'';
+ $('storyFrame').innerHTML=`<div class="storySteps" aria-label="Card ${b2index+1} of ${b2slides.length}">${b2slides.map((_,j)=>`<i style="background:${j<=b2index?colors[0]:'#ffffff32'}"></i>`).join('')}</div>
+ <div class="storyVisual v7story" style="--storyColor:${colors[0]};--storyBase:${colors[1]};--slideFrom:${backward?'-16px':'16px'}">
+ <div class="storyLabel"><span>${E(recapData.bounds.label)}</span><span>${pad(b2index+1)} / ${pad(b2slides.length)}</span></div>
+ <div class="storyCopy"><h3>${E(title)}</h3><strong id="storyNumber" class="${String(value).length>12?'longValue':''}">${E(value)}</strong><p>${E(desc)}</p></div>
+ ${meter||'<canvas class="ribbon" id="storyArt" width="900" height="580" aria-hidden="true"></canvas>'}
+ <div class="storyFooter">ViceTrack <span>WRAPPED 2.2</span></div></div>
+ <div class="spread">${circle('prevStory','prev','Previous slide','',b2index===0?'disabled':'')}${btn('shareStory','Share','share','plain')}${circle('saveCard','backup','Download card')}${btn('nextStory',b2index+1===b2slides.length?'Done':'Next','next','primary')}</div>`;
+ art7($('storyArt'),b2index);animateStoryNumber(value)
 }
+function animateStoryNumber(v){
+ const e=$('storyNumber'),m=String(v).match(/^(\$?)([\d,]+(?:\.\d+)?)((?: days?|%(?: lower| higher)?)?)$/);
+ if(!m||privateMode||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const n=Number(m[2].replaceAll(',','')),start=performance.now();
+ function step(t){
+  if(!e.isConnected)return;
+  let f=Math.min(1,Math.max(0,(t-start)/490)),x=n*(1-(1-f)**3);
+  e.textContent=f>=1?v:(m[1]?money(x*100):m[3].startsWith('%')?x.toFixed(1):Math.round(x))+m[3];
+  if(f<1)storyFrameId=requestAnimationFrame(step)
+ }
+ storyFrameId=requestAnimationFrame(step)
+}
+
 function archiveGrid(){
  let options=[...$('b2edition').options],available=new Set(options.map(o=>o.value)),years=uniq(options.filter(x=>x.value!=='all').map(o=>o.value.slice(1,5)));
  $('editionGrid').innerHTML=years.map(y=>{
@@ -1209,45 +1592,74 @@ function archiveGrid(){
  return details(y+' editions',(yearButtons?'<div class="actions">'+yearButtons+'</div>':'')+'<div class="archiveMonths">'+monthButtons+'</div>',y===yr&&mo.slice(5)!=='01'||mo.slice(5)==='01'&&+y===yr-1)
  }).join('')
 }
-function enhanceRecap(){
- const k=edition,entries=all.filter(x=>k==='all'||x.date.startsWith(k.slice(1))&&(k[0]!=='a'||x.date.slice(5,7)<='11')),z=by(entries,'zyn'),a=by(entries,'alcohol');
- let top=highest(totals(entries,x=>mOf(x.date)));
- if(top)b2slides[4][1]=monthTitle(top[0]);
- b2slides[0][2]=entries.length?count(groups61(entries).length,'purchase')+' · '+count(totals(entries).size,'spending day'):'No purchases.';
- b2slides[1][2]=entries.length?money(sum(entries)/groups61(entries).length)+' per purchase':'No purchases.';
- b2slides[6][2]=count(tins(z),'tin')+' · '+count(totals(entries).size,'spending day');
- b2slides.splice(2,0,['Category split',entries.length?pct(sum(z),sum(entries))+' pouches':'No activity',money(sum(z))+' in pouches · '+money(sum(a))+' in alcohol']);
- if(privateMode)b2slides[2][1]='••••'
-}
-function animateStoryNumber(value){
- let e=$('storyNumber'),start=performance.now(),v=String(value),m=v.match(/^(\$?)([\d,]+(?:\.\d+)?)((?: days|% pouches)?)$/);
- if(!m||privateMode||matchMedia('(prefers-reduced-motion: reduce)').matches||![0,1,2,6,7].includes(b2index))return;
- let n=Number(m[2].replaceAll(',',''));
- function step(t){if(!e.isConnected)return;let done=Math.min(1,Math.max(0,(t-start)/590)),x=n*(1-(1-done)**3);e.textContent=done>=1?v:(m[1]?money(x*100):m[3].startsWith('%')?x.toFixed(1):Math.round(x))+m[3];if(done<1)storyFrameId=requestAnimationFrame(step)}
- storyFrameId=requestAnimationFrame(step)
+
+// Cards are drawn at a fixed export resolution, independent of the phone viewport.
+function wrappedCard(index){
+ const c=document.createElement('canvas');c.width=1080;c.height=1350;
+ const g=c.getContext('2d'),[accent,main,tip]=palettes[index%palettes.length];
+ const [title,value,caption,bars]=b2slides[index];
+ const bg=g.createLinearGradient(0,0,900,1350);bg.addColorStop(0,'#20182e');bg.addColorStop(.7,'#0e0d19');bg.addColorStop(1,'#110b1c');
+ g.fillStyle=bg;g.fillRect(0,0,1080,1350);
+ const glow=g.createRadialGradient(900,260,0,900,260,815);
+ glow.addColorStop(0,main+'63');glow.addColorStop(1,main+'00');g.fillStyle=glow;g.fillRect(0,0,1080,1350);
+ function font(weight,size){g.font=weight+' '+size+'px -apple-system,BlinkMacSystemFont,Arial,sans-serif'}
+ function textLine(s,x,y,size,color='#fff',weight=600,width=920,align='left'){
+  g.textAlign=align;g.fillStyle=color;font(weight,size);
+  while(size>23&&g.measureText(String(s)).width>width)font(weight,--size);
+  g.fillText(String(s),x,y,width)
+ }
+ function round(x,y,w,h,r,fill){g.beginPath();g.roundRect(x,y,w,h,r);g.fillStyle=fill;g.fill()}
+ const img=document.querySelector('.brand img'),hasTin=img?.naturalWidth;
+ if(hasTin){g.save();round(78,78,82,82,21,'#120d16');g.clip();g.drawImage(img,78,78,82,82);g.restore()}
+ textLine('ViceTrack',hasTin?181:80,135,47,'#fff',700);
+ textLine('WRAPPED  2.2',1000,131,31,accent,700,420,'right');
+ round(80,204,920,2,1,'#ffffff39');
+ textLine(recapData.bounds.label,80,285,37,accent,600);
+ textLine(title,80,410,48,'#f4efff',500);
+ let size=145,lines,words=String(value).split(' ');
+ do{
+  font(740,size);lines=[''];
+  for(const word of words){
+   const line=(lines.at(-1)+' '+word).trim();
+   if(lines.at(-1)&&g.measureText(line).width>918)lines.push(word);else lines[lines.length-1]=line
+  }
+  if(lines.length<3&&lines.every(l=>g.measureText(l).width<=918)&&size*lines.length<=190)break;
+  size-=2
+ }while(size>40);
+ if(lines.length>2)lines=[lines[0],lines.slice(1).join(' ')];
+ lines.forEach((line,i)=>textLine(line,76,444+(i+1)*size,size,'#fff',740));
+ textLine(caption,80,515+lines.length*size,38,'#ded6ec',400);
+ g.save();g.translate(90,684);g.scale(1,.91);
+ if(!bars)drawRibbon(g,index);
+ g.restore();
+ if(bars){
+  bars.forEach(([name,val],i)=>{
+   const y=852+i*171;
+   textLine(name,80,y,40,'#fff',500,430);textLine(money(val),1000,y,42,'#fff',650,462,'right');
+   round(80,y+33,920,33,17,'#ffffff1c');
+   if(val)round(80,y+33,Math.max(4,920*val/Math.max(...bars.map(b=>b[1]))),33,17,i?tip:accent)
+  })
+ }
+ const step=739/b2slides.length;
+ b2slides.forEach((_,i)=>round(80+step*i,1250,step-9,8,4,i<=index?accent:'#ffffff36'));
+ textLine(pad(index+1)+' / '+pad(b2slides.length),1000,1267,32,accent,700,174,'right');
+ return c
 }
 async function shareStory(share=true){
- if(!canSee())return;
- const c=document.createElement('canvas');c.width=1080;c.height=1350;
- const ctx=c.getContext('2d'),i=b2index,[title,value,desc]=b2slides[i],label=$('b2edition').selectedOptions[0].textContent,stamp=edition;
- let color=['#c1a3ff','#67decb','#ffb198','#c2abff','#9ed6ff','#f8a9ce','#92dfbf','#c1a3ff'][i];
- let bg=ctx.createLinearGradient(0,0,1080,1350);bg.addColorStop(0,'#181326');bg.addColorStop(1,'#0a0712');ctx.fillStyle=bg;ctx.fillRect(0,0,1080,1350);
- let glow=ctx.createRadialGradient(770,990,30,770,990,860);glow.addColorStop(0,color+'73');glow.addColorStop(1,color+'00');ctx.fillStyle=glow;ctx.fillRect(0,0,1080,1350);
- ctx.lineWidth=3;
- for(let j=0;j<44;j++){ctx.strokeStyle=j%6===0?'#ffffffa6':color+'98';ctx.beginPath();ctx.ellipse(737+j*4,1100-j*2,718-j*8,298-j*4,(-28+j*1.1+i*16)*Math.PI/180,0,2*Math.PI);ctx.stroke()}
- const text=(s,x,y,size,col='#fff',w=650,max=920)=>{ctx.font=`${w} ${size}px system-ui, sans-serif`;ctx.fillStyle=col;ctx.fillText(s,x,y,max)};
- text('ViceTrack',74,124,54);text('WRAPPED   2.1',737,119,30,color);
- ctx.fillStyle='#ffffff33';ctx.fillRect(75,180,930,2);
- text(label,75,267,40,color,550);text(title,75,439,52,'#eee8fb',550);text(value,68,607,133);text(desc,75,706,39,'#e6def9',475);
- ctx.fillStyle='#0b0815d9';ctx.fillRect(0,1210,1080,140);
- for(let j=0;j<b2slides.length;j++){ctx.fillStyle=j<=i?color:'#ffffff41';ctx.fillRect(75+j*84,1272,69,8)}
- text(pad(i+1)+'  /  '+pad(b2slides.length),820,1290,36);
- c.toBlob(async blob=>{
-  if(!blob)return fail('Could not prepare image.');
-  let f=new File([blob],'ViceTrack-Wrapped-'+stamp+'-'+(i+1)+'.png',{type:'image/png'});
-  if(share)try{if(navigator.canShare?.({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e.name==='AbortError')return}
-  download(f.name,blob)
- },'image/png')
+ if(!canSee()||dialogType!=='wrapped')return;
+ const index=b2index,stamp=edition,name='ViceTrack-Wrapped-'+stamp+'-'+pad(index+1)+'.png';
+ try{
+  const card=wrappedCard(index),blob=await new Promise(resolve=>card.toBlob(resolve,'image/png'));
+  card.width=card.height=1;
+  if(!blob)throw new Error('Image export failed');
+  if(privateMode||dialogType!=='wrapped'||edition!==stamp||b2index!==index)return;
+  if(share&&navigator.share&&window.File){
+   const files=[new File([blob],name,{type:'image/png'})];
+   try{if(navigator.canShare?.({files})){await navigator.share({files});return}}
+   catch(e){if(e.name==='AbortError')return}
+  }
+  download(name,blob)
+ }catch{fail('Could not save this card. Please try again.')}
 }
 
 // reports
@@ -1329,6 +1741,7 @@ function reportPDF(d){
  return file
 }
 
+
 // settings
 function settings(){
  const look=pair(sel('theme','Theme',{purple:'Violet',green:'Forest',blue:'Midnight',amoled:'AMOLED',light:'Light'},data.theme||'purple'),sel('accent','Accent',accents,data.accent61||''));
@@ -1379,16 +1792,10 @@ async function securityAction(restore,button){
  finally{if(same())button.disabled=false}
 }
 
+
 // updates
 let registration=null,updateStatus='Preparing offline files…',pendingVersion='',applying=false,checking=false,reloadReady=false,lastCheck=0;
-const releases=[
- [build,'Switch between All, Nicotine pouches and Alcohol at the top of Home, Stats and History.'],
- ['7.0 Beta 4.1','A simpler Home, shorter labels and expandable details. Choose your first four cards in Dashboard.'],
- ['7.0 Beta 4','Explore any past year, compare two months, review per-tin prices and track your budget pace. Includes Wrapped 2.1, clearer receipt review and automatic year rollover.'],
- ['7.0 Beta 3','Receipt Scanner 2.0 with item review, optional tax allocation and duplicate checks. New glass styling, full-screen Wrapped, expanded analytics, PDF and CSV reports, backup checks and offline updates.'],
- ['7.0 Beta 2','Wrapped 2.0, monthly and annual release dates, goals and rollover, encrypted backups, and the revised Stats order.'],
- ['7.0 Beta 1','Dashboard date ranges, receipt scanning, ViceTrack Intelligence, yearly comparisons and privacy controls.']
-];
+const releases=[[build,'Tap a chart point for purchases. Your last timeframe stays selected. Stats adds monthly pace, purchase gaps and year comparisons. Wrapped 2.2 has new animated stories and share cards.']];
 function updateBanner(){
  let el=$('notice');el.hidden=!pendingVersion&&!stale;
  el.innerHTML=stale?`<div class="nested">Records changed in another window. Close your draft and reload to use the latest data.${btn('retry','Reload')}</div>`:pendingVersion?`<div class="nested"><div class="spread"><strong>ViceTrack ${E(pendingVersion)} available</strong>${btn('install','Update now','','primary')}</div></div>`:''
@@ -1426,12 +1833,17 @@ async function checkUpdate(force=false){
   if(!registration.installing&&!registration.waiting)await registration.update();
   if(registration.waiting)await waiting(registration.waiting);
   else if(registration.installing)showUpdateStatus('Downloading offline files…');
-  else if(!pendingVersion&&registration.active?.state==='activated'){
+  else if(!pendingVersion&&registration.active){
    let v=await getVersion(registration.active);
    if(v&&v!==build){pendingVersion=v;reloadReady=true;showUpdateStatus('Reload to use the installed version.')}
-   else showUpdateStatus(v?'Up to date · Offline files ready':'Waiting for the new version. Close and reopen if needed.')
+   else if(v)showUpdateStatus('Up to date · Offline files ready');
+   else{watchWorker(registration.active);showUpdateStatus('Waiting for the new version. Close and reopen if needed.')}
   }
- }catch{showUpdateStatus('Could not check for updates. Reconnect and try again.')}finally{checking=false}
+ }catch{
+  const controller=navigator.serviceWorker.controller;
+  const installed=controller&&await getVersion(controller);
+  showUpdateStatus(installed===build?'Offline files ready · Reconnect to check for updates.':'Could not check for updates. Reconnect and try again.')
+ }finally{checking=false}
 }
 function install(){
  if(dirty)return fail('Finish editing before updating.');
@@ -1446,6 +1858,7 @@ navigator.serviceWorker?.addEventListener('controllerchange',async()=>{
  let version=await getVersion(w);if(version&&version!==build){pendingVersion=version;reloadReady=true;showUpdateStatus('Reload to finish installing the new version.')}
  else if(version===build){pendingVersion='';showUpdateStatus('Up to date · Offline files ready')}
 });
+
 
 // events
 function statRefresh(){
@@ -1469,12 +1882,12 @@ const actions={
   const focused=b&&b===document.activeElement;
   filter=v;hist.brand=hist.flavor='';histLimit=60;render();
   if(focused)document.querySelector('#categoryButtons [aria-pressed=true]')?.focus({preventScroll:true})
- },range:v=>{range7=v;render()},privacy:()=>{privateMode=!privateMode;render();toast(privateMode?'Amounts hidden':'Amounts visible')},
+ },range:chooseRange,chartList:()=>showChartDay(),chartDay:d=>showChartDay(d),privacy:()=>{privateMode=!privateMode;render();toast(privateMode?'Amounts hidden':'Amounts visible')},
  goals,saveGoals,challenge:()=>sheet('challenge','No-spend challenge',sel('cFilter','Category',niceCat,data.challenge?.category||'all')+input('cDays','Days',data.challenge?.days||7,'number','min="1" max="365" inputmode="numeric"')+small('Starts today and replaces your current challenge.')+btn('begin','Start challenge','check','primary')),
  begin:()=>{let days=Number($('cDays').value);if(!Number.isInteger(days)||days<1||days>365)return fail('Choose 1 to 365 whole days.');commit({...data,challenge:{days,start:today,category:$('cFilter').value}},'Challenge started')},
  sub:v=>{openFolds.clear();sub=v;statRefresh();window.scrollTo(0,0)},trendMode:v=>{trendMode=v;trendIdx=5;statRefresh()},bar:v=>{trendIdx=+v;statRefresh()},day:(v,b)=>pickDay(b,v),donut:(v,b)=>{let r=b.closest('section').querySelector('.ringval');r.textContent=money(+v)},
  prevMonth:v=>moveMonth(v,-1),nextMonth:v=>moveMonth(v,1),
- log:()=>logPurchase(),quick:()=>logPurchase(sortedGroups(p)[0],true),manual:()=>{if(closeSheet())logPurchase()},
+ log:()=>logPurchase(),quick:()=>logPurchase(latestPurchase(p),true),manual:()=>{if(closeSheet())logPurchase()},
  chooseCat:(v,b)=>{$('category').value=v;$all('button',b.parentElement).forEach(e=>e.setAttribute('aria-pressed',e===b));dirty=true;syncLog()},
  addLine:()=>{addLine();dirty=true;$('addLine')?.scrollIntoView()},removeLine:(v,b)=>{b.closest('.logline').remove();dirty=true;syncLog()},saveLog,scan:openScan,parse:reviewText,addReceipt:()=>{addReceipt();dirty=true},recalc:()=>scanTotals(true),saveScan:saveReceipt,
  edit:v=>logPurchase(results[+v]),delete:v=>deleteGroup(+v),undo:undo61,more:()=>{histLimit+=60;listHistory()},clearHist:()=>{hist={};render()},
@@ -1504,11 +1917,12 @@ document.addEventListener('change',e=>{
   if(t.matches('.receiptCat')){let r=t.closest('.receiptLine');r.querySelector('.pouchSlot').innerHTML=v==='zyn'?pouchFields():'';r.querySelector('.include').checked=!!v}
   if(t.matches('.receiptCat,.include,#includeTax,#scanDate'))scanTotals(true)
  }
- if(id==='dashboardYear'){dashboardYear=v===yr?'':v;pastMonth='';range7='YTD';return go('home')}
+ if(id==='dashboardYear'){dashboardYear=v===yr?'':v;pastMonth='';return go('home')}
  if(id==='compareA'||id==='compareB'){
   if(!validMonth(v)){t.value=id==='compareA'?compareA:compareB;return toast('Choose a month up to the current month.')}
   if(id==='compareA')compareA=v;else compareB=v;return statRefresh()
  }
+ if(id==='yearPair'&&yearOptions7().includes(v)){compareYear=v;return statRefresh()}
  if(id==='budgetYear'){budgetYear=v;return statRefresh()}
  if(id==='theme'||id==='accent')return commit({...data,[id==='theme'?'theme':'accent61']:v,v5Appearance:true},'Appearance saved');
  if(id==='b2edition')return chooseEdition();
@@ -1547,7 +1961,9 @@ const observer=new ResizeObserver(gridHeight);
 function observeWidgets(){observer.disconnect();for(let el of $all('.widget'))observer.observe(el);gridHeight()}
 new MutationObserver(observeWidgets).observe($('view'),{childList:true});
 window.addEventListener('resize',()=>{if(matchMedia('(min-width:800px)').matches)gridHeight();else $all('.widget').forEach(el=>el.removeAttribute('style'))});
-readStorage();render();checkUpdate();setTimeout(()=>$('splash')?.remove(),600);
+readStorage();range7=preferredRange();render();
+requestAnimationFrame(()=>{requestAnimationFrame(()=>checkUpdate())});
+setTimeout(()=>$('splash')?.remove(),790);
 
 
 </script>
