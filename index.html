@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name=apple-mobile-web-app-capable content=yes><meta name=theme-color content="#0c0a12"><link rel=manifest href=manifest.json><link rel=apple-touch-icon href=icon.png><title>ViceTrack</title><link rel="preload" href="./icon.png" as="image"><meta name="vicetrack-build" content="7.0"><meta name="apple-mobile-web-app-title" content="ViceTrack"><link rel="icon" href="icon.png"><style>
+<!doctype html><html lang="en"><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name=apple-mobile-web-app-capable content=yes><meta name=theme-color content="#0c0a12"><link rel=manifest href=manifest.json><link rel=apple-touch-icon href=icon.png><title>ViceTrack</title><link rel="preload" href="./icon.png" as="image"><meta name="vicetrack-build" content="7.0.1"><meta name="apple-mobile-web-app-title" content="ViceTrack"><link rel="icon" href="icon.png"><style>
 :root{color-scheme:dark;--bg:#0c0a12;--panel:#191623;--fg:#f8f7fd;--sub:#aaa5bb;--accent:#bd9bff;--on:#190931;--second:#5dd5cf;--bad:#ff989c;--good:#65e2b1;--edge:color-mix(in srgb,var(--fg) 9%,transparent);--soft:color-mix(in srgb,var(--fg) 5%,transparent);--wash:color-mix(in srgb,var(--accent) 13%,transparent);--gap:16px;--pad:21px;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums;-webkit-text-size-adjust:100%;background:var(--bg);color:var(--fg);-webkit-tap-highlight-color:transparent;touch-action:manipulation;overscroll-behavior-x:none}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -519,9 +519,171 @@ body{overscroll-behavior-y:none}
 @media(max-width:373px){#storyFrame>.spread{gap:4px}#storyFrame>.spread button{padding:8px 9px;font-size:13px}.v7story .storyLabel{font-size:12px}.v7story .storyCopy p{font-size:14px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}#splash{display:none!important}}
 
-</style></head>
+
+/* Midnight Gold. Theme preferences and historic data stay in their original formats. */
+@font-face{font-family:MidnightDigits;font-style:normal;font-weight:400;font-display:swap;src:url("data:font/woff;base64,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") format("woff");unicode-range:U+0030-0039}
+:root[data-midnight]{--rule:#8cafe124;--wash:#f4c57420;--edge:#90b0ef2a;--soft:#adbef312;--shine:#f6d28545}
+[data-midnight] body:before{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22344%22%20height%3D%22365%22%3E%3Cpath%20d%3D%22M41%2055%20q2%200%202%20-3%20q0%203%202%203%20q-2%200%20-2%203%20q0%20-3%20-2%20-3%22%20fill%3D%22%23ffe2a4%22%20opacity%3D%220.28%22/%3E%3Ccircle%20cx%3D%2276%22%20cy%3D%2274%22%20r%3D%220.7%22%20fill%3D%22%23d3e5ff%22%20opacity%3D%220.19%22/%3E%3Ccircle%20cx%3D%22300%22%20cy%3D%2225%22%20r%3D%220.4%22%20fill%3D%22%23ffe2a4%22%20opacity%3D%220.34%22/%3E%3Ccircle%20cx%3D%2254%22%20cy%3D%22101%22%20r%3D%220.4%22%20fill%3D%22%23d3e5ff%22%20opacity%3D%220.38%22/%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2285%22%20r%3D%220.5%22%20fill%3D%22%23ffe2a4%22%20opacity%3D%220.18%22/%3E%3Ccircle%20cx%3D%22238%22%20cy%3D%22138%22%20r%3D%220.6%22%20fill%3D%22%23d3e5ff%22%20opacity%3D%220.35%22/%3E%3Ccircle%20cx%3D%2280%22%20cy%3D%22276%22%20r%3D%220.5%22%20fill%3D%22%23ffe2a4%22%20opacity%3D%220.29%22/%3E%3Ccircle%20cx%3D%22245%22%20cy%3D%22103%22%20r%3D%220.4%22%20fill%3D%22%23d3e5ff%22%20opacity%3D%220.33%22/%3E%3Ccircle%20cx%3D%22270%22%20cy%3D%22147%22%20r%3D%220.4%22%20fill%3D%22%23ffe2a4%22%20opacity%3D%220.42%22/%3E%3Ccircle%20cx%3D%22182%22%20cy%3D%2219%22%20r%3D%220.5%22%20fill%3D%22%23d3e5ff%22%20opacity%3D%220.43%22/%3E%3Ccircle%20cx%3D%22153%22%20cy%3D%2285%22%20r%3D%220.4%22%20fill%3D%22%23ffe2a4%22%20opacity%3D%220.24%22/%3E%3Cpath%20d%3D%22M266%20148%20q2%200%202%20-3%20q0%203%202%203%20q-2%200%20-2%203%20q0%20-3%20-2%20-3%22%20fill%3D%22%23d3e5ff%22%20opacity%3D%220.45%22/%3E%3Ccircle%20cx%3D%22318%22%20cy%3D%22126%22%20r%3D%220.7%22%20fill%3D%22%23ffe2a4%22%20opacity%3D%220.41%22/%3E%3Ccircle%20cx%3D%2226%22%20cy%3D%22132%22%20r%3D%220.5%22%20fill%3D%22%23d3e5ff%22%20opacity%3D%220.51%22/%3E%3Ccircle%20cx%3D%22204%22%20cy%3D%22108%22%20r%3D%220.6%22%20fill%3D%22%23ffe2a4%22%20opacity%3D%220.56%22/%3E%3Ccircle%20cx%3D%22122%22%20cy%3D%2247%22%20r%3D%220.4%22%20fill%3D%22%23d3e5ff%22%20opacity%3D%220.19%22/%3E%3Ccircle%20cx%3D%22138%22%20cy%3D%22131%22%20r%3D%220.7%22%20fill%3D%22%23ffe2a4%22%20opacity%3D%220.22%22/%3E%3Ccircle%20cx%3D%22283%22%20cy%3D%22318%22%20r%3D%220.4%22%20fill%3D%22%23d3e5ff%22%20opacity%3D%220.4%22/%3E%3Ccircle%20cx%3D%2225%22%20cy%3D%2253%22%20r%3D%220.7%22%20fill%3D%22%23ffe2a4%22%20opacity%3D%220.18%22/%3E%3Ccircle%20cx%3D%22224%22%20cy%3D%22349%22%20r%3D%220.3%22%20fill%3D%22%23d3e5ff%22%20opacity%3D%220.44%22/%3E%3Ccircle%20cx%3D%22259%22%20cy%3D%22137%22%20r%3D%220.6%22%20fill%3D%22%23ffe2a4%22%20opacity%3D%220.2%22/%3E%3Ccircle%20cx%3D%22159%22%20cy%3D%22136%22%20r%3D%220.7%22%20fill%3D%22%23d3e5ff%22%20opacity%3D%220.27%22/%3E%3Cpath%20d%3D%22M102%20321%20q2%200%202%20-3%20q0%203%202%203%20q-2%200%20-2%203%20q0%20-3%20-2%20-3%22%20fill%3D%22%23ffe2a4%22%20opacity%3D%220.52%22/%3E%3Ccircle%20cx%3D%22187%22%20cy%3D%22150%22%20r%3D%220.5%22%20fill%3D%22%23d3e5ff%22%20opacity%3D%220.56%22/%3E%3Ccircle%20cx%3D%22180%22%20cy%3D%22128%22%20r%3D%220.3%22%20fill%3D%22%23ffe2a4%22%20opacity%3D%220.59%22/%3E%3Ccircle%20cx%3D%2297%22%20cy%3D%2267%22%20r%3D%220.5%22%20fill%3D%22%23d3e5ff%22%20opacity%3D%220.31%22/%3E%3Ccircle%20cx%3D%22140%22%20cy%3D%2273%22%20r%3D%220.7%22%20fill%3D%22%23ffe2a4%22%20opacity%3D%220.53%22/%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%22199%22%20r%3D%220.7%22%20fill%3D%22%23d3e5ff%22%20opacity%3D%220.37%22/%3E%3Ccircle%20cx%3D%22108%22%20cy%3D%2283%22%20r%3D%220.5%22%20fill%3D%22%23ffe2a4%22%20opacity%3D%220.59%22/%3E%3Ccircle%20cx%3D%22106%22%20cy%3D%22336%22%20r%3D%220.5%22%20fill%3D%22%23d3e5ff%22%20opacity%3D%220.25%22/%3E%3Ccircle%20cx%3D%2274%22%20cy%3D%22340%22%20r%3D%220.6%22%20fill%3D%22%23ffe2a4%22%20opacity%3D%220.3%22/%3E%3Ccircle%20cx%3D%22201%22%20cy%3D%2278%22%20r%3D%220.5%22%20fill%3D%22%23d3e5ff%22%20opacity%3D%220.3%22/%3E%3Ccircle%20cx%3D%2295%22%20cy%3D%22311%22%20r%3D%220.6%22%20fill%3D%22%23ffe2a4%22%20opacity%3D%220.19%22/%3E%3Cpath%20d%3D%22M212%20352%20q2%200%202%20-3%20q0%203%202%203%20q-2%200%20-2%203%20q0%20-3%20-2%20-3%22%20fill%3D%22%23d3e5ff%22%20opacity%3D%220.44%22/%3E%3Ccircle%20cx%3D%2235%22%20cy%3D%22258%22%20r%3D%220.8%22%20fill%3D%22%23ffe2a4%22%20opacity%3D%220.35%22/%3E%3Ccircle%20cx%3D%22300%22%20cy%3D%22224%22%20r%3D%220.4%22%20fill%3D%22%23d3e5ff%22%20opacity%3D%220.24%22/%3E%3Ccircle%20cx%3D%22189%22%20cy%3D%2227%22%20r%3D%220.5%22%20fill%3D%22%23ffe2a4%22%20opacity%3D%220.5%22/%3E%3Ccircle%20cx%3D%22124%22%20cy%3D%22152%22%20r%3D%220.4%22%20fill%3D%22%23d3e5ff%22%20opacity%3D%220.37%22/%3E%3Ccircle%20cx%3D%22152%22%20cy%3D%22276%22%20r%3D%220.5%22%20fill%3D%22%23ffe2a4%22%20opacity%3D%220.43%22/%3E%3Ccircle%20cx%3D%22194%22%20cy%3D%22341%22%20r%3D%220.6%22%20fill%3D%22%23d3e5ff%22%20opacity%3D%220.28%22/%3E%3Ccircle%20cx%3D%22110%22%20cy%3D%2283%22%20r%3D%220.5%22%20fill%3D%22%23ffe2a4%22%20opacity%3D%220.2%22/%3E%3Ccircle%20cx%3D%22243%22%20cy%3D%22131%22%20r%3D%220.6%22%20fill%3D%22%23d3e5ff%22%20opacity%3D%220.29%22/%3E%3Ccircle%20cx%3D%22162%22%20cy%3D%2272%22%20r%3D%220.8%22%20fill%3D%22%23ffe2a4%22%20opacity%3D%220.43%22/%3E%3Ccircle%20cx%3D%22235%22%20cy%3D%2280%22%20r%3D%220.6%22%20fill%3D%22%23d3e5ff%22%20opacity%3D%220.38%22/%3E%3Cpath%20d%3D%22M73%20290%20q2%200%202%20-3%20q0%203%202%203%20q-2%200%20-2%203%20q0%20-3%20-2%20-3%22%20fill%3D%22%23ffe2a4%22%20opacity%3D%220.44%22/%3E%3Ccircle%20cx%3D%2287%22%20cy%3D%22292%22%20r%3D%220.3%22%20fill%3D%22%23d3e5ff%22%20opacity%3D%220.55%22/%3E%3Ccircle%20cx%3D%2261%22%20cy%3D%22241%22%20r%3D%220.6%22%20fill%3D%22%23ffe2a4%22%20opacity%3D%220.33%22/%3E%3Ccircle%20cx%3D%22270%22%20cy%3D%22315%22%20r%3D%220.6%22%20fill%3D%22%23d3e5ff%22%20opacity%3D%220.32%22/%3E%3Ccircle%20cx%3D%22152%22%20cy%3D%2245%22%20r%3D%220.4%22%20fill%3D%22%23ffe2a4%22%20opacity%3D%220.51%22/%3E%3Ccircle%20cx%3D%22163%22%20cy%3D%22222%22%20r%3D%220.4%22%20fill%3D%22%23d3e5ff%22%20opacity%3D%220.54%22/%3E%3Ccircle%20cx%3D%22140%22%20cy%3D%22119%22%20r%3D%220.5%22%20fill%3D%22%23ffe2a4%22%20opacity%3D%220.59%22/%3E%3Ccircle%20cx%3D%22314%22%20cy%3D%22354%22%20r%3D%220.7%22%20fill%3D%22%23d3e5ff%22%20opacity%3D%220.48%22/%3E%3Ccircle%20cx%3D%22161%22%20cy%3D%22155%22%20r%3D%220.4%22%20fill%3D%22%23ffe2a4%22%20opacity%3D%220.21%22/%3E%3Ccircle%20cx%3D%22151%22%20cy%3D%22253%22%20r%3D%220.8%22%20fill%3D%22%23d3e5ff%22%20opacity%3D%220.39%22/%3E%3Ccircle%20cx%3D%2236%22%20cy%3D%22281%22%20r%3D%220.7%22%20fill%3D%22%23ffe2a4%22%20opacity%3D%220.49%22/%3E%3Cpath%20d%3D%22M308%2025%20q2%200%202%20-3%20q0%203%202%203%20q-2%200%20-2%203%20q0%20-3%20-2%20-3%22%20fill%3D%22%23d3e5ff%22%20opacity%3D%220.49%22/%3E%3Ccircle%20cx%3D%22101%22%20cy%3D%22207%22%20r%3D%220.8%22%20fill%3D%22%23ffe2a4%22%20opacity%3D%220.56%22/%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%22203%22%20r%3D%220.6%22%20fill%3D%22%23d3e5ff%22%20opacity%3D%220.5%22/%3E%3Ccircle%20cx%3D%22230%22%20cy%3D%22247%22%20r%3D%220.5%22%20fill%3D%22%23ffe2a4%22%20opacity%3D%220.4%22/%3E%3Ccircle%20cx%3D%22307%22%20cy%3D%22178%22%20r%3D%220.8%22%20fill%3D%22%23d3e5ff%22%20opacity%3D%220.21%22/%3E%3Ccircle%20cx%3D%2271%22%20cy%3D%22355%22%20r%3D%220.8%22%20fill%3D%22%23ffe2a4%22%20opacity%3D%220.51%22/%3E%3Ccircle%20cx%3D%2214%22%20cy%3D%2222%22%20r%3D%220.7%22%20fill%3D%22%23d3e5ff%22%20opacity%3D%220.3%22/%3E%3Ccircle%20cx%3D%22158%22%20cy%3D%22104%22%20r%3D%220.6%22%20fill%3D%22%23ffe2a4%22%20opacity%3D%220.32%22/%3E%3Ccircle%20cx%3D%22133%22%20cy%3D%22189%22%20r%3D%220.8%22%20fill%3D%22%23d3e5ff%22%20opacity%3D%220.29%22/%3E%3C/svg%3E") repeat,radial-gradient(ellipse at 35% 0%,#16284c,transparent 48%),linear-gradient(162deg,#0d162a,#070d1a 75%)}
+[data-midnight] #splash{background:radial-gradient(ellipse at 54% 50%,#213561,#070d1c 67%)}
+[data-midnight] #splash span{color:#f7d389}
+[data-midnight] .launchSeal:after,[data-midnight] .launchSeal:before{border-color:#ffda9144}
+[data-midnight] .brand img{box-shadow:0 0 0 1px #d7b7744a}
+[data-midnight] #categoryButtons{background:#050c1b9e}
+[data-midnight] #categoryButtons button[aria-pressed=true],[data-midnight] .seg.period button[aria-pressed=true],[data-midnight] .navitem[aria-current=page]{background:linear-gradient(150deg,#ffdb9f2a,#f1ba600f);border:1px solid #eaca7a40;color:var(--accent)}
+[data-midnight] .quickActions .primary,.nyCelebration .nyLink{background:linear-gradient(107deg,#edc67c,#ffe1a0 52%,#efc675);border:1px solid #ffe2a7;font-weight:650;color:#26190b;box-shadow:0 2px 22px #d3a24f14}
+[data-midnight] .hero,[data-midnight] .nyStrip{isolation:isolate;overflow:hidden;position:relative;background:linear-gradient(152deg,#17294b 0%,#101d36 58%,#111a2d 100%);border:1px solid #ffd99340;box-shadow:inset 0 0 30px #92a6f407,0 8px 28px #02071638;gap:10px}
+[data-midnight] .chartLink{font-size:12.5px;color:#ffe0a0}
+[data-midnight] #v7total{color:#fffaf1}
+[data-midnight] #v7line{margin-top:4px}
+[data-midnight] #v7line .trace{stroke-width:2.5;filter:drop-shadow(0 0 4px #ddac4250)}
+[data-midnight] #v7line .dayPoints circle{r:2.4px;stroke-width:1.6px}
+[data-midnight] .hero .chartaxis{color:#adbdd7}
+[data-midnight] .seg.period{background:#060d1ca9;border:1px solid #ffffff08}
+[data-midnight] .splitTotals .dot{box-shadow:0 0 7px #fcd49240}
+[data-midnight] .summaryStrip,[data-midnight] .budgetStrip{background:linear-gradient(129deg,#152139,#10192c)}
+[data-midnight] #dock{background:#121d33;border:1px solid #8dadde36}
+[data-midnight] .navitem[aria-current=page]{box-shadow:inset 0 0 12px #ffcd6610}
+.nyChoice{margin-top:3px;border-top:1px solid var(--rule);padding-top:10px}
+.nyChoice label{display:flex;align-items:center;flex-direction:row;justify-content:space-between;gap:12px;min-height:44px;font-size:15px;font-weight:570;color:var(--fg)}
+.nyChoice small{display:block;text-align:left;font-size:13px;line-height:1.4;letter-spacing:0;font-weight:450;margin-top:4px}
+.nyChoice input[type=checkbox]{flex:none;appearance:none;-webkit-appearance:none;width:48px;height:29px;min-height:0;position:relative;border-radius:20px;background:color-mix(in srgb,var(--sub) 35%,var(--panel));margin:0;padding:0;border:0;box-shadow:inset 0 0 0 1px var(--edge)}
+.nyChoice input[type=checkbox]:after{position:absolute;top:3px;left:3px;content:"";width:23px;height:23px;border-radius:100%;background:white;box-shadow:0 2px 5px #0003;transition:transform .2s}
+.nyChoice input[type=checkbox]:checked{background:var(--accent)}
+.nyChoice input[type=checkbox]:checked:after{transform:translateX(19px);background:var(--on)}
+.nyTimer{font-size:13px;display:flex;align-items:center;justify-content:flex-start;gap:6px;color:#efdcb9;font-weight:460;font-variant-numeric:tabular-nums}
+.hero .nyTimer{margin-top:-5px}
+.nyTimer b{color:#ffda90;font-weight:580;letter-spacing:.02em}
+.nyStrip{justify-content:center;align-items:center;padding:12px}
+.nySky,.nySpray{pointer-events:none;position:absolute;left:0;top:0;width:100%;height:100%;display:block;z-index:-1}
+.nySpray{height:auto;max-height:147px;mask-image:linear-gradient(180deg,transparent 15%,#000 40%,#000 83%,transparent);-webkit-mask-image:linear-gradient(180deg,transparent 15%,#000 40%,#000 83%,transparent)}
+.nyTimer+#v7point:not(:empty){margin-top:-4px}
+.nyStrip.nyFestive{min-height:302px}
+.hero.nyFestive{min-height:310px}
+[data-ny-behind]{visibility:hidden!important;pointer-events:none}
+.nyCelebration{isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at 56% 35%,#173056,#0a162e 76%);overflow:hidden;border-radius:inherit;color:#ffda93;position:relative}
+#nyMoment{position:absolute;inset:0;z-index:2}
+.nyWords{display:flex;align-items:center;justify-content:center;flex-direction:column;padding-top:30px;line-height:1.2}
+.nyHappy{color:#ffe7b8;text-transform:uppercase;font-size:12px;letter-spacing:.275em;padding-left:.275em;font-weight:550;text-shadow:0 3px 8px #040d1a}
+.nyNumber{font:400 clamp(75px,24vw,108px)/1 MidnightDigits,Georgia,serif;letter-spacing:-.055em;padding:4px .09em 24px 0;color:#ffe5a6}
+@supports ((background-clip:text) or (-webkit-background-clip:text)){
+ .nyNumber{background:linear-gradient(135deg,#f2be6c 10%,#ffe7ae 30%,#ffefcf 50%,#ecc47f 64%,#fff5d5 87%);color:transparent;background-clip:text;-webkit-background-clip:text;background-size:145% 100%}
+}
+.nyLink{display:flex;gap:10px;align-items:center;justify-content:center;width:max-content;max-width:100%;font-size:14px;font-weight:620;border-radius:25px;min-height:45px;padding:11px 17px;color:#ffda93;background:#fbd48c0c;border:1px solid #fbd48c5c;box-shadow:0 4px 28px #ffda9310}
+.nyLink .ico{width:17px;height:17px}
+.nyShort{margin-bottom:6px}
+.nyShort .nyLink{padding:5px 0;border:none;background:transparent;box-shadow:none;font-size:13px;min-height:36px;gap:6px}
+.nyCelebration .circle{position:absolute;right:9px;top:9px;border:1px solid #ffffff26;background:#040e2260;border-radius:50%;width:41px;height:41px;min-height:0;display:grid;place-items:center;padding:0;color:#fef2d6}
+.nyCelebration .circle svg{width:17px;height:17px}
+.hero .nyRecap{height:clamp(126px,18svh,169px);color:#f8d693;flex-direction:column;gap:15px}
+@keyframes midnightShine{from{background-position:0 0}to{background-position:100% 0}}
+@keyframes midnightLift{from{transform:translateY(12px) scale(.96);opacity:0}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+ .nyHappy{animation:midnightLift .5s ease-out both}
+ .nyNumber{animation:midnightLift .65s .08s ease-out both,midnightShine 2.4s .42s ease-in-out both}
+ .nyCelebration .nyLink{animation:midnightLift .55s .21s ease-out both}
+}
+@media(max-width:370px){.nyLink{font-size:13px;padding-inline:13px;gap:7px}.hero .nyTimer{font-size:12px}.nyChoice small{font-size:12px}}
+
+
+</style>
+<!-- Midnight Gold digit subset
+Copyright 2020 The Bodoni Moda Project Authors (https://github.com/indestructible-type/Bodoni)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://openfontlicense.org/
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+--></head>
 <body>
-<div id="splash" aria-hidden="true"><div class="launchSeal"><img src="icon.png" fetchpriority="high" alt="" width="82" height="82"></div><strong>ViceTrack</strong><span>7.0</span></div>
+<div id="splash" aria-hidden="true"><div class="launchSeal"><img src="icon.png" fetchpriority="high" alt="" width="82" height="82"></div><strong>ViceTrack</strong><span>7.0.1</span></div>
 <main>
 <header><div class="brand"><img src="icon.png" width="42" height="42" alt=""><h1 id="pageName">ViceTrack</h1></div>
 <div id="tools"></div></header>
@@ -613,24 +775,271 @@ const opts=(o,val)=>Object.entries(o).map(([k,v])=>`<option value="${E(k)}" ${St
 function toast(s){clearTimeout(lastToast);$('toast').textContent=s;$('toast').hidden=false;lastToast=setTimeout(()=>$('toast').hidden=true,3200)}
 function fail(s){let e=$('errorBox');if(e&&$('sheet').open){e.hidden=false;e.textContent=s;e.scrollIntoView({block:'nearest'})}else toast(s);return false}
 function canSee(){return !privateMode||fail('Show amounts with the eye button first.')}
-function sheet(type,title,body){const s=$('sheet');if(s.open)closeSheet(true);dirty=false;dialogType=type;s.dataset.type=type;s.className=type==='wrapped'?'story':'';s.innerHTML=`<div class="sheetTop"><h2 id="sheetTitle">${title}</h2>${circle('close','close','Close')}</div><div class="sheetBody column">${body}<div class="nested bad" id="errorBox" role="alert" hidden></div></div>`;s.showModal();s.scrollTop=0}
+function sheet(type,title,body){const s=$('sheet');if(s.open)closeSheet(true);dirty=false;dialogType=type;s.dataset.type=type;s.className=type==='wrapped'?'story':'';s.innerHTML=`<div class="sheetTop"><h2 id="sheetTitle">${title}</h2>${circle('close','close','Close')}</div><div class="sheetBody column">${body}<div class="nested bad" id="errorBox" role="alert" hidden></div></div>`;s.showModal();s.scrollTop=0;midnightGold.pause()}
 function closeSheet(force=false){if(dirty&&!force&&!confirm('Discard your unsaved changes?'))return false;if(dialogType==='scanner')cleanScan();if(dialogType==='wrapped')cancelAnimationFrame(storyFrameId);dirty=false;dialogType='';$('sheet').close();$('sheet').replaceChildren();return true}
 function download(name,content,type){let a=document.createElement('a');a.download=name;a.href=URL.createObjectURL(content instanceof Blob?content:new Blob([content],{type}));document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
 const themes={purple:['#0c0a12','#191623','#bd9bff'],blue:['#080f1c','#152235','#83c8ff'],green:['#091510','#16261e','#75e3a6'],amoled:['#000000','#101010','#c4a0ff'],light:['#f6f5fa','#ffffff','#7040c0']},accents={'':'Theme default','#a78bfa':'Purple','#60a5fa':'Blue','#34d399':'Emerald','#f87171':'Red','#fbbf24':'Gold','#e5e7eb':'White'};
+
+// Midnight Gold uses local calendar days. It does not change the saved theme or ledger.
+const midnightGold=(()=>{
+ const setting='vicetrack-seasonal-v1',seenKey='vicetrack-new-year-seen-v1';
+ const motion=matchMedia('(prefers-reduced-motion: reduce)');
+ const read=k=>{try{return localStorage.getItem(k)}catch{return null}};
+ let enabled=read(setting)!=='off',seen=read(seenKey),phase='',timer,card,film,partyTimer;
+ let onScreen=true,watch=null,draw;
+ const mode=d=>enabled?({'12-30':'night','12-31':'eve','01-01':'new'})[d.slice(5)]||'':'';
+ function palette(props){
+  phase=mode(today);
+  document.documentElement.toggleAttribute('data-midnight',!!phase);
+  if(phase)Object.assign(props,{bg:'#070d1c',panel:'#111b31',fg:'#fbfbff',sub:'#b7c3dc',accent:'#f7d389',on:'#241908',second:'#91bafa',good:'#77e2c2',bad:'#ffadac'});
+  return !!phase
+ }
+ function preference(){
+  return `<div class="nyChoice"><label for="seasonalThemes"><span>Seasonal themes<small id="nyDates">Midnight Gold · Dec 30 – Jan 1</small></span><input type="checkbox" role="switch" id="seasonalThemes" aria-label="Seasonal themes" aria-describedby="nyDates" ${enabled?'checked':''}></label></div>`
+ }
+ function toggle(next,persist=true){
+  enabled=next;
+  if(persist){try{localStorage.setItem(setting,next?'on':'off')}catch{toast('Theme changed for this session. Storage unavailable.')}} 
+  if($('seasonalThemes'))$('seasonalThemes').checked=enabled;
+  if($('sheet').open)return;
+  if(page==='settings'){styleApp();return}
+  render()
+ }
+ function storage(e){
+  if(e.key===setting){toggle(e.newValue!=='off',false);return true}
+  if(e.key===seenKey){seen=e.newValue;return true}
+  if(e.key===null){enabled=true;seen=null}
+  return false
+ }
+ function painter(){
+  let seed=5031;
+function random(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+const clamp=t=>Math.max(0,Math.min(t,1));
+const amber=['#fff2c8','#ffe0a2','#ffc365','#eda355','#fffce8'],glacier=['#cbe5ff','#9fbffe','#c9ddff','#d6f3ff','#ffffff'];
+const glitter=Array.from({length:265},(_,j)=>[random(),random(),random()*.78+.14,random()*Math.PI*2,.9+random()*1.8,j%13===1]);
+function glow(g,x,y,r,color,a){g.globalAlpha=clamp(a);const grad=g.createRadialGradient(x,y,0,x,y,r);grad.addColorStop(0,color);grad.addColorStop(.38,color+'56');grad.addColorStop(1,color+'00');g.fillStyle=grad;g.fillRect(x-r,y-r,r*2,r*2)}
+function star(g,x,y,r,c,a){
+ g.globalAlpha=clamp(a);g.fillStyle=c;g.beginPath();g.moveTo(x,y-r*1.4);g.quadraticCurveTo(x+r*.1,y-r*.09,x+r,y);g.quadraticCurveTo(x+r*.1,y+r*.1,x,y+r*1.4);g.quadraticCurveTo(x-r*.1,y+r*.1,x-r,y);g.quadraticCurveTo(x-r*.1,y-r*.1,x,y-r*1.4);g.fill()
+}
+function specks(g,t,w,h,n=100,level=.7){
+ g.save();g.globalCompositeOperation='lighter';
+ for(let j=0;j<n;j++){
+  let [u,v,sz,phase,freq,flare]=glitter[j],x=u*w,y=v*h+1.6*Math.sin(t+phase),pow=(.52+.42*Math.sin(freq*t+phase))*level;
+  let color=j%3?'#ffe1a1':'#ccdeff';
+  if(flare){glow(g,x,y,5,color,pow*.16);star(g,x,y,sz*3.2,color,pow)}
+  else{g.fillStyle=color;g.globalAlpha=clamp(pow*.9);g.beginPath();g.arc(x,y,sz,0,Math.PI*2);g.fill()}
+ }
+ g.restore()
+}
+const bursts=[];
+function burst(at,x,y,r,kind,speed=1,qty=86,lift=true){
+ const shades=kind==='gold'?amber:glacier,lines=[];
+ for(let j=0;j<qty;j++){
+  const a=(j+random()*.54)*Math.PI*2/qty,radius=r*(.46+.54*Math.sqrt(random()))*(j%6===0?.57:1),light=shades[Math.floor(random()*shades.length)];
+  lines.push({dx:Math.cos(a)*radius,dy:Math.sin(a)*radius,fade:1.25+random()*1.14,phase:random()*6,color:light,size:.35+random()*.85,drag:.65+random()*.37})
+ }
+ bursts.push({at,x,y,r,lines,shades,speed,lift})
+}
+burst(-.7,278,90,53,'gold',.79,85,false);burst(-.39,334,108,25,'blue',.74,37,false);
+burst(.97,249,76,43,'blue',.82,71);burst(1.74,308,91,57,'gold',.86,102);burst(2.75,256,96,37,'gold',1,50);burst(3.43,329,91,33,'blue',.97,57);
+const heroBursts=bursts.splice(0);
+burst(3.91,274,83,102,'gold',.86,147);burst(4.15,56,121,64,'blue',.88,106);
+burst(4.52,158,62,55,'gold',.93,94);burst(5.06,327,204,60,'blue',.9,89);burst(5.65,61,98,76,'gold',.92,103);
+burst(6.15,269,67,61,'blue',.82,100);burst(6.84,330,129,80,'gold',.83,120);burst(7.12,104,63,50,'blue',.8,79);
+function fireworks(g,t,which){
+ g.save();g.globalCompositeOperation='lighter';g.lineCap='round';
+ for(let f of which){
+  let {x,y,r,lines,at,shades,lift}=f,s=(t-at)*f.speed;
+  if(s<-.48||s>2.6)continue;
+  if(s<0&&lift){
+   let u=1+s/.48,dx=5*(1-u),dy=(1-u)**1.5*r*1.35;
+   let col=shades[1];glow(g,x+dx,y+dy,7,col,.52);
+   for(let j=0;j<10;j++){let v=clamp(u-j*.024);g.fillStyle=col;g.globalAlpha=(1-j/10)*.85;g.beginPath();g.arc(x+5*(1-v),y+(1-v)**1.5*r*1.35,1.25-j*.105,0,Math.PI*2);g.fill()}
+   continue
+  }
+  if(s<0)continue;
+  let size=1-Math.exp(-2.65*s),gravity=r*.12*s*s;
+  glow(g,x,y,r*.84,shades[2],.18*(1-clamp(s/1.85)));
+  glow(g,x,y,r*.42,shades[0],.65*Math.exp(-5.5*s));
+  star(g,x,y,r*.24*Math.exp(-3*s),shades[0],.92*Math.exp(-2.1*s));
+  for(let z of lines){
+   let m=clamp(1-(s-.38)/(z.fade-.38));if(m<=0)continue;
+   let twinkle=Math.sin(z.phase+17*s),light=.72+.28*twinkle,hx=x+z.dx*size,hy=y+z.dy*size+gravity*z.drag;
+   let span=(.04+.15*Math.exp(-s))*z.size;
+   g.strokeStyle=z.color;
+   for(let j=0;j<4;j++){
+    let u=Math.max(0,s-span*j),v=Math.max(0,s-span*(j+1)),p=1-Math.exp(-2.65*u),q=1-Math.exp(-2.65*v);
+    g.globalAlpha=m*(.72-j*.17)*light;g.lineWidth=(1-j*.11)*z.size;
+    g.beginPath();g.moveTo(x+z.dx*p,y+z.dy*p+r*.12*u*u*z.drag);g.lineTo(x+z.dx*q,y+z.dy*q+r*.12*v*v*z.drag);g.stroke()
+   }
+   if(twinkle>.5&&z.size>.74){star(g,hx,hy,(1.12+twinkle*.43)*m,z.color,m*.9)}
+   g.globalAlpha=m*light;g.fillStyle=z.color;g.beginPath();g.arc(hx,hy,(.43+z.size*.49)*m,0,Math.PI*2);g.fill()
+  }
+ }
+ g.restore()
+}
+
+  return (ctx,elapsed,large)=>{
+   ctx.clearRect(0,0,382,large?380:148);
+   if(large){
+    const t=motion.matches?4.79:4+elapsed;
+    specks(ctx,t,382,380,205,.86);fireworks(ctx,t,bursts);
+    const shade=ctx.createRadialGradient(191,207,27,191,207,155);
+    shade.addColorStop(0,'#0a162ed6');shade.addColorStop(1,'#0a162e00');
+    ctx.fillStyle=shade;ctx.fillRect(0,0,382,380)
+   }else{
+    const t=motion.matches?0:(elapsed+1.45)%9-1.45;
+    specks(ctx,t,382,148,68,.52);fireworks(ctx,t,heroBursts)
+   }
+  }
+ }
+ // Each animation owns a small transparent canvas. Do no per-frame work off screen.
+ function animate(canvas,large){
+  if(!canvas)return;
+  let ctx=null;
+  try{ctx=canvas.getContext('2d')}catch{}
+  if(!ctx)return;
+  const w=382,h=large?380:148,r=Math.min(2,window.devicePixelRatio||1);
+  canvas.width=Math.round(w*r);canvas.height=Math.round(h*r);
+  ctx.scale(r,r);ctx.lineCap='round';ctx.lineJoin='round';
+  if(!draw)draw=painter();
+  let start=null,last=0,raf=0,elapsed=0,playing=false;
+  function frame(now){
+   if(!playing||!canvas.isConnected)return;
+   if(start===null)start=now-elapsed*1000;
+   if(now-last>=38||!last||motion.matches){
+    elapsed=(now-start)/1000;last=now;draw(ctx,elapsed,large)
+   }
+   if(!motion.matches&&(!large||elapsed<5.85))raf=requestAnimationFrame(frame)
+  }
+  function stop(){cancelAnimationFrame(raf);start=null;last=0;playing=false}
+  function play(){
+   if(playing||document.hidden||!canvas.isConnected)return;
+   playing=true;frame(performance.now())
+  }
+  draw(ctx,0,large);
+  return {stop,play}
+ }
+ const clockIcon='<svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" stroke="currentColor" stroke-width="1.55" fill="none" stroke-linecap="round"><circle cx="10" cy="10" r="7.9"/><path d="M10 5.4v4.9l3.1 1.8"/></svg>';
+ const art=large=>`<canvas class="${large?'nySky':'nySpray'}" aria-hidden="true"></canvas>`;
+ const wrappedBtn=()=>btn('winterWrapped','View '+(Number(yr)-1)+' Wrapped'+icon('next',16),'wrapped','nyLink');
+ function welcome(y){
+  return `<div class="nyCelebration" id="nyMoment" role="region" aria-label="Happy New Year ${y}">
+   ${art(true)}<div class="nyWords"><div class="nyHappy">Happy New Year</div><div class="nyNumber">${y}</div>${wrappedBtn()}</div>
+   ${circle('winterClose','close','Dismiss New Year greeting')}</div>`
+ }
+ function wrapped(){
+  const prior='f'+(Number(yr)-1);
+  if(phase!=='new'||today!==today4()){refreshTime();return}
+  remember();go('wrapped');
+  if([...$('b2edition').options].some(o=>o.value===prior))actions.playEdition(prior);
+ }
+ function remember(){
+  if(seen===yr||!$('nyMoment'))return;
+  seen=yr;try{localStorage.setItem(seenKey,yr)}catch{}
+ }
+ function close(){
+  const m=$('nyMoment');if(!m)return;
+  remember();clearTimeout(partyTimer);film?.stop();film=null;
+  const focused=m.contains(document.activeElement);
+  m.remove();card.classList.remove('nyFestive');
+  for(const e of card.querySelectorAll('[data-ny-behind]')){e.removeAttribute('inert');e.removeAttribute('data-ny-behind')}
+  if(focused)card.querySelector('.nyLink')?.focus({preventScroll:true})
+ }
+ function countDown(){
+  clearTimeout(timer);
+  const field=$('nyClock');if(!field||document.hidden||$('sheet').open)return;
+  const now=new Date(),remaining=+new Date(now.getFullYear()+1,0,1)-now;
+  if(day(now)!==today){refreshTime();return}
+  const s=Math.ceil(remaining/1000);
+  field.textContent=[Math.floor(s/3600),Math.floor(s/60)%60,s%60].map(pad).join(':');
+  if(onScreen)timer=setTimeout(countDown,1010-now.getMilliseconds())
+ }
+ function pause(){
+  clearTimeout(timer);clearTimeout(partyTimer);film?.stop();
+ }
+ function resume(){
+  if(document.hidden||$('sheet').open)return;
+  if(mode(today)!==phase){render();return}
+  if(!card||!card.isConnected)return;
+  if(phase==='eve')countDown();
+  if(!onScreen)return;
+  if($('nyMoment')){
+   remember();clearTimeout(partyTimer);
+   partyTimer=setTimeout(()=>{if(!$('nyMoment')?.contains(document.activeElement))close()},6700)
+  }
+  film?.play()
+ }
+ function reset(){
+  pause();watch?.disconnect();watch=null;onScreen=true;card=null;film=null;
+ }
+ function mount(){
+  if(!phase||page!=='home')return;
+  const hero=document.querySelector('.homeGrid .hero');
+  if(!hero&&phase==='night')return;
+  card=hero;
+  if(!card){
+   const screen=document.querySelector('#view .screen');if(!screen)return;
+   card=document.createElement('section');card.className='card nyStrip';
+   const buttons=$('categoryButtons');if(buttons)buttons.after(card);else screen.prepend(card)
+  }
+  if(phase==='new'){
+   const empty=card.querySelector('.emptyChart');
+   if(empty){
+    empty.classList.add('nyRecap');
+    empty.innerHTML=icon('spark',32)+wrappedBtn()
+   }else if(hero)$('v7total').insertAdjacentHTML('afterend','<div class="nyShort">'+wrappedBtn()+'</div>');
+   else card.innerHTML=wrappedBtn();
+   if(seen!==yr){
+    for(const el of card.children){el.setAttribute('data-ny-behind','');el.setAttribute('inert','')}
+    card.classList.add('nyFestive');card.insertAdjacentHTML('beforeend',welcome(yr));
+    film=animate(card.querySelector('.nySky'),true)
+   }
+  }else{
+   if(phase==='eve'){
+    const clock=`<div class="nyTimer" role="timer" aria-label="Time until the new year">${clockIcon}<b id="nyClock"></b> to midnight</div>`;
+    if(hero)$('v7total').insertAdjacentHTML('afterend',clock);else card.innerHTML=clock;
+    countDown()
+   }
+   if(hero){
+    card.insertAdjacentHTML('afterbegin',art(false));
+    film=animate(card.querySelector('.nySpray'),false)
+   }
+  }
+  if('IntersectionObserver' in window){
+   onScreen=false;
+   const target=card;
+   watch=new IntersectionObserver(rows=>{
+    if(card!==target||!rows.length)return;
+    onScreen=rows[rows.length-1].isIntersecting;
+    if(onScreen)resume();else pause()
+   });
+   watch.observe(target)
+  }else resume()
+ }
+ function motionChange(){
+  film?.stop();resume()
+ }
+ if(motion.addEventListener)motion.addEventListener('change',motionChange);else motion.addListener?.(motionChange);
+ return {palette,mount,preference,toggle,storage,reset,pause,resume,close,wrapped}
+})();
+
+
 function styleApp(){let t=Object.hasOwn(themes,data.theme)?data.theme:'purple',[bg,pan,a]=themes[t],l=t==='light',custom=Object.hasOwn(accents,data.accent61)&&data.accent61;let style=document.documentElement.style;
  let props={bg,panel:pan,accent:custom&&l?'color-mix(in srgb,'+custom+' 60%,black)':custom||a,fg:l?'#201c29':'#f8f7fd',sub:l?'#60586f':'#b3aec4',on:l?'#fff':'#180d2c',second:l?'#087877':'#61d6d1',bad:l?'#a1253c':'#ff989c',good:l?'#146b4c':'#65e2b1'};
- for(let [k,v] of Object.entries(props))style.setProperty('--'+k,v);style.colorScheme=l?'light':'dark';document.body.classList.toggle('black',t==='amoled');document.querySelector('meta[name=theme-color]').content=bg
+ const gold=midnightGold.palette(props);
+ for(let [k,v] of Object.entries(props))style.setProperty('--'+k,v);style.colorScheme=l&&!gold?'light':'dark';document.body.classList.toggle('black',t==='amoled'&&!gold);document.querySelector('meta[name=theme-color]').content=props.bg
 }
 const pages={home:'Home',stats:'Stats',history:'History',wrapped:'Wrapped',settings:'Settings'};
 function render(animate=false){
- deferred.clear();syncPeriod();prepareLedger();styleApp();
+ midnightGold.reset();deferred.clear();syncPeriod();prepareLedger();styleApp();
  document.body.dataset.page=page;
  $('pageName').textContent=page==='home'?'ViceTrack':pages[page];
  $('tools').innerHTML=pageTools();
  $('dock').innerHTML=Object.entries(pages).map(([k,v])=>btn('page',v,k,'navitem',k,k===page?'aria-current="page"':'')).join('');
  const head=['home','stats','history'].includes(page)?categoryButtons():'';
  $('view').innerHTML=blocked?card('Local data needs attention','lock',empty('ViceTrack could not safely open your saved records. No data was overwritten. Save a copy before restoring a backup.')+(raw!=null?btn('raw','Download original data','backup'):'')+btn('restore','Restore backup','repeat')+btn('retry','Retry')):`<div class="screen ${animate?'enter':''}">${head}${({home,stats,historyPage,wrapped,settings,history:historyPage})[page]()}</div>`;
- if(!blocked){if(page==='home')wireChart();if(page==='wrapped')wireWrapped();if(page==='history')listHistory();if(page==='settings')showUpdateStatus();if(page==='stats')wireCompare();restoreFolds()}
+ if(!blocked){if(page==='home')wireChart();if(page==='wrapped')wireWrapped();if(page==='history')listHistory();if(page==='settings')showUpdateStatus();if(page==='stats')wireCompare();restoreFolds();midnightGold.mount()}
  updateBanner();
 }
 function go(k){if(page!==k)openFolds.clear();page=k;render(true);window.scrollTo(0,0)}
@@ -1748,7 +2157,7 @@ function settings(){
  const safety=btn('encrypt','Encrypted backup','lock','primary')+btn('backup','Export JSON backup','backup')+btn('restore','Restore a backup','repeat')+small('Saved on this device. Back up before clearing site data.');
  const checkup=list([['Purchases',groups61(data.p).length],['Items',data.p.length],['Possible duplicates',duplicateCount()]])+small('Review matching purchases in History.');
  return `<div class="columns"><div class="column">
-  <div class="menuGroup">${menuRow('layout','Dashboard','settings')}${fold('look','Appearance',look,'sun')}${menuRow('privacy',privateMode?'Show amounts':'Hide amounts',privateMode?'hide':'eye')}</div>
+  <div class="menuGroup">${menuRow('layout','Dashboard','settings')}${fold('look','Appearance',look+midnightGold.preference(),'sun')}${menuRow('privacy',privateMode?'Show amounts':'Hide amounts',privateMode?'hide':'eye')}</div>
   <div class="menuGroup">${menuRow('goals','Budgets & goals','target')}${menuRow('reports','Reports','report')}</div>
  </div><div class="column">
   <div class="menuGroup">${fold('backups','Backup & restore',safety,'lock')}${fold('data','Data health',checkup,'check',duplicateCount()?String(duplicateCount())+' to review':'')}</div>
@@ -1795,7 +2204,7 @@ async function securityAction(restore,button){
 
 // updates
 let registration=null,updateStatus='Preparing offline files…',pendingVersion='',applying=false,checking=false,reloadReady=false,lastCheck=0;
-const releases=[[build,'Tap a chart point for purchases. Your last timeframe stays selected. Stats adds monthly pace, purchase gaps and year comparisons. Wrapped 2.2 has new animated stories and share cards.']];
+const releases=[[build,'Midnight Gold turns on automatically from December 30 through January 1 each year. Turn off Seasonal themes in Appearance to keep your usual colors.'],['7.0','Tap a chart point for purchases. Your last timeframe stays selected. Stats adds monthly pace, purchase gaps and year comparisons. Wrapped 2.2 has new animated stories and share cards.']];
 function updateBanner(){
  let el=$('notice');el.hidden=!pendingVersion&&!stale;
  el.innerHTML=stale?`<div class="nested">Records changed in another window. Close your draft and reload to use the latest data.${btn('retry','Reload')}</div>`:pendingVersion?`<div class="nested"><div class="spread"><strong>ViceTrack ${E(pendingVersion)} available</strong>${btn('install','Update now','','primary')}</div></div>`:''
@@ -1868,6 +2277,7 @@ function openComparison(m=mo){
  compareB=m;compareA=mShift(m,-1);matchDays=m===mo;sub='compare';go('stats')
 }
 const actions={
+ winterClose:()=>midnightGold.close(),winterWrapped:()=>midnightGold.wrapped(),
  live:()=>{dashboardYear='';pastMonth='';go('home')},
  pastMonth:m=>{pastMonth=m;go('home')},
  openCompare:()=>openComparison(),compareArchive:()=>openComparison(pastMonth||activeYear()+'-12'),
@@ -1924,6 +2334,7 @@ document.addEventListener('change',e=>{
  }
  if(id==='yearPair'&&yearOptions7().includes(v)){compareYear=v;return statRefresh()}
  if(id==='budgetYear'){budgetYear=v;return statRefresh()}
+ if(id==='seasonalThemes')return midnightGold.toggle(t.checked);
  if(id==='theme'||id==='accent')return commit({...data,[id==='theme'?'theme':'accent61']:v,v5Appearance:true},'Appearance saved');
  if(id==='b2edition')return chooseEdition();
  if(id.startsWith('hist')){let k=id.slice(4).toLowerCase();hist[k]=v;histLimit=60;return listHistory()}
@@ -1943,15 +2354,18 @@ document.addEventListener('touchend',e=>{if(!gesture)return;let {x,y,t}=gesture;
 document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});
 document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')for(let menu of [$('statsMenu'),$('trendPicker')])if(menu?.open){menu.open=false;menu.querySelector('summary').focus()}if(dialogType==='wrapped'&&['ArrowLeft','ArrowRight'].includes(e.key))showStory(b2index+(e.key==='ArrowRight'?1:-1))});
-window.addEventListener('storage',e=>{if(e.key!==key&&e.key!==null)return;if($('sheet').open){stale=true;updateBanner()}else{readStorage();deleted61=null;render()}});
+window.addEventListener('storage',e=>{if(midnightGold.storage(e))return;if(e.key!==key&&e.key!==null)return;if($('sheet').open){stale=true;updateBanner()}else{readStorage();deleted61=null;render()}});
 let midnightTimer;
 function scheduleMidnight(){clearTimeout(midnightTimer);let d=new Date(),n=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1);midnightTimer=setTimeout(refreshTime,Math.max(150,n-d+90))}
 function refreshTime(){
- if(document.hidden)return;
+ if(document.hidden){midnightGold.pause();return}
  if(today4()!==today&&!$('sheet').open)render();
+ else midnightGold.resume();
  scheduleMidnight();checkUpdate()
 }
-$('sheet').addEventListener('close',()=>{if(today4()!==today&&!$('sheet').open)refreshTime()});
+$('sheet').addEventListener('close',()=>{if(!$('sheet').open)refreshTime()});
+window.addEventListener('pagehide',()=>midnightGold.pause());
+window.addEventListener('focus',refreshTime);
 window.addEventListener('pageshow',refreshTime);
 scheduleMidnight();
 document.addEventListener('visibilitychange',refreshTime);window.addEventListener('online',()=>checkUpdate(true));window.addEventListener('offline',()=>showUpdateStatus('Offline. Updates will resume when connected.'));
