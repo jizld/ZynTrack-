@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name=apple-mobile-web-app-capable content=yes><meta name=theme-color content="#0c0a12"><link rel=manifest href=manifest.json><link rel=apple-touch-icon href=icon.png><title>ViceTrack</title><link rel="preload" href="./icon.png" as="image"><meta name="vicetrack-build" content="7.1"><meta name="apple-mobile-web-app-title" content="ViceTrack"><link rel="icon" href="icon.png"><style>
+<!doctype html><html lang="en"><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name=apple-mobile-web-app-capable content=yes><meta name=theme-color content="#0c0a12"><link rel=manifest href=manifest.json><link rel=apple-touch-icon href=icon.png><title>ViceTrack</title><link rel="preload" href="./icon.png" as="image"><meta name="vicetrack-build" content="7.1.1"><meta name="apple-mobile-web-app-title" content="ViceTrack"><link rel="icon" href="icon.png"><style>
 :root{color-scheme:dark;--bg:#0c0a12;--panel:#191623;--fg:#f8f7fd;--sub:#aaa5bb;--accent:#bd9bff;--on:#190931;--second:#5dd5cf;--bad:#ff989c;--good:#65e2b1;--edge:color-mix(in srgb,var(--fg) 9%,transparent);--soft:color-mix(in srgb,var(--fg) 5%,transparent);--wash:color-mix(in srgb,var(--accent) 13%,transparent);--gap:16px;--pad:21px;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums;-webkit-text-size-adjust:100%;background:var(--bg);color:var(--fg);-webkit-tap-highlight-color:transparent;touch-action:manipulation;overscroll-behavior-x:none}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -335,7 +335,11 @@ details.card>summary:after{font-size:20px}
 .statsTabs>details{flex:auto}
 #statsMenu>div,#trendPicker .seg{position:absolute;border-radius:17px;background:var(--panel);border:1px solid var(--edge);padding:6px;display:flex;flex-direction:column;gap:4px;z-index:4;right:0;top:calc(100% + 5px);box-shadow:0 15px 38px #0004}
 #statsMenu>div button,#trendPicker .seg button{border-radius:12px;justify-content:flex-start;padding:12px 16px;width:164px;min-height:44px}
-#trendPicker{position:relative}
+.trendSummary{flex-wrap:wrap;gap:6px 10px}
+#trendSelection{display:flex;flex-direction:column;gap:2px}
+#trendValue{font-variant-numeric:tabular-nums}
+#trendPeriod{font-weight:500}
+#trendPicker{position:relative;flex-shrink:0;margin-left:auto}
 #trendPicker summary{font-size:14px;gap:5px;color:var(--accent);margin:0;font-weight:540}
 #trendPicker .seg{top:100%}
 #trendbars61{height:157px;gap:11px}
@@ -469,7 +473,6 @@ body{overscroll-behavior-y:none}
 .chartLink{font-size:13px;font-weight:550;color:var(--accent);min-height:35px;padding:0 0 0 10px;gap:5px;border:none;background:none}
 .chartLink svg{width:16px;height:16px}
 #v7line{cursor:pointer;touch-action:pan-y}
-.dayPoints{animation:arrive .32s .18s both}
 .daySubtotal{display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--wash);padding:18px;border-radius:19px}
 .purchaseItem{padding:14px 0;border-bottom:1px solid var(--edge)}
 .purchaseItem:last-child{border:none}
@@ -560,7 +563,6 @@ body{overscroll-behavior-y:none}
 [data-holiday] .hero .heroTitle{font-weight:530}
 [data-holiday] #v7line{margin-top:2px}
 [data-holiday] #v7line .trace{stroke-width:2.55;filter:drop-shadow(0 0 4px color-mix(in srgb,var(--accent) 34%,transparent))}
-[data-holiday] #v7line .dayPoints circle{r:2.9px;stroke-width:1.9px}
 [data-holiday] .seg.period{background:color-mix(in srgb,var(--bg) 70%,transparent)}
 [data-holiday] .summaryStrip,[data-holiday] .budgetStrip{background:linear-gradient(121deg,color-mix(in srgb,var(--panel),var(--hero) 21%),var(--panel) 80%)}
 [data-holiday] .navitem{font-weight:540}
@@ -761,7 +763,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 --></head>
 <body>
-<div id="splash" aria-hidden="true"><div class="launchSeal"><picture class="tinFrame"><img src="icon.png" fetchpriority="high" alt="" width="82" height="82"></picture></div><strong>ViceTrack</strong><span>7.1</span></div>
+<div id="splash" aria-hidden="true"><div class="launchSeal"><picture class="tinFrame"><img src="icon.png" fetchpriority="high" alt="" width="82" height="82"></picture></div><strong>ViceTrack</strong><span>7.1.1</span></div>
 <main>
 <header><div class="brand"><picture class="tinFrame"><img src="icon.png" width="42" height="42" alt=""></picture><h1 id="pageName">ViceTrack</h1></div>
 <div id="tools"></div></header>
@@ -1620,8 +1622,8 @@ function v7dashboard(previewKey){
  <path d="M6 14H354 M6 47H354 M6 80H354 M6 112H354" stroke="currentColor" opacity=".13" stroke-dasharray="2 6"/>
  <path d="${path} L354 116 L6 116 Z" fill="url(#shade)"/>
  <path class="trace" d="${path}" stroke="var(--accent)" fill="none" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" pathLength="1"/>
- ${purchaseDots(daily,x,y)}<path id="dayGuide" stroke="var(--accent)" stroke-dasharray="3 3" opacity=".72" d=""/>
- <g id="pointer7" transform="translate(354 ${y(days-1)})"><circle r="9" fill="var(--accent)" opacity=".2"/><circle r="4.5" stroke="var(--panel)" stroke-width="2" fill="var(--accent)"/></g></svg>
+ <path id="dayGuide" stroke="var(--accent)" stroke-dasharray="3 3" opacity=".72" d=""/>
+ </svg>
  <div class="chartaxis">${dates.map(k=>`<span>${long?fmt(k,days>500?{month:'short',year:'2-digit'}:{month:'short'}):fmt(k)}</span>`).join('')}</div>`;
  let comparison=!archived&&range7==='ALL'?count(groups61(items).length,'purchase'):prior&&!privateMode?change(total,prior)+' <span class="subtle">vs '+note.replace('same period in ','').replace('previous ','prior ')+'</span>':'';
  let label=archived?(pastMonth?monthTitle(pastMonth):activeYear()+' total'):rangeLabels[range7];
@@ -1647,13 +1649,6 @@ function latestPurchase(arr){
  const latest=arr.reduce((a,x)=>a.date>x.date?a:x),g=latest.group||latest.id;
  return arr.filter(x=>(x.group||x.id)===g)
 }
-function purchaseDots(daily,x,y){
- let points=[],last=-10;
- for(let i=0;i<daily.length;i++)if(daily[i]&&x(i)-last>=6){
-  last=x(i);points.push(`<circle cx="${last}" cy="${y(i)}" r="3.25" data-day="${i}"/>`)
- }
- return '<g class="dayPoints" fill="var(--panel)" stroke="var(--accent)" stroke-width="1.9">'+points.join('')+'</g>'
-}
 function showChartDay(d){
  if(page!=='home'||!chartModel?.items.length)return;
  const m=chartModel,dates=m.activeDates;if(!dates?.length)return;
@@ -1672,7 +1667,7 @@ function showChartDay(d){
 }
 function wireChart(){
  const el=$('v7line');if(!el)return;
- const model=chartModel,{start,days,total,daily,cumulative}=model,indices=[];
+ const model=chartModel,{start,days,daily,cumulative}=model,indices=[];
  for(let i=0;i<days;i++)if(daily[i])indices.push(i);
  model.activeDates=indices.map(i=>shift(start,i));
  let idx=days-1,drag=null,frame=0,queued;
@@ -1683,9 +1678,9 @@ function wireChart(){
  }
  function set(i){
   if(!el.isConnected||model!==chartModel)return;
-  idx=Math.min(days-1,Math.max(0,i));let d=shift(start,idx),v=cumulative[idx],x=days===1?354:6+348*idx/(days-1),y=111-97*v/total;
+  idx=Math.min(days-1,Math.max(0,i));let d=shift(start,idx),v=cumulative[idx],x=days===1?354:6+348*idx/(days-1);
   model.selected=nearest(idx);
-  $('pointer7').setAttribute('transform',`translate(${x} ${y})`);$('dayGuide').setAttribute('d',`M${x} 5 V116`);
+  $('dayGuide').setAttribute('d',`M${x} 5 V116`);
   const status=fmt(d,{month:'short',day:'numeric',year:'numeric'})+' · '+money(daily[idx])+' spent · '+money(v)+' total';
   $('v7point').textContent=status;el.setAttribute('aria-valuenow',idx);el.setAttribute('aria-valuetext',status)
  }
@@ -1693,7 +1688,7 @@ function wireChart(){
  function fromPixel(x,r){return Math.max(0,Math.min(days-1,((x-r.left)/r.width*360-6)/348*(days-1)))}
  el.onpointerdown=e=>{
   if(!e.isPrimary||e.button!==0)return;
-  drag={x:e.clientX,y:e.clientY,id:e.pointerId,r:el.getBoundingClientRect(),moved:false,point:e.target.getAttribute('data-day')};
+  drag={x:e.clientX,y:e.clientY,id:e.pointerId,r:el.getBoundingClientRect(),moved:false};
   try{el.setPointerCapture(e.pointerId)}catch{}
  };
  el.onpointermove=e=>{
@@ -1708,7 +1703,7 @@ function wireChart(){
   let a=drag;drag=null;cancelAnimationFrame(frame);frame=0;
   const pos=fromPixel(e.clientX,a.r);
   if(a.moved||Math.hypot(e.clientX-a.x,e.clientY-a.y)>6){set(Math.round(pos));return}
-  model.selected=nearest(a.point===null?pos:Number(a.point));
+  model.selected=nearest(pos);
   showChartDay()
  };
  el.onpointercancel=()=>{drag=null;cancelAnimationFrame(frame);frame=0};
@@ -1849,17 +1844,24 @@ function stats(){
 function statFold(key,name,ic,body){
  return `<section class="statLine"><details class="fold" data-fold="${key}"><summary>${icon(ic,19)}<h2 class="grow">${name}</h2></summary><div class="foldBody column">${body}</div></details></section>`
 }
+function selectTrendBar(value,button){
+ if(!button||button.getAttribute('aria-pressed')==='true')return;
+ trendIdx=+value;
+ for(const bar of $all('#trendbars61 button'))bar.setAttribute('aria-pressed',bar===button);
+ $('trendValue').textContent=button.dataset.amount;
+ $('trendPeriod').textContent=button.dataset.period
+}
 function trends(){
  let step={month:1,quarter:3,year:12}[trendMode],start=yr+'-'+pad(Math.floor((+mo.slice(-2)-1)/step)*step+1),s=i=>mShift(start,(i-5)*step)+'-01';
  let vals=range(6).map(i=>{let a=s(i),b=shift(s(i+1),-1),l=step===1?fmt(a,{month:'short'}):step===3?'Q'+Math.ceil(+a.slice(5,7)/3):yOf(a);return {a,b,l,v:sum(within(p,a,b)),label:step===1?monthTitle(mOf(a)):l+(step===3?' '+yOf(a):'')}});
  let t=vals[trendIdx],prev=sum(within(p,s(4),shift(s(4),Math.min(gap(s(5),today),gap(s(4),vals[4].b))))),best=vals.slice(0,5).sort((a,b)=>b.v-a.v),max=Math.max(1,...vals.map(x=>x.v)),total=vals.reduce((a,b)=>a+b.v,0);
  const mode={month:'Monthly',quarter:'Quarterly',year:'Yearly'}[trendMode];
  const options=`<details id="trendPicker"><summary>6 ${trendMode}s ${icon('down',13)}</summary>${seg('trendMode',{month:'Months',quarter:'Quarters',year:'Years'},trendMode)}</details>`;
- const summary=`<div class="spread"><div class="num">${money(total)}</div>${options}</div>`;
+ const summary=`<div class="spread trendSummary"><div id="trendSelection" aria-live="polite" aria-atomic="true"><div class="num" id="trendValue">${money(t.v)}</div><small id="trendPeriod">${t.label}</small></div>${options}</div>`;
  let note=prev&&!privateMode?line('Current vs prior '+trendMode,change(vals[5].v,prev)):'';
  return card(mode+'<span class="sr"> spending</span> trends','bars',summary+`
- <div class="bars" id="trendbars61">${vals.map((x,i)=>btn('bar',`<span class="bar" style="height:${Math.max(2,x.v/max*134)}px"></span><span>${x.l}</span>`,'','',i,`aria-label="${x.label} ${money(x.v)}" aria-pressed="${trendIdx===i}"`)).join('')}</div>
- <div class="nested" id="trenddetail61">${line(t.label,money(t.v))}</div>`+
+ <div class="bars" id="trendbars61">${vals.map((x,i)=>btn('bar',`<span class="bar" style="height:${Math.max(2,x.v/max*134)}px"></span><span>${x.l}</span>`,'','',i,`data-period="${x.label}" data-amount="${money(x.v)}" aria-label="${x.label} ${money(x.v)}" aria-pressed="${trendIdx===i}"`)).join('')}</div>
+ <div class="nested" id="trenddetail61">${line(vals.length+"-"+trendMode+" total",money(total))}</div>`+
  fold('trendDetail','Details',note+list([['Highest · '+best[0].label,money(best[0].v)],['Lowest · '+best.at(-1).label,money(best.at(-1).v)],['Average · last 5 complete',money((total-vals[5].v)/5)]])))
 }
 function insights(){
@@ -2692,7 +2694,7 @@ async function securityAction(restore,button){
 
 // updates
 let registration=null,updateStatus='Preparing offline files…',pendingVersion='',applying=false,checking=false,reloadReady=false,lastCheck=0;
-const releases=[[build,'Seven seasonal themes now switch automatically each year. Each has its own in-app logo and dashboard animation. Preview them for 15 seconds or turn them off in Settings → Appearance.'],['7.0.1','Midnight Gold adds a New Year’s countdown, fireworks and a link to last year’s Wrapped.'],['7.0','Tap a chart point for purchases. Your last timeframe stays selected. Stats adds monthly pace, purchase gaps and year comparisons. Wrapped 2.2 has new animated stories and share cards.']];
+const releases=[[build,'The Home chart has a clean line. Tap it to see purchases. In Stats, tap a bar to see its total above the chart. The full range total stays below.'],['7.1','Seven seasonal themes now switch automatically each year. Each has its own in-app logo and dashboard animation. Preview them for 15 seconds or turn them off in Settings → Appearance.'],['7.0.1','Midnight Gold adds a New Year’s countdown, fireworks and a link to last year’s Wrapped.'],['7.0','Tap a chart point for purchases. Your last timeframe stays selected. Stats adds monthly pace, purchase gaps and year comparisons. Wrapped 2.2 has new animated stories and share cards.']];
 function updateBanner(){
  let el=$('notice');el.hidden=!pendingVersion&&!stale;
  el.innerHTML=stale?`<div class="nested">Records changed in another window. Close your draft and reload to use the latest data.${btn('retry','Reload')}</div>`:pendingVersion?`<div class="nested"><div class="spread"><strong>ViceTrack ${E(pendingVersion)} available</strong>${btn('install','Update now','','primary')}</div></div>`:''
@@ -2784,7 +2786,7 @@ const actions={
  },range:chooseRange,chartList:()=>showChartDay(),chartDay:d=>showChartDay(d),privacy:()=>{privateMode=!privateMode;render();toast(privateMode?'Amounts hidden':'Amounts visible')},
  goals,saveGoals,challenge:()=>sheet('challenge','No-spend challenge',sel('cFilter','Category',niceCat,data.challenge?.category||'all')+input('cDays','Days',data.challenge?.days||7,'number','min="1" max="365" inputmode="numeric"')+small('Starts today and replaces your current challenge.')+btn('begin','Start challenge','check','primary')),
  begin:()=>{let days=Number($('cDays').value);if(!Number.isInteger(days)||days<1||days>365)return fail('Choose 1 to 365 whole days.');commit({...data,challenge:{days,start:today,category:$('cFilter').value}},'Challenge started')},
- sub:v=>{openFolds.clear();sub=v;statRefresh();window.scrollTo(0,0)},trendMode:v=>{trendMode=v;trendIdx=5;statRefresh()},bar:v=>{trendIdx=+v;statRefresh()},day:(v,b)=>pickDay(b,v),donut:(v,b)=>{let r=b.closest('section').querySelector('.ringval');r.textContent=money(+v)},
+ sub:v=>{openFolds.clear();sub=v;statRefresh();window.scrollTo(0,0)},trendMode:v=>{trendMode=v;trendIdx=5;statRefresh()},bar:selectTrendBar,day:(v,b)=>pickDay(b,v),donut:(v,b)=>{let r=b.closest('section').querySelector('.ringval');r.textContent=money(+v)},
  prevMonth:v=>moveMonth(v,-1),nextMonth:v=>moveMonth(v,1),
  log:()=>logPurchase(),quick:()=>logPurchase(latestPurchase(p),true),manual:()=>{if(closeSheet())logPurchase()},
  chooseCat:(v,b)=>{$('category').value=v;$all('button',b.parentElement).forEach(e=>e.setAttribute('aria-pressed',e===b));dirty=true;syncLog()},
